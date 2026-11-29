@@ -1,0 +1,82 @@
+{
+ "train_on": "split",
+ "pairs": {
+  "marvelcinematicuniverse-marvel": {
+   "accepted": 289,
+   "accepted_test_judged": 107,
+   "accepted_test_precision": 0.9158878504672897,
+   "llm_calls": 2247,
+   "anchor_checks": 695,
+   "floor_f1": 0.7445127304653205,
+   "ceiling_f1": 0.8793242156074015,
+   "floor_f1_all": 0.7440056417489421,
+   "ceiling_f1_all": 0.8813668600902643,
+   "schema_calls": 170,
+   "dense": true,
+   "fusion_weight": 1.0,
+   "train_pairs": "own validation splits"
+  },
+  "memoryalpha-memorybeta": {
+   "accepted": 1385,
+   "accepted_test_judged": 756,
+   "accepted_test_precision": 0.9722222222222222,
+   "llm_calls": 1652,
+   "anchor_checks": 1395,
+   "floor_f1": 0.9117462092096988,
+   "ceiling_f1": 0.9551731174750017,
+   "floor_f1_all": 0.9120553911441175,
+   "ceiling_f1_all": 0.9533503892003702,
+   "schema_calls": 371,
+   "dense": true,
+   "fusion_weight": 0.2,
+   "train_pairs": "own validation splits"
+  },
+  "memoryalpha-stexpanded": {
+   "accepted": 187,
+   "accepted_test_judged": 98,
+   "accepted_test_precision": 0.9489795918367347,
+   "llm_calls": 1385,
+   "anchor_checks": 346,
+   "floor_f1": 0.9460269865067467,
+   "ceiling_f1": 0.9777128242601388,
+   "floor_f1_all": 0.9431578947368421,
+   "ceiling_f1_all": 0.977491961414791,
+   "schema_calls": 356,
+   "dense": true,
+   "fusion_weight": 0.4,
+   "train_pairs": "own validation splits"
+  },
+  "starwars-swg": {
+   "accepted": 118,
+   "accepted_test_judged": 50,
+   "accepted_test_precision": 0.94,
+   "llm_calls": 3140,
+   "anchor_checks": 174,
+   "floor_f1": 0.8025889967637542,
+   "ceiling_f1": 0.9313953488372093,
+   "floor_f1_all": 0.8072538860103626,
+   "ceiling_f1_all": 0.9324009324009325,
+   "schema_calls": 158,
+   "dense": true,
+   "fusion_weight": 0.2,
+   "train_pairs": "own validation splits"
+  },
+  "starwars-swtor": {
+   "accepted": 118,
+   "accepted_test_judged": 34,
+   "accepted_test_precision": 0.9411764705882353,
+   "llm_calls": 211,
+   "anchor_checks": 309,
+   "floor_f1": 0.9163120567375886,
+   "ceiling_f1": 0.9609665427509293,
+   "floor_f1_all": 0.9204073934364392,
+   "ceiling_f1_all": 0.9591381872213968,
+   "schema_calls": 329,
+   "dense": true,
+   "fusion_weight": 0.6,
+   "train_pairs": "own validation splits"
+  }
+ },
+ "total_calls": 12938,
+ "estimated_hours": 3.8454611111111117
+}

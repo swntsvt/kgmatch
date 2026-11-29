@@ -1,0 +1,10 @@
+rdflib>=7.0
+numpy>=1.26
+scipy>=1.11
+scikit-learn>=1.4
+sentence-transformers>=3.0
+torch>=2.2
+requests>=2.31
+tqdm>=4.66
+pytest>=8.0
+pyoxigraph>=0.4

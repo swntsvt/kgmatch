@@ -1,0 +1,162 @@
+{
+ "pair": "starwars-swg",
+ "query_wiki": "swg",
+ "target_wiki": "starwars",
+ "llm_model": "gemma4:26b",
+ "limit_llm": 0,
+ "routing": {
+  "queries": 9634,
+  "anchors": 1568,
+  "flagged_anchors": 174,
+  "accepted": 69,
+  "llm": 3189,
+  "rejected": 4808,
+  "accept_threshold": 0.9997219607742948,
+  "reject_threshold": 0.008564329796539745,
+  "budget": 0.02,
+  "accept_precision_target": 0.99,
+  "accepted_test_precision": 0.96875,
+  "accepted_test_judged": 32,
+  "dense": true,
+  "fusion_weight": 0.2
+ },
+ "instances": {
+  "anchors_only": {
+   "test": {
+    "precision": 0.9273021001615509,
+    "recall": 0.6545039908779932,
+    "f1": 0.767379679144385,
+    "tp": 574,
+    "fp": 45,
+    "reference": 877
+   },
+   "all": {
+    "precision": 0.9327296248382924,
+    "recall": 0.6578467153284672,
+    "f1": 0.7715355805243446,
+    "tp": 721,
+    "fp": 52,
+    "reference": 1096
+   }
+  },
+  "phase1_2": {
+   "test": {
+    "precision": 0.9292307692307692,
+    "recall": 0.6887115165336374,
+    "f1": 0.7910936476751801,
+    "tp": 604,
+    "fp": 46,
+    "reference": 877
+   },
+   "all": {
+    "precision": 0.9346485819975339,
+    "recall": 0.6916058394160584,
+    "f1": 0.7949659150498164,
+    "tp": 758,
+    "fp": 53,
+    "reference": 1096
+   }
+  },
+  "phase1_2_3": {
+   "test": {
+    "precision": 0.9280487804878049,
+    "recall": 0.8677309007981756,
+    "f1": 0.8968768414849735,
+    "tp": 761,
+    "fp": 59,
+    "reference": 877
+   },
+   "all": {
+    "precision": 0.93359375,
+    "recall": 0.8722627737226277,
+    "f1": 0.9018867924528302,
+    "tp": 956,
+    "fp": 68,
+    "reference": 1096
+   }
+  }
+ },
+ "schema": {
+  "class": {
+   "sources": 67,
+   "targets": 269,
+   "questions": 55,
+   "reference": 5,
+   "exact_label": {
+    "precision": 1.0,
+    "recall": 0.6,
+    "f1": 0.7499999999999999,
+    "tp": 3,
+    "fp": 0,
+    "reference": 5
+   },
+   "llm": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 5,
+    "fp": 0,
+    "reference": 5
+   }
+  },
+  "property": {
+   "sources": 148,
+   "targets": 700,
+   "questions": 103,
+   "reference": 20,
+   "exact_label": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 20,
+    "fp": 0,
+    "reference": 20
+   },
+   "llm": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 20,
+    "fp": 0,
+    "reference": 20
+   }
+  }
+ },
+ "overall_all_sources": {
+  "precision": 0.9351763584366063,
+  "recall": 0.8751115075825157,
+  "f1": 0.9041474654377881,
+  "tp": 981,
+  "fp": 68,
+  "reference": 1121
+ },
+ "llm": {
+  "page_questions": 3189,
+  "anchor_checks": 174,
+  "schema_questions": 158,
+  "calls": 3521,
+  "new_calls": 3521,
+  "unparsed": 0,
+  "said_none": 2006,
+  "picked_top1": 504,
+  "picked_other": 102,
+  "test_reference_questions": 205,
+  "test_reference_right": 158,
+  "test_reference_answer_in_list": 192,
+  "anchor_check_used": false,
+  "anchor_check_val_fixes": 0,
+  "anchor_check_val_breaks": 0,
+  "anchors_proposed": 25,
+  "anchors_repointed": 0,
+  "anchor_fixes_test": 5,
+  "anchor_breaks_test": 0,
+  "seconds": 3327.974817707902
+ },
+ "demos": [
+  "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Imperial_Spec_Ops_armour",
+  "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Commander_Dulios",
+  "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Sith_Speeder"
+ ],
+ "seconds_prepare": 60.35812949994579,
+ "seconds_match": 3328.02101954096
+}

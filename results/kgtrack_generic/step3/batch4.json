@@ -1,0 +1,5034 @@
+{
+ "variant": "batch4",
+ "text": "names",
+ "questions": 558,
+ "right": 408,
+ "accuracy": 0.7311827956989247,
+ "unreadable": 0,
+ "new_calls": 142,
+ "seconds_per_new_question": 1.011663462440352,
+ "rows": [
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/A_Fractured_House",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": true
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/A_Hen_in_the_Wolf_House",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": true
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Afterlife_(episode)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": true
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Ant-Man:_Larger_Than_Life",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Ant-Man_Prelude",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Antoine_Triplett",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Avengers:_Infinity_War_Prelude",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Avengers_Civil_War",
+   "answer": 3,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Avengers_Tower",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Bang",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": true
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Better_Angels",
+   "answer": 2,
+   "choice": 2,
+   "right": true,
+   "episode": true
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Bobbi_Morse",
+   "answer": 2,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Bridge_and_Tunnel",
+   "answer": 0,
+   "choice": 0,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Brigid_O%27Reilly",
+   "answer": 1,
+   "choice": 3,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Bron-Char",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Captain_America:_Civil_War:_The_Junior_Novel",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Captain_America:_Civil_War_Prelude",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Carmine",
+   "answer": 1,
+   "choice": 4,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Chaos_Theory",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": true
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Closure",
+   "answer": 2,
+   "choice": 2,
+   "right": true,
+   "episode": true
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Code_of_the_Streets",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": true
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/DWYCK",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": true
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Daredevil_(episode)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": true
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/David_Angar",
+   "answer": 1,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Devils_You_Know",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": true
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Dogs_to_a_Gunfight",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": true
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Dragon_Plays_with_Fire",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": true
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Eight_Diagram_Dragon_Palm",
+   "answer": 0,
+   "choice": 0,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Emancipation",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": true
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Girl_in_the_Flower_Dress",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": true
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Hoary_Hosts_of_Hoggoth",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Iron_Fist_(TV_series)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Iron_Man:_Security_Measures",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Iron_Man_2:_Agents_of_S.H.I.E.L.D.",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Iron_Man_3_Prelude",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Iron_Man_Armor:_Mark_XVI",
+   "answer": 0,
+   "choice": 0,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Irving_Forbush",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Jessica_Jones_(TV_series)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Jim_Wilson",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Joint_Dark_Energy_Mission_Facility",
+   "answer": 0,
+   "choice": 0,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Kinbaku",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": true
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/LT_Koenig",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Leonard_Samson",
+   "answer": 1,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Malekith",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Memento_Mori",
+   "answer": 0,
+   "choice": 0,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Metamorphosis",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": true
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Midtown_School_of_Science_and_Technology",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Mind_Stone",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Morita",
+   "answer": 0,
+   "choice": 3,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Past_Life",
+   "answer": 0,
+   "choice": 0,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Pym_Technologies_Headquarters",
+   "answer": 0,
+   "choice": 0,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Rabbit_in_a_Snowstorm",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": true
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Ragtag",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": true
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Roxxon_Oil_Corporation_Headquarters",
+   "answer": 0,
+   "choice": 1,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Sam_Chung",
+   "answer": 1,
+   "choice": 4,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Samuel_Sterns",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Sarah_Lieberman",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Shadows_in_the_Glass",
+   "answer": 0,
+   "choice": 0,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Sharon_Carter",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Sleeper_Mechs",
+   "answer": 1,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Snafu",
+   "answer": 0,
+   "choice": 0,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Snow_Gives_Way",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": true
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Steve_Danvers",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Stick_(episode)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": true
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Straighten_It_Out",
+   "answer": 0,
+   "choice": 0,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/The_Avengers:_The_Avengers_Initiative",
+   "answer": 0,
+   "choice": 1,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/The_Avengers_Adaptation",
+   "answer": 0,
+   "choice": 0,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/The_Blessing_of_Many_Fractures",
+   "answer": 0,
+   "choice": 0,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/The_City%27s_Not_for_Burning",
+   "answer": 0,
+   "choice": 0,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/The_Ghost",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": true
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/The_Good_Samaritan",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": true
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/The_Incredible_Hulk_(video_game)",
+   "answer": 2,
+   "choice": 2,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/The_Mistress_of_All_Agonies",
+   "answer": 0,
+   "choice": 0,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Ti_Asha",
+   "answer": 4,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Translator_Implant",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Uprising_(episode)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": true
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Wake_Up",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": true
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Watchdogs_(episode)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": true
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Whiplash_Armor:_Mark_I",
+   "answer": 1,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Whitney_Frost",
+   "answer": 1,
+   "choice": 4,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/A%27Lars",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Abraham_Erskine",
+   "answer": 1,
+   "choice": 3,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/AccuTech",
+   "answer": 1,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Asgardians",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Atlantis",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Barry_Hapgood",
+   "answer": 1,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Bashenga",
+   "answer": 1,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Bast",
+   "answer": 1,
+   "choice": 3,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Bessie",
+   "answer": 0,
+   "choice": 3,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Black_Mariah",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Broker",
+   "answer": 1,
+   "choice": 3,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Charlie-27",
+   "answer": 1,
+   "choice": 4,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Chess_Roberts",
+   "answer": 1,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Cloak",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Cordco",
+   "answer": 3,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Corvus_Glaive",
+   "answer": 1,
+   "choice": 4,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Cybertek",
+   "answer": 1,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Damage_Control",
+   "answer": 1,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Daniel_Drumm",
+   "answer": 1,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Daredevil",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Dark-Crawler",
+   "answer": 1,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Deathlok",
+   "answer": 1,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Doctor_Strange",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Doris_Urich",
+   "answer": 1,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Dorothy_Walker",
+   "answer": 1,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Ellen_Brandt",
+   "answer": 1,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Finn_Cooley",
+   "answer": 1,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Frank_Dean",
+   "answer": 1,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Gamora",
+   "answer": 1,
+   "choice": 7,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Gnucci_Crime_Family",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Greenland",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Grotto",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Grundroth",
+   "answer": 1,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/H.A.M.M.E.R.",
+   "answer": 4,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Heinrich_Himmler",
+   "answer": 1,
+   "choice": 3,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Herman_Zemo",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Hilliard_Zemo",
+   "answer": 1,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Hive",
+   "answer": 1,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Howard_the_Duck",
+   "answer": 1,
+   "choice": 9,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Hulk",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Ikaris",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Iron_Man",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Isabelle_Hartley",
+   "answer": 1,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Jason_Wilkes",
+   "answer": 1,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Jessica_Jones",
+   "answer": 1,
+   "choice": 7,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/John_Raymond",
+   "answer": 4,
+   "choice": 3,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Joy_Meachum",
+   "answer": 1,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Kingpin",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Kitchen_Irish",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Lei_Kung",
+   "answer": 3,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Leslie_Dean",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Leviathan",
+   "answer": 1,
+   "choice": 3,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Loki",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Luis",
+   "answer": 1,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Mar-Vell",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Maya_Hansen",
+   "answer": 1,
+   "choice": 3,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Melter",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Miles_Morales",
+   "answer": 1,
+   "choice": 8,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Moloka_Dar",
+   "answer": 1,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Monsters",
+   "answer": 0,
+   "choice": 0,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Moon",
+   "answer": 0,
+   "choice": 0,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Morgan",
+   "answer": 0,
+   "choice": 0,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/New_York_Bulletin",
+   "answer": 1,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Nick_Manolis",
+   "answer": 1,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Noah_Burstein",
+   "answer": 1,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Nome",
+   "answer": 2,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Oceania",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Paris",
+   "answer": 3,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Paxton_Page",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Quicksilver",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Rachel_Leighton",
+   "answer": 1,
+   "choice": 4,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Ramonda",
+   "answer": 1,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Redfield_Electronics",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Rio_de_Janeiro",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Rivals",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Rosalie_Carbone",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Runaways",
+   "answer": 1,
+   "choice": 4,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Sally_Avril",
+   "answer": 1,
+   "choice": 3,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Scars",
+   "answer": 0,
+   "choice": 0,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Secret_Warriors",
+   "answer": 1,
+   "choice": 3,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Shadows",
+   "answer": 0,
+   "choice": 0,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Sleipnir",
+   "answer": 1,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Spider-Man",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Spirit_of_Vengeance",
+   "answer": 0,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Starforce",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Stark_Expo",
+   "answer": 1,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Stark_Industries",
+   "answer": 1,
+   "choice": 8,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Strategic_Scientific_Reserve",
+   "answer": 1,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Surtur",
+   "answer": 1,
+   "choice": 6,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Thanos",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Tippy-Toe",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Triton",
+   "answer": 1,
+   "choice": 8,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/United_States_Department_of_Defense",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/United_States_Secret_Service",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Vault",
+   "answer": 2,
+   "choice": 2,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Vienna",
+   "answer": 2,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Ward_Meachum",
+   "answer": 1,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Watoomb",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/World_War_II",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Wu_Ao-Shi",
+   "answer": 1,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Ymir",
+   "answer": 1,
+   "choice": 4,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "marvelcinematicuniverse-marvel",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Zen-Whoberi",
+   "answer": 1,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/A_Matter_Of_Honor_(episode)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Archon_(starship)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Augustus_Caesar",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Auto-navigation",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Bajoran_starship",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Bell_(instrument)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Block_27",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Breen_warship",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Bullock",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/CCG:_The_Motion_Pictures",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Canis_Major",
+   "answer": 2,
+   "choice": 2,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Canis_Minor",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Cardassian_military",
+   "answer": 0,
+   "choice": 0,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Carl_Jaeger",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Court_Martial_(episode)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Delta_Rana_system",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Diplomacy_and_law",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Elysian_Ruling_Council",
+   "answer": 0,
+   "choice": 0,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Federation-Cardassian_Treaty",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/George_Kirk",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Germain_Torres-Ruiz",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Hermes_class",
+   "answer": 0,
+   "choice": 1,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Holodeck_safety_protocol",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Homecoming...",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Inspector_general",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Jacques-Yves_Cousteau",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Janeway_(Male_Admiral)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Justice_(episode)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Kahn_(symbiont)",
+   "answer": 0,
+   "choice": 0,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Kelly_(security)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Kreechta",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/L-374",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/LaSalle",
+   "answer": 2,
+   "choice": 2,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Laikan_Military_Academy",
+   "answer": 2,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Lepus",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Lyshan_system",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Madison_(researcher)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Megazoid",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Mogh",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Mother_Horta",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Negh%27Var_warship",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Number_one",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Operation_--_Annihilate!_(episode)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Paradise_Lost!",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Preservers",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Quantum_reality",
+   "answer": 0,
+   "choice": 0,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Remember_(episode)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Rixx_(Captain)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Romulan_uniform",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Rusot",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Sadera_VI",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Sanders_(Captain)",
+   "answer": 2,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Star-Crossed_Part_2:_Loved_Not_Wisely...",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Star_Trek:_Boldly_Go,_Issue_2",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Star_Trek:_Boldly_Go,_Issue_6",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Star_Trek:_Countdown_to_Darkness",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Star_Trek:_Discovery_-_Succession,_Issue_4",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Star_Trek:_Discovery_Annual_2018",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Star_Trek:_Shattered_Universe",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Star_Trek:_The_Next_Generation_-_Intelligence_Gathering",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Star_Trek:_The_Next_Generation_-_Shadowheart",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Star_Trek:_Waypoint,_Issue_6",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Star_Trek_-_Green_Lantern:_The_Spectrum_War",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Star_Trek_-_Planet_of_the_Apes:_The_Primate_Directive",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Star_Trek_Annual_(DC)",
+   "answer": 2,
+   "choice": 2,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Star_Trek_Comic_Strip_(US)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Star_Trek_Log_4",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Straal",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Swarm_ship",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Taurus_II",
+   "answer": 2,
+   "choice": 2,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Terok_Nor_type",
+   "answer": 0,
+   "choice": 3,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/The_Best_of_Star_Trek_(omnibus)",
+   "answer": 0,
+   "choice": 0,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/The_Loss_(episode)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/These_Are_the_Voyages...",
+   "answer": 0,
+   "choice": 0,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Theta_116_system",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Third_Order",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Thirteenth_UK_Story_Arc",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Transfigurations_(episode)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Treaty_of_Organia",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Tyra_system",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/USS_Ajax",
+   "answer": 3,
+   "choice": 3,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/USS_Cairo",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/USS_Defiant_(2375)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/USS_Discovery_personnel",
+   "answer": 2,
+   "choice": 1,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/USS_Eagle",
+   "answer": 2,
+   "choice": 2,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/USS_Edison",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/USS_Essex",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/USS_Farragut_(Excelsior_class)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/USS_Gagarin",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/USS_Hera",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/USS_Maryland",
+   "answer": 2,
+   "choice": 2,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/USS_Musashi",
+   "answer": 2,
+   "choice": 2,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/USS_Newton",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/USS_Okinawa",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/USS_Tolstoy",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/USS_Yamaguchi",
+   "answer": 2,
+   "choice": 2,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/United_(episode)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Valdore_(starship)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Vulcan",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/We%27ll_Always_Have_Paris_(episode)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Xindi-Aquatic_scout_ship",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Xindi-Insectoid_scout_ship",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Yesterday%27s_Enterprise_(episode)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Zahl_homeworld",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/1985",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/1991",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/2033",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/2037",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/A.G._Robinson",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Alamo",
+   "answer": 1,
+   "choice": 3,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Alaska",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Alexander",
+   "answer": 0,
+   "choice": 0,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Alternate_reality",
+   "answer": 0,
+   "choice": 1,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Ardana",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Arik_Soong",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Atlantis",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Babel_Conference",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Badlands",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Balok",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Bandi",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Bareil_Antos",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Benecia",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Berlin",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Boratus",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Breen",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Brent",
+   "answer": 0,
+   "choice": 0,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Cardassian_Union",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Carol_Marcus",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Carver",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Caster",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Chaffee",
+   "answer": 1,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Christopher_Pike_(mirror)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Columbus",
+   "answer": 3,
+   "choice": 3,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Constitution_class",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Corbin_Entek",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Decius",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Deep_Space_Station_K-7",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Delta_Quadrant",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Demon",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Denebian_slime_devil",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Elogium",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Empok_Nor",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Enemy_Unseen",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Exo_III",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Ezri_Dax",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Far_Beyond_the_Stars",
+   "answer": 2,
+   "choice": 1,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Farrell",
+   "answer": 4,
+   "choice": 4,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Florida",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Franklin_D._Roosevelt",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Gauntlet",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Gene_Roddenberry",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Geneva",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Georgia",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Gettysburg",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Gorath",
+   "answer": 0,
+   "choice": 0,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Hall_of_Heroes",
+   "answer": 2,
+   "choice": 2,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/IKS_Negh%27Var",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/IKS_Vor%27nak",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Icarus",
+   "answer": 3,
+   "choice": 3,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Iceland",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Ilari",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Ilia",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Interface",
+   "answer": 3,
+   "choice": 3,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Jack_Crusher",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Jazz",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Jessel",
+   "answer": 3,
+   "choice": 3,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Jimmy",
+   "answer": 2,
+   "choice": 2,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/John_Harriman",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Johnson",
+   "answer": 0,
+   "choice": 4,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Jordan",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Kane",
+   "answer": 0,
+   "choice": 0,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Katrina_Cornwell",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Kes",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Kestra_Troi",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Kevin_Riley",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Keyla_Detmer",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Kira_Nerys",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Korax",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Korma",
+   "answer": 3,
+   "choice": 3,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Krall",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Kumari",
+   "answer": 0,
+   "choice": 0,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Kyle_Riker",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Leonard_McCoy",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/London",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Los_Angeles",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Manhattan",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Massachusetts",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Mestral",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Michael_Burnham",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Michael_Eddington",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Minsk",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Miri",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Monroe",
+   "answer": 2,
+   "choice": 2,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Montana",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Moscow",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Myrmidon",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Narada",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Nimbus_III",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/No_Man%27s_Land",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Norway",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Odan",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Ogat",
+   "answer": 1,
+   "choice": 4,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Olson",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Orion",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Orion_Arm",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Peter_Kirk",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Phoenix",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Plato",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Prime_Directive",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Pulsar",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Reunion",
+   "answer": 4,
+   "choice": 4,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Richard_Daystrom",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Richard_Galen",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Richelieu",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Risa",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Robert_April",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Robert_Tomlinson",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Roger_Lemli",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Saavik",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Samurai",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Sarek",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Shadows_in_the_Garden",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Shanghaied",
+   "answer": 2,
+   "choice": 2,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Starfleet_Command",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Steel",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Suliban",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Surak",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Sybok",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/T%27Lor",
+   "answer": 2,
+   "choice": 2,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/The_Final_Reflection",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Tokyo",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Toreth",
+   "answer": 3,
+   "choice": 3,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Travis_Mayweather",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/USS_Mekong",
+   "answer": 2,
+   "choice": 2,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/USS_Orinoco",
+   "answer": 2,
+   "choice": 2,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/USS_Trieste",
+   "answer": 3,
+   "choice": 3,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/USS_Volga",
+   "answer": 2,
+   "choice": 2,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Vendikar",
+   "answer": 2,
+   "choice": 2,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Vengeance",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/War_and_Peace",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Warlord",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Winn_Adami",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-memorybeta",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Yanas_Tigan",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Aldebaran_Prime",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Exchange_officer",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Food_poisoning",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Groumall_class",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/IRW_Valdore",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Lauren_Tyler",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Medal_of_Honor",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Megaton",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Neurocine",
+   "answer": 3,
+   "choice": 1,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Operations_manager",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Orbital_nuclear_warhead_platform",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Provisional_officer",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Quark%27s",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Rihannsu_(language)",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Starfleet_Sixth_Fleet",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Starfleet_ranks_(2240s-2250s)",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Theatre",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/USS_Agamemnon_(NCC-11638)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/USS_Berlin_(NCC-14232)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/USS_Centaur_(NCC-42043)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/USS_Crazy_Horse_(NCC-50446)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/USS_Excelsior_(prototype)_personnel",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/USS_Galaxy_(NCC-70637)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/USS_Kyushu_(NCC-65491)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/USS_Majestic_(NCC-31060)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/USS_Nova_(NCC-73515)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/USS_Prometheus_(prototype)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/USS_Rhode_Island_(NCC-72701)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/USS_Yamaguchi_(NCC-26510)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/1991",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Baseball",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Benjamin_Sisko",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Bird-of-Prey",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Brig",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Christopher_Pike",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Coridan",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Delta_Vega",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Dyson_sphere",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Engineering",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/God",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Hatchery",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Iconia",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Kira_Nerys",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Lieutenant",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Major",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Minefield",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Phage",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Philip_Boyce",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Prophets",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Quark",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Space",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Stardate",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Titan",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Travis_Mayweather",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Union",
+   "answer": 0,
+   "choice": 0,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Valdore",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "memoryalpha-stexpanded",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/World_War_II",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Bantha_Surprise_Recipe",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Brother_Ezkiel",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Burr_El_(Murderer)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/CLE-004",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Capt._Quellium",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Captain_Relgon_Starkill",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Charric_Carbine",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Colonel_Narl",
+   "answer": 3,
+   "choice": 3,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Colonel_OR-5",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Coret_Bhan_(card)",
+   "answer": 1,
+   "choice": 0,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Crispic",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/DH17_Pistol",
+   "answer": 2,
+   "choice": 1,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/DH17_Short_Carbine",
+   "answer": 2,
+   "choice": 2,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/DX2_Pistol",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Dera",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Falleen%27s_Fist_Blueprints",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Feared_(painting)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Flask_of_Elba_Water",
+   "answer": 2,
+   "choice": 2,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/GK-5_Sentry",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Gralinyn_Juice",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Grand_Admiral_Niall_Declann",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Grey_Gabaki_(Schematic)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Imperial_Lancer-class_Frigate",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Koro-2_Exodrive_Airspeeder",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Lok_Marathon_Race",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Major_Appleton_(An_Imperial_Investigator)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Major_Eker",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/MandalMotors_M3-A_%22Scyk%22_Interceptor",
+   "answer": 0,
+   "choice": 0,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Massiff_House_Pet",
+   "answer": 2,
+   "choice": 2,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Missing_Brother",
+   "answer": 0,
+   "choice": 0,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Mutated_Dewback",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/P-8_Lamprey_Pistol",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Painting_of_a_Lucky_Despot_Wreckage",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Radiated_Nak%27tra_Crystal",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Renegade_Pistol",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/SR_Combat_Pistol",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Slicer_sentry",
+   "answer": 0,
+   "choice": 0,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/TK-577_(Deserter)",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Tangle_Pistol",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/The_Chirq_Council:_The_Elite_Council",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/TransGalMeg_%22Ixiyen%22_Fast_Attack_Craft",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Tulrus_Nesting_Grounds",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Tusken_Scholar",
+   "answer": 0,
+   "choice": 0,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Vaksai_Starfighter",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Warrant_Officer_Luhin_Jinnor",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/YT-2400",
+   "answer": 2,
+   "choice": 2,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Life_Day",
+   "answer": 0,
+   "choice": 1,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/The_Force",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swg",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Whisper_Bird",
+   "answer": 0,
+   "choice": 1,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swtor",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Blood_of_the_Empire",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swtor",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Cestus",
+   "answer": 2,
+   "choice": 2,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swtor",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Commander_Rylon",
+   "answer": 1,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swtor",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Guss_Tuno",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swtor",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Jori_Daragon%27s_Armored_courier",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swtor",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Lord_Ryvus",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swtor",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/The_Emperor\u2019s_Space_Station",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swtor",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Threat_of_Peace",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swtor",
+   "kind": "page",
+   "source": "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Toborro_the_Hutt",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swtor",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Abyssin",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swtor",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Captain",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swtor",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Doc",
+   "answer": 0,
+   "choice": 0,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swtor",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Emperor%27s_Wrath",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swtor",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Evocii",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swtor",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Galen",
+   "answer": 1,
+   "choice": 3,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swtor",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/House_Girard",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swtor",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Jedi_Archives",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swtor",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Jedi_Master",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swtor",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Marn",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swtor",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Monk",
+   "answer": 1,
+   "choice": 2,
+   "right": false,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swtor",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Mother",
+   "answer": 2,
+   "choice": 2,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swtor",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Nexu",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swtor",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Revanchist",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swtor",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Shaclaw",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swtor",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Tatooine",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swtor",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Valkorion",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  },
+  {
+   "pair": "starwars-swtor",
+   "kind": "anchor",
+   "source": "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Vorin",
+   "answer": 1,
+   "choice": 1,
+   "right": true,
+   "episode": false
+  }
+ ]
+}

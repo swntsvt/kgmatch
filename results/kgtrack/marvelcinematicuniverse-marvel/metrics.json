@@ -1,0 +1,162 @@
+{
+ "pair": "marvelcinematicuniverse-marvel",
+ "query_wiki": "marvelcinematicuniverse",
+ "target_wiki": "marvel",
+ "llm_model": "gemma4:26b",
+ "limit_llm": 0,
+ "routing": {
+  "queries": 17187,
+  "anchors": 1943,
+  "flagged_anchors": 695,
+  "accepted": 185,
+  "llm": 2351,
+  "rejected": 12708,
+  "accept_threshold": 0.9997219607742948,
+  "reject_threshold": 0.06027510487824814,
+  "budget": 0.02,
+  "accept_precision_target": 0.99,
+  "accepted_test_precision": 0.9315068493150684,
+  "accepted_test_judged": 73,
+  "dense": true,
+  "fusion_weight": 1.0
+ },
+ "instances": {
+  "anchors_only": {
+   "test": {
+    "precision": 0.8844339622641509,
+    "recall": 0.5668934240362812,
+    "f1": 0.6909258406264395,
+    "tp": 750,
+    "fp": 98,
+    "reference": 1323
+   },
+   "all": {
+    "precision": 0.8885741265344664,
+    "recall": 0.5692679975801573,
+    "f1": 0.693952802359882,
+    "tp": 941,
+    "fp": 118,
+    "reference": 1653
+   }
+  },
+  "phase1_2": {
+   "test": {
+    "precision": 0.8881650380021715,
+    "recall": 0.618291761148904,
+    "f1": 0.7290552584670232,
+    "tp": 818,
+    "fp": 103,
+    "reference": 1323
+   },
+   "all": {
+    "precision": 0.8914185639229422,
+    "recall": 0.6158499697519662,
+    "f1": 0.7284436493738821,
+    "tp": 1018,
+    "fp": 124,
+    "reference": 1653
+   }
+  },
+  "phase1_2_3": {
+   "test": {
+    "precision": 0.8618881118881119,
+    "recall": 0.745275888133031,
+    "f1": 0.7993514389947305,
+    "tp": 986,
+    "fp": 158,
+    "reference": 1323
+   },
+   "all": {
+    "precision": 0.8635724331926864,
+    "recall": 0.7428917120387175,
+    "f1": 0.7986991869918699,
+    "tp": 1228,
+    "fp": 194,
+    "reference": 1653
+   }
+  }
+ },
+ "schema": {
+  "class": {
+   "sources": 55,
+   "targets": 186,
+   "questions": 46,
+   "reference": 2,
+   "exact_label": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 2,
+    "fp": 0,
+    "reference": 2
+   },
+   "llm": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 2,
+    "fp": 0,
+    "reference": 2
+   }
+  },
+  "property": {
+   "sources": 147,
+   "targets": 139,
+   "questions": 124,
+   "reference": 11,
+   "exact_label": {
+    "precision": 1.0,
+    "recall": 0.9090909090909091,
+    "f1": 0.9523809523809523,
+    "tp": 10,
+    "fp": 0,
+    "reference": 11
+   },
+   "llm": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 11,
+    "fp": 0,
+    "reference": 11
+   }
+  }
+ },
+ "overall_all_sources": {
+  "precision": 0.864808362369338,
+  "recall": 0.7448979591836735,
+  "f1": 0.8003869719445342,
+  "tp": 1241,
+  "fp": 194,
+  "reference": 1666
+ },
+ "llm": {
+  "page_questions": 2351,
+  "anchor_checks": 695,
+  "schema_questions": 170,
+  "calls": 3216,
+  "new_calls": 3216,
+  "unparsed": 0,
+  "said_none": 1057,
+  "picked_top1": 429,
+  "picked_other": 282,
+  "test_reference_questions": 299,
+  "test_reference_right": 169,
+  "test_reference_answer_in_list": 239,
+  "anchor_check_used": false,
+  "anchor_check_val_fixes": 4,
+  "anchor_check_val_breaks": 54,
+  "anchors_proposed": 407,
+  "anchors_repointed": 0,
+  "anchor_fixes_test": 26,
+  "anchor_breaks_test": 215,
+  "seconds": 3078.039866207866
+ },
+ "demos": [
+  "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Portland",
+  "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Valkyries",
+  "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/No_Regrets"
+ ],
+ "seconds_prepare": 675.1432222919539,
+ "seconds_match": 3078.055674916832
+}

@@ -1,0 +1,162 @@
+{
+ "pair": "starwars-swtor",
+ "query_wiki": "swtor",
+ "target_wiki": "starwars",
+ "llm_model": "gemma4:26b",
+ "limit_llm": 0,
+ "routing": {
+  "queries": 4180,
+  "anchors": 2372,
+  "flagged_anchors": 309,
+  "accepted": 64,
+  "llm": 265,
+  "rejected": 1479,
+  "accept_threshold": 0.9997219607742948,
+  "reject_threshold": 0.3326137004908587,
+  "budget": 0.02,
+  "accept_precision_target": 0.99,
+  "accepted_test_precision": 0.95,
+  "accepted_test_judged": 20,
+  "dense": true,
+  "fusion_weight": 0.6
+ },
+ "instances": {
+  "anchors_only": {
+   "test": {
+    "precision": 0.9398194583751254,
+    "recall": 0.8620055197792088,
+    "f1": 0.8992322456813818,
+    "tp": 937,
+    "fp": 60,
+    "reference": 1087
+   },
+   "all": {
+    "precision": 0.9416932907348243,
+    "recall": 0.8681885125184094,
+    "f1": 0.903448275862069,
+    "tp": 1179,
+    "fp": 73,
+    "reference": 1358
+   }
+  },
+  "phase1_2": {
+   "test": {
+    "precision": 0.9428007889546351,
+    "recall": 0.8794848206071757,
+    "f1": 0.9100428367444076,
+    "tp": 956,
+    "fp": 58,
+    "reference": 1087
+   },
+   "all": {
+    "precision": 0.9442700156985872,
+    "recall": 0.885861561119293,
+    "f1": 0.9141337386018237,
+    "tp": 1203,
+    "fp": 71,
+    "reference": 1358
+   }
+  },
+  "phase1_2_3": {
+   "test": {
+    "precision": 0.9372071227741331,
+    "recall": 0.9199632014719411,
+    "f1": 0.9285051067780873,
+    "tp": 1000,
+    "fp": 67,
+    "reference": 1087
+   },
+   "all": {
+    "precision": 0.9386686611817502,
+    "recall": 0.9241531664212077,
+    "f1": 0.9313543599257884,
+    "tp": 1255,
+    "fp": 82,
+    "reference": 1358
+   }
+  }
+ },
+ "schema": {
+  "class": {
+   "sources": 101,
+   "targets": 269,
+   "questions": 70,
+   "reference": 15,
+   "exact_label": {
+    "precision": 1.0,
+    "recall": 0.8,
+    "f1": 0.888888888888889,
+    "tp": 12,
+    "fp": 0,
+    "reference": 15
+   },
+   "llm": {
+    "precision": 1.0,
+    "recall": 0.9333333333333333,
+    "f1": 0.9655172413793104,
+    "tp": 14,
+    "fp": 0,
+    "reference": 15
+   }
+  },
+  "property": {
+   "sources": 368,
+   "targets": 700,
+   "questions": 259,
+   "reference": 56,
+   "exact_label": {
+    "precision": 1.0,
+    "recall": 0.8928571428571429,
+    "f1": 0.9433962264150945,
+    "tp": 50,
+    "fp": 0,
+    "reference": 56
+   },
+   "llm": {
+    "precision": 0.9818181818181818,
+    "recall": 0.9642857142857143,
+    "f1": 0.972972972972973,
+    "tp": 54,
+    "fp": 1,
+    "reference": 56
+   }
+  }
+ },
+ "overall_all_sources": {
+  "precision": 0.9409672830725462,
+  "recall": 0.9258222533240028,
+  "f1": 0.9333333333333333,
+  "tp": 1323,
+  "fp": 83,
+  "reference": 1429
+ },
+ "llm": {
+  "page_questions": 265,
+  "anchor_checks": 309,
+  "schema_questions": 329,
+  "calls": 903,
+  "new_calls": 903,
+  "unparsed": 0,
+  "said_none": 66,
+  "picked_top1": 126,
+  "picked_other": 20,
+  "test_reference_questions": 53,
+  "test_reference_right": 45,
+  "test_reference_answer_in_list": 51,
+  "anchor_check_used": false,
+  "anchor_check_val_fixes": 2,
+  "anchor_check_val_breaks": 2,
+  "anchors_proposed": 98,
+  "anchors_repointed": 0,
+  "anchor_fixes_test": 26,
+  "anchor_breaks_test": 11,
+  "seconds": 742.4827785000671
+ },
+ "demos": [
+  "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Jon",
+  "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Jedi_Knight_(rank)",
+  "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Sith_apprentice"
+ ],
+ "seconds_prepare": 39.208233708981425,
+ "seconds_match": 742.4882681670133
+}

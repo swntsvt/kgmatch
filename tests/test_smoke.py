@@ -1,0 +1,177 @@
+"""Fast checks that need neither the embedding model nor an LLM."""
+
+from kgmatch import evaluation as ev
+from kgmatch.anchors import anchor_candidates, canonical, combine
+from kgmatch.ontology import Entity, load_ontology, load_reference, normalise
+from kgmatch.phase1_candidates import generate_candidates
+from kgmatch.phase2_embeddings import Scored, fuse, verbalise
+from kgmatch.phase3_llm import SYSTEM_PROMPT, Tiebreak, _parse, build_prompt, build_tiebreak_prompt
+from kgmatch.pipeline import (Thresholds, _best_f1_threshold, apply_tiebreaks, benchmark_scores, contested,
+                              gate_anchors, one_to_one, route, split_by_reference)
+
+OWL = """<?xml version="1.0"?>
+<rdf:RDF xmlns="http://ex.org/a#" xml:base="http://ex.org/a"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xmlns:oboInOwl="http://www.geneontology.org/formats/oboInOwl#">
+  <owl:Class rdf:about="http://ex.org/a#Eye"><rdfs:label>eye</rdfs:label></owl:Class>
+  <owl:Class rdf:about="http://ex.org/a#Lid">
+    <rdfs:label>Eye_Lid</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://ex.org/a#Eye"/>
+    <oboInOwl:hasRelatedSynonym rdf:resource="http://ex.org/a#genid1"/>
+    <rdfs:subClassOf><owl:Restriction>
+      <owl:onProperty rdf:resource="http://ex.org/a#UNDEFINED_part_of"/>
+      <owl:someValuesFrom rdf:resource="http://ex.org/a#Eye"/>
+    </owl:Restriction></rdfs:subClassOf>
+  </owl:Class>
+  <rdf:Description rdf:about="http://ex.org/a#genid1"><rdfs:label>palpebra</rdfs:label></rdf:Description>
+  <owl:Class rdf:about="http://www.geneontology.org/formats/oboInOwl#ObsoleteClass"/>
+</rdf:RDF>"""
+
+ALIGNMENT = """<?xml version="1.0"?>
+<rdf:RDF xmlns="http://knowledgeweb.semanticweb.org/heterogeneity/alignment"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><Alignment>
+<map><Cell><entity1 rdf:resource="http://ex.org/a#Eye"/><entity2 rdf:resource="http://ex.org/b#E"/>
+<relation>=</relation></Cell></map></Alignment></rdf:RDF>"""
+
+
+def test_load_ontology_reads_labels_synonyms_parents_and_part_of(tmp_path):
+    path = tmp_path / "a.owl"
+    path.write_text(OWL)
+    entities = load_ontology(path)
+    assert set(entities) == {"http://ex.org/a#Eye", "http://ex.org/a#Lid"}  # oboInOwl class dropped
+    lid = entities["http://ex.org/a#Lid"]
+    assert (lid.label, lid.synonyms, lid.parents, lid.part_of) == ("Eye Lid", ["palpebra"], ["eye"], ["eye"])
+
+
+def test_load_reference(tmp_path):
+    path = tmp_path / "ref.rdf"
+    path.write_text(ALIGNMENT)
+    assert load_reference(path) == {"http://ex.org/a#Eye": {"http://ex.org/b#E"}}
+
+
+def test_normalise():
+    assert normalise("Brachial_Artery") == "brachial artery"
+    assert normalise("PlantHeight, value!") == "plant height value"
+
+
+def test_phase1_uses_synonyms():
+    sources = {"s1": Entity("s1", "eyelid", ["palpebra"]), "s2": Entity("s2", "heart")}
+    targets = {"t1": Entity("t1", "Palpebra"), "t2": Entity("t2", "Heart"), "t3": Entity("t3", "Eye")}
+    cands = generate_candidates(sources, targets, top_k=2)
+    target, score = cands["s1"][0]
+    assert target == "t1" and abs(score - 1.0) < 1e-6  # synonym "palpebra" matches exactly
+    assert cands["s2"][0][0] == "t2"
+
+
+def test_canonical_variants():
+    assert canonical("Carcinoma of the Lung") == canonical("lung carcinomas")
+    assert canonical("Type II Diabetes Mellitus") == canonical("diabetes mellitus type 2")
+    assert canonical("cervical vertebra 4") == canonical("C4 Vertebra")
+    assert canonical("Grey Matter") == canonical("gray matter")
+    assert canonical("C4 vertebra") != canonical("C5 vertebra")
+
+
+def test_anchor_tiers_and_combine():
+    sources = {"s1": Entity("s1", "heart"), "s2": Entity("s2", "lung carcinomas"),
+               "s3": Entity("s3", "liver", exact_synonyms=["hepar"]),
+               "s4": Entity("s4", "kidney"), "s5": Entity("s5", "Kidneys")}
+    targets = {"t1": Entity("t1", "Heart"), "t2": Entity("t2", "Carcinoma of Lung"),
+               "t3": Entity("t3", "Hepar"), "t4": Entity("t4", "kidney")}
+    tiers = anchor_candidates(sources, targets)
+    assert tiers["exact label"] == {"s1": "t1", "s4": "t4"}
+    assert tiers["label variant"] == {"s1": "t1", "s2": "t2"}  # s4/s5 collide: not unique
+    assert tiers["exact synonym"]["s3"] == "t3"
+    anchors = combine(tiers, ["exact label", "exact synonym"])
+    assert anchors == {"s1": ("t1", "exact label"), "s4": ("t4", "exact label"),
+                       "s3": ("t3", "exact synonym")}
+
+
+def test_gate_anchors_uses_validation_precision():
+    tiers = {"exact label": {f"s{i}": "t" for i in range(20)}, "label variant": {"a": "x"},
+             "exact synonym": {f"u{i}": f"g{i}" for i in range(12)}, "synonym variant": {}}
+    gold = {**{f"s{i}": {"t"} for i in range(18)}, **{f"u{i}": {f"g{i}"} for i in range(12)}}
+    val = set(tiers["exact label"]) | {"a"} | set(tiers["exact synonym"])
+    stats = gate_anchors(tiers, gold, val, min_precision=0.95)
+    assert not stats["exact label"]["enabled"]      # 18/20 = 0.90
+    assert not stats["label variant"]["enabled"]    # too few matches
+    assert stats["exact synonym"]["enabled"]        # 12/12
+
+
+def test_split_by_reference():
+    uris = [f"s{i}" for i in range(10)]
+    test_gold, val_gold = {"s0": {"t"}, "s1": {"t"}}, {"s2": {"t"}, "s1": {"u"}}
+    val, test = split_by_reference(uris, test_gold, val_gold, seed=1)
+    assert "s2" in val and {"s0", "s1"} <= test and val | test == set(uris) and not val & test
+    assert len(val) == 1 + round(7 * 1 / 3)  # the training share of the unmatched sources
+
+
+def test_prompts_keep_the_anatomy_wording():
+    assert SYSTEM_PROMPT.format(domain="anatomy").startswith("You are an expert in anatomy and")
+    prompt = build_prompt(Entity("s", "eye"), [Entity("t", "Eye")], "A", "B")
+    assert "qualifier (location, side, layer, number, tissue type)" in prompt
+
+
+def test_fuse_and_route():
+    scored = {"s": [Scored("a", 0.9, 0.5), Scored("b", 0.5, 0.95)]}
+    assert [c.target for c in fuse(scored, 0.2)["s"]] == ["b", "a"]
+    th = Thresholds({}, 0.5, accept=0.9, margin=0.1, reject=0.5, phase1_only=0.8, phase2_only=0.8)
+    assert route("x", [Scored("a", 1, 1, 0.95), Scored("b", 1, 1, 0.80)], {}, th) == "accept"
+    assert route("x", [Scored("a", 1, 1, 0.95), Scored("b", 1, 1, 0.90)], {}, th) == "llm"
+    assert route("x", [Scored("a", 1, 1, 0.40)], {}, th) == "reject"
+    assert route("x", [], {"x": ("t", "exact label")}, th) == "anchor"
+
+
+def test_one_to_one_keeps_most_confident():
+    pred = {"s1": ("t", 0.9, "x"), "s2": ("t", 0.8, "x"), "s3": ("u", 0.5, "x")}
+    assert set(one_to_one(pred)) == {"s1", "s3"}
+
+
+def test_contested_and_tiebreaks():
+    pred = {"s1": ("t", 0.9, "phase3-llm"), "s2": ("t", 0.95, "phase3-llm"),
+            "s3": ("u", 0.5, "phase3-llm"), "s4": ("v", 0.7, "x"), "s5": ("v", 0.6, "x")}
+    assert contested(pred) == {"t": ["s2", "s1"], "v": ["s4", "s5"]}  # most confident first
+    settled = apply_tiebreaks(pred, {"t": Tiebreak("t", ["s2", "s1"], "s1", "", ""),
+                                     "v": Tiebreak("v", ["s4", "s5"], None, "", "")})
+    assert settled == {"s1": ("t", 0.9, "phase3-llm+tiebreak"), "s3": ("u", 0.5, "phase3-llm")}
+    assert set(one_to_one(pred)) == {"s2", "s3", "s4"}  # greedy keeps s2, the LLM s1
+
+
+def test_tiebreak_prompt_and_parse():
+    prompt = build_tiebreak_prompt(Entity("t", "lung cancer"), [Entity("a", "Lung Neoplasm"),
+                                   Entity("b", "Malignant Lung Neoplasm")], "A", "B",
+                                   extra_rules=("Cancer means any malignant neoplasm.",))
+    assert prompt.startswith("Target class from B:\n   name: lung cancer")
+    assert "[2] name: Malignant Lung Neoplasm" in prompt and "- Cancer means any malignant neoplasm.\n" in prompt
+    assert _parse('{"reason": "r", "choice": 2}', 2) == (2, "r")
+    assert _parse('{"reason": "r", "choice": 3}', 2)[0] == 0  # out of range means none
+    assert _parse("not json", 2) == (0, "unparseable answer")
+
+
+def test_benchmark_scores_ignore_null_pairs():
+    pred = {"s1": ("t1", 1.0, "x"), "s2": ("t9", 1.0, "x"), "s3": ("t3", 1.0, "x"), "s4": ("t4", 1.0, "x")}
+    ref, null = {("s1", "t1"), ("s2", "t2")}, {("s3", "t3")}  # s3 is a training mapping, s4 unmatched
+    b = benchmark_scores(pred, ref, null)
+    assert b["all_predictions"]["tp"] == 1 and b["all_predictions"]["predicted"] == 3  # s3 ignored
+    assert b["reference_sources_only"]["predicted"] == 2  # s4 is not a reference source
+
+
+def test_best_f1_threshold():
+    # Two right answers above two wrong ones: cut after the second.
+    assert _best_f1_threshold([(0.9, True), (0.8, True), (0.7, False), (0.6, False)], 2) == 0.8
+
+
+def test_metrics():
+    gold = {"s1": {"t1"}, "s2": {"t2"}}
+    ranked = {"s1": ["t1", "x"], "s2": ["x", "t2"]}
+    assert ev.recall_at_k(ranked, gold, gold, 1) == 0.5
+    assert ev.mrr(ranked, gold, gold) == 0.75
+    r = ev.precision_recall_f1({"s1": "t1", "s3": "t9"}, gold, ["s1", "s2", "s3"])
+    assert (r["precision"], r["recall"]) == (0.5, 0.5)
+
+
+def test_verbalise():
+    e = Entity("u", "eyelid", ["palpebra"], ["eye part"], ["eye"])
+    assert verbalise(e) == ("eyelid. Also called palpebra. eyelid is a kind of eye part. "
+                            "eyelid is part of eye.")

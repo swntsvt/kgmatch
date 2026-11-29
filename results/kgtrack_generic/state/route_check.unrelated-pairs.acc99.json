@@ -1,0 +1,103 @@
+{
+ "train_on": "unrelated-pairs",
+ "pairs": {
+  "marvelcinematicuniverse-marvel": {
+   "accepted": 13,
+   "accepted_test_judged": 1,
+   "accepted_test_precision": 1.0,
+   "llm_calls": 1341,
+   "anchor_checks": 695,
+   "floor_f1": 0.6915285451197053,
+   "ceiling_f1": 0.8211243611584326,
+   "floor_f1_all": 0.6944342056763729,
+   "ceiling_f1_all": 0.8225255972696245,
+   "schema_calls": 170,
+   "dense": true,
+   "fusion_weight": 0.3,
+   "train_pairs": [
+    "memoryalpha-memorybeta",
+    "memoryalpha-stexpanded",
+    "starwars-swg",
+    "starwars-swtor"
+   ]
+  },
+  "memoryalpha-memorybeta": {
+   "accepted": 0,
+   "accepted_test_judged": 0,
+   "accepted_test_precision": null,
+   "llm_calls": 6534,
+   "anchor_checks": 1395,
+   "floor_f1": 0.8541497602360753,
+   "ceiling_f1": 0.9618434429007116,
+   "floor_f1_all": 0.854127358490566,
+   "ceiling_f1_all": 0.9601474814292686,
+   "schema_calls": 371,
+   "dense": true,
+   "fusion_weight": 0.9,
+   "train_pairs": [
+    "marvelcinematicuniverse-marvel",
+    "starwars-swg",
+    "starwars-swtor"
+   ]
+  },
+  "memoryalpha-stexpanded": {
+   "accepted": 0,
+   "accepted_test_judged": 0,
+   "accepted_test_precision": null,
+   "llm_calls": 3047,
+   "anchor_checks": 346,
+   "floor_f1": 0.9097276264591441,
+   "ceiling_f1": 0.9839650145772596,
+   "floor_f1_all": 0.908694297288875,
+   "ceiling_f1_all": 0.9836734693877551,
+   "schema_calls": 356,
+   "dense": true,
+   "fusion_weight": 0.9,
+   "train_pairs": [
+    "marvelcinematicuniverse-marvel",
+    "starwars-swg",
+    "starwars-swtor"
+   ]
+  },
+  "starwars-swg": {
+   "accepted": 5,
+   "accepted_test_judged": 1,
+   "accepted_test_precision": 1.0,
+   "llm_calls": 611,
+   "anchor_checks": 174,
+   "floor_f1": 0.767379679144385,
+   "ceiling_f1": 0.8740012292563001,
+   "floor_f1_all": 0.7715355805243446,
+   "ceiling_f1_all": 0.8770894788593903,
+   "schema_calls": 158,
+   "dense": true,
+   "fusion_weight": 0.9,
+   "train_pairs": [
+    "marvelcinematicuniverse-marvel",
+    "memoryalpha-memorybeta",
+    "memoryalpha-stexpanded"
+   ]
+  },
+  "starwars-swtor": {
+   "accepted": 5,
+   "accepted_test_judged": 2,
+   "accepted_test_precision": 1.0,
+   "llm_calls": 395,
+   "anchor_checks": 309,
+   "floor_f1": 0.9015842534805568,
+   "ceiling_f1": 0.9642691415313225,
+   "floor_f1_all": 0.9053277117669605,
+   "ceiling_f1_all": 0.9632925472747498,
+   "schema_calls": 329,
+   "dense": true,
+   "fusion_weight": 0.9,
+   "train_pairs": [
+    "marvelcinematicuniverse-marvel",
+    "memoryalpha-memorybeta",
+    "memoryalpha-stexpanded"
+   ]
+  }
+ },
+ "total_calls": 16231,
+ "estimated_hours": 4.824213888888889
+}

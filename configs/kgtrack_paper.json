@@ -1,0 +1,60 @@
+{
+ "name": "kgtrack-paper",
+ "frozen_on": "2026-11-29",
+ "about": "Frozen settings for the journal paper's two OAEI KG-track runs. scripts/run_kgtrack_paper.sh reads the arguments from this file; every value below was chosen on validation questions or labels only, before the final runs.",
+ "data": {
+  "benchmark": "OAEI knowledge graph track, v4 (DBkWik)",
+  "location": "$KGMATCH_DATA_ROOT/oaei.webdatacommons.org/knowledgegraph/v4 (default KGMATCH_DATA_ROOT: ~/oaei_track_cache)",
+  "pairs": ["marvelcinematicuniverse-marvel", "memoryalpha-memorybeta", "memoryalpha-stexpanded", "starwars-swg", "starwars-swtor"],
+  "split": "validation = 20% of each pair's reference sources and 20% of its other sources, seeded; test = the other 80%",
+  "split_seed": 13
+ },
+ "models": {
+  "llm": "gemma4:26b (local build gemma4:26b-a4b-it-q4_K_M, Q4_K_M)",
+  "llm_digest": "5571076f3d70050487b26b341705799e0ab29b808164f90d20d4cf84f699d251",
+  "llm_server": "Ollama 0.40.16 with OLLAMA_NUM_PARALLEL=4 and OLLAMA_KEEP_ALIVE=-1",
+  "decoding": "structured output (JSON schema), temperature 0, seed 0, num_ctx 8192",
+  "embedding": "BAAI/bge-large-en-v1.5"
+ },
+ "fixed_in_code": {
+  "shortlist": 5,
+  "hub_cut_in_links": 1000,
+  "abstract_chars_kept": 600,
+  "wiki_sample_pages": 40,
+  "label_free_min_group": 20,
+  "lookalikes": "a work and its adaptation, a person and their family, a vehicle and its model, a place and an event",
+  "qualifier_example": "\"Mercury (planet)\"",
+  "non_article_namespaces": ["Category", "File", "Template", "User", "Forum", "Help", "MediaWiki", "Board", "Thread", "Message_Wall", "Portal"]
+ },
+ "common_args": ["--stage", "all", "--out", "results/kgtrack_generic", "--embedding-model", "BAAI/bge-large-en-v1.5",
+                 "--llm-model", "gemma4:26b", "--workers", "4", "--seed", "13", "--prompt-text", "names",
+                 "--accept-precision", "0.97", "--budget", "0.02"],
+ "runs": {
+  "split": {
+   "args": ["--train-on", "split", "--demos", "auto"],
+   "labels": "each pair's own validation split (20% of its reference)",
+   "solved_examples": "3 from the pair's own validation questions",
+   "outputs": "results/kgtrack_generic/<pair>/ and results/kgtrack_generic/summary.md",
+   "expected_calls": 12938
+  },
+  "held-out": {
+   "args": ["--train-on", "other-pairs", "--demos", "auto", "--held-out-thresholds", "label-free"],
+   "labels": "none from the matched pair: the scorer, router, fusion weight and anchor-check gate come from the other four pairs' full references",
+   "solved_examples": "none",
+   "outputs": "results/kgtrack_generic/other-pairs/<pair>/ and results/kgtrack_generic/other-pairs/summary.md",
+   "expected_calls": 24196
+  }
+ },
+ "decisions": [
+  {"setting": "wiki text in the prompt", "value": "names: the wiki's name read from its address", "where": "step 3, decision 1", "evidence": "results/kgtrack_generic/step3_results.md"},
+  {"setting": "solved examples, split run", "value": "3 from the pair's own validation questions", "where": "step 3, decision 2", "evidence": "results/kgtrack_generic/step3_results.md"},
+  {"setting": "questions per LLM call", "value": "1", "where": "step 3, decision 3", "evidence": "results/kgtrack_generic/step3_results.md"},
+  {"setting": "solved examples, held-out run", "value": "none", "where": "step 3, decision 4, rechecked under the final held-out routing", "evidence": "results/kgtrack_generic/step3_results.md"},
+  {"setting": "auto-accept precision target", "value": 0.97, "where": "step 4", "evidence": "results/kgtrack_generic/step4_results.md"},
+  {"setting": "reject budget", "value": 0.02, "where": "routing study, confirmed in step 4", "evidence": "results/kgtrack_generic/step4_results.md"},
+  {"setting": "held-out thresholds", "value": "label-free: largest top group with mean router score >= 0.97; reject cut at 2% expected-match loss", "where": "step 4", "evidence": "results/kgtrack_generic/step4_results.md"},
+  {"setting": "anchor check", "value": "re-point anchors only if that fixes more labelled anchors than it breaks (split: own validation anchors; held-out: the training pairs' anchors)", "where": "build, step 2", "evidence": "README.md"},
+  {"setting": "fusion weight", "value": "best validation Hits@1 (split); best Hits@1 on the training pairs (held-out)", "where": "build, step 2", "evidence": "README.md"},
+  {"setting": "dataset-specific rules", "value": "none: the Memory Alpha namespace rule and the Marvel episode rule were removed", "where": "step 1", "evidence": "README.md"}
+ ]
+}

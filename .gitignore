@@ -1,0 +1,17 @@
+venv/
+__pycache__/
+.pytest_cache/
+.cache/
+results/*_nollm/
+*.log
+.DS_Store
+
+# Large or regenerable run outputs: kept on disk, not in git
+*.pkl
+*.npy
+*.npz
+alignment.rdf
+predictions.csv
+llm_decisions.jsonl
+results/kgtrack_check/
+results/kgtrack_ablation/

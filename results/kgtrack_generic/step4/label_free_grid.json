@@ -1,0 +1,284 @@
+{
+ "other-pairs label-free, accept 97%, loss 2%": {
+  "marvelcinematicuniverse-marvel": {
+   "val_floor": 0.7351351351351351,
+   "val_ceiling": 0.8750000000000001,
+   "test_floor": 0.7226440375167485,
+   "test_ceiling": 0.8738884397736459,
+   "calls": 5467,
+   "accepted": 258,
+   "cut": 0.01759052389043786
+  },
+  "memoryalpha-memorybeta": {
+   "val_floor": 0.8977176669484361,
+   "val_ceiling": 0.956029134070677,
+   "test_floor": 0.8975319991514037,
+   "test_ceiling": 0.9610810810810811,
+   "calls": 10866,
+   "accepted": 1352,
+   "cut": 0.03325128598939553
+  },
+  "memoryalpha-stexpanded": {
+   "val_floor": 0.9397590361445783,
+   "val_ceiling": 0.9796511627906976,
+   "test_floor": 0.9407351837959489,
+   "test_ceiling": 0.9770658900618857,
+   "calls": 4865,
+   "accepted": 233,
+   "cut": 0.02692555723430571
+  },
+  "starwars-swg": {
+   "val_floor": 0.8198433420365535,
+   "val_ceiling": 0.9108433734939759,
+   "test_floor": 0.8085106382978723,
+   "test_ceiling": 0.8979591836734694,
+   "calls": 1056,
+   "accepted": 184,
+   "cut": 0.0397037343325685
+  },
+  "starwars-swtor": {
+   "val_floor": 0.9365671641791044,
+   "val_ceiling": 0.9595588235294118,
+   "test_floor": 0.9163533834586466,
+   "test_ceiling": 0.9539748953974895,
+   "calls": 558,
+   "accepted": 155,
+   "cut": 0.22744782192046847
+  }
+ },
+ "other-pairs label-free, accept 97%, loss 5%": {
+  "marvelcinematicuniverse-marvel": {
+   "val_floor": 0.7351351351351351,
+   "val_ceiling": 0.8445945945945946,
+   "test_floor": 0.7226440375167485,
+   "test_ceiling": 0.8430232558139535,
+   "calls": 3019,
+   "accepted": 258,
+   "cut": 0.07437831512167921
+  },
+  "memoryalpha-memorybeta": {
+   "val_floor": 0.8977176669484361,
+   "val_ceiling": 0.9515036575453808,
+   "test_floor": 0.8975319991514037,
+   "test_ceiling": 0.9567813284483344,
+   "calls": 4399,
+   "accepted": 1352,
+   "cut": 0.15090915646593633
+  },
+  "memoryalpha-stexpanded": {
+   "val_floor": 0.9397590361445783,
+   "val_ceiling": 0.9781659388646288,
+   "test_floor": 0.9407351837959489,
+   "test_ceiling": 0.975200583515682,
+   "calls": 2437,
+   "accepted": 233,
+   "cut": 0.08096772021219226
+  },
+  "starwars-swg": {
+   "val_floor": 0.8198433420365535,
+   "val_ceiling": 0.864321608040201,
+   "test_floor": 0.8085106382978723,
+   "test_ceiling": 0.8631578947368421,
+   "calls": 463,
+   "accepted": 184,
+   "cut": 0.3551726285449949
+  },
+  "starwars-swtor": {
+   "val_floor": 0.9365671641791044,
+   "val_ceiling": 0.9576427255985267,
+   "test_floor": 0.9163533834586466,
+   "test_ceiling": 0.9456419868791003,
+   "calls": 391,
+   "accepted": 155,
+   "cut": 0.8583975711301204
+  }
+ },
+ "other-pairs label-free, accept 97%, loss 10%": {
+  "marvelcinematicuniverse-marvel": {
+   "val_floor": 0.7351351351351351,
+   "val_ceiling": 0.8186528497409326,
+   "test_floor": 0.7226440375167485,
+   "test_ceiling": 0.8144680851063829,
+   "calls": 1773,
+   "accepted": 258,
+   "cut": 0.19571320814892998
+  },
+  "memoryalpha-memorybeta": {
+   "val_floor": 0.8977176669484361,
+   "val_ceiling": 0.9417555373256769,
+   "test_floor": 0.8975319991514037,
+   "test_ceiling": 0.9472098596371106,
+   "calls": 2459,
+   "accepted": 1352,
+   "cut": 0.703149599006219
+  },
+  "memoryalpha-stexpanded": {
+   "val_floor": 0.9397590361445783,
+   "val_ceiling": 0.9661266568483063,
+   "test_floor": 0.9407351837959489,
+   "test_ceiling": 0.9676708302718589,
+   "calls": 1158,
+   "accepted": 233,
+   "cut": 0.2727640254851782
+  },
+  "starwars-swg": {
+   "val_floor": 0.8198433420365535,
+   "val_ceiling": 0.841025641025641,
+   "test_floor": 0.8085106382978723,
+   "test_ceiling": 0.841640378548896,
+   "calls": 329,
+   "accepted": 184,
+   "cut": 0.8831826065171857
+  },
+  "starwars-swtor": {
+   "val_floor": 0.9365671641791044,
+   "val_ceiling": 0.9479553903345724,
+   "test_floor": 0.9163533834586466,
+   "test_ceiling": 0.9451476793248945,
+   "calls": 344,
+   "accepted": 155,
+   "cut": 1.0452779581745035
+  }
+ },
+ "other-pairs label-free, accept 99%, loss 2%": {
+  "marvelcinematicuniverse-marvel": {
+   "val_floor": 0.7155963302752293,
+   "val_ceiling": 0.8801313628899835,
+   "test_floor": 0.6995433789954337,
+   "test_ceiling": 0.8773775799271551,
+   "calls": 5646,
+   "accepted": 77,
+   "cut": 0.01759052389043786
+  },
+  "memoryalpha-memorybeta": {
+   "val_floor": 0.884703196347032,
+   "val_ceiling": 0.9565452091767881,
+   "test_floor": 0.8850204169353105,
+   "test_ceiling": 0.9626275596404676,
+   "calls": 11432,
+   "accepted": 785,
+   "cut": 0.03325128598939553
+  },
+  "memoryalpha-stexpanded": {
+   "val_floor": 0.9282442748091603,
+   "val_ceiling": 0.9810771470160117,
+   "test_floor": 0.9264201296225695,
+   "test_ceiling": 0.980349344978166,
+   "calls": 4973,
+   "accepted": 125,
+   "cut": 0.02692555723430571
+  },
+  "starwars-swg": {
+   "val_floor": 0.8010610079575597,
+   "val_ceiling": 0.9108433734939759,
+   "test_floor": 0.7807133421400264,
+   "test_ceiling": 0.8978365384615384,
+   "calls": 1169,
+   "accepted": 68,
+   "cut": 0.0397037343325685
+  },
+  "starwars-swtor": {
+   "val_floor": 0.9303201506591336,
+   "val_ceiling": 0.959409594095941,
+   "test_floor": 0.9131255901794145,
+   "test_ceiling": 0.9558344955834495,
+   "calls": 618,
+   "accepted": 92,
+   "cut": 0.22744782192046847
+  }
+ },
+ "other-pairs label-free, accept 99%, loss 5%": {
+  "marvelcinematicuniverse-marvel": {
+   "val_floor": 0.7155963302752293,
+   "val_ceiling": 0.8499156829679595,
+   "test_floor": 0.6995433789954337,
+   "test_ceiling": 0.8460898502495839,
+   "calls": 3187,
+   "accepted": 77,
+   "cut": 0.07437831512167921
+  },
+  "memoryalpha-memorybeta": {
+   "val_floor": 0.884703196347032,
+   "val_ceiling": 0.9514510442093843,
+   "test_floor": 0.8850204169353105,
+   "test_ceiling": 0.9581919370164246,
+   "calls": 4892,
+   "accepted": 785,
+   "cut": 0.15090915646593633
+  },
+  "memoryalpha-stexpanded": {
+   "val_floor": 0.9282442748091603,
+   "val_ceiling": 0.9795918367346939,
+   "test_floor": 0.9264201296225695,
+   "test_ceiling": 0.978490703609187,
+   "calls": 2545,
+   "accepted": 125,
+   "cut": 0.08096772021219226
+  },
+  "starwars-swg": {
+   "val_floor": 0.8010610079575597,
+   "val_ceiling": 0.864321608040201,
+   "test_floor": 0.7807133421400264,
+   "test_ceiling": 0.8622828784119105,
+   "calls": 573,
+   "accepted": 68,
+   "cut": 0.3551726285449949
+  },
+  "starwars-swtor": {
+   "val_floor": 0.9303201506591336,
+   "val_ceiling": 0.953617810760668,
+   "test_floor": 0.9131255901794145,
+   "test_ceiling": 0.947022972339428,
+   "calls": 443,
+   "accepted": 92,
+   "cut": 0.8583975711301204
+  }
+ },
+ "other-pairs label-free, accept 99%, loss 10%": {
+  "marvelcinematicuniverse-marvel": {
+   "val_floor": 0.7155963302752293,
+   "val_ceiling": 0.8241379310344827,
+   "test_floor": 0.6995433789954337,
+   "test_ceiling": 0.8175618073316283,
+   "calls": 1904,
+   "accepted": 77,
+   "cut": 0.19571320814892998
+  },
+  "memoryalpha-memorybeta": {
+   "val_floor": 0.884703196347032,
+   "val_ceiling": 0.9414019715224534,
+   "test_floor": 0.8850204169353105,
+   "test_ceiling": 0.9467544943049266,
+   "calls": 2807,
+   "accepted": 785,
+   "cut": 0.703149599006219
+  },
+  "memoryalpha-stexpanded": {
+   "val_floor": 0.9282442748091603,
+   "val_ceiling": 0.967551622418879,
+   "test_floor": 0.9264201296225695,
+   "test_ceiling": 0.9709878810135879,
+   "calls": 1260,
+   "accepted": 125,
+   "cut": 0.2727640254851782
+  },
+  "starwars-swg": {
+   "val_floor": 0.8010610079575597,
+   "val_ceiling": 0.8320413436692506,
+   "test_floor": 0.7807133421400264,
+   "test_ceiling": 0.8362944162436549,
+   "calls": 419,
+   "accepted": 68,
+   "cut": 0.8831826065171857
+  },
+  "starwars-swtor": {
+   "val_floor": 0.9303201506591336,
+   "val_ceiling": 0.9418386491557222,
+   "test_floor": 0.9131255901794145,
+   "test_ceiling": 0.9430588235294118,
+   "calls": 358,
+   "accepted": 92,
+   "cut": 1.0452779581745035
+  }
+ }
+}

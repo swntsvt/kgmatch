@@ -1,0 +1,283 @@
+{
+ "wiki": "swtor",
+ "domain": "swtor.wikia.com",
+ "pages": 4180,
+ "sample": [
+  {
+   "title": "Shayoto's master",
+   "types": [
+    "character"
+   ],
+   "text": "{{ #if: | An unnamed individual, was the Jedi Master of Shayoto."
+  },
+  {
+   "title": "Surge",
+   "types": [
+    "disambig"
+   ],
+   "text": ""
+  },
+  {
+   "title": "Bedoch",
+   "types": [
+    "character"
+   ],
+   "text": "{{ #if: | Bedoch is a Human male Jedi Master located at the Republic Foundation Museum in the Government District on the"
+  },
+  {
+   "title": "Mandalorian Champion (Dromund Kass)",
+   "types": [
+    "npc"
+   ],
+   "text": "Mandalorian Champions were a unit of Mandalorians training under Clan Farr, seeking improve themselves against beasts of"
+  },
+  {
+   "title": "Varek Tarn",
+   "types": [
+    "character"
+   ],
+   "text": "{{ #if: | Varek Tarn was a male Mandalorian warlord who fought during the Galactic War. Varek stole construction plans f"
+  },
+  {
+   "title": "Sonam-Ha'ar",
+   "types": [
+    "character"
+   ],
+   "text": "{{ #if: | Sonam-Ha'ar was a male Human Jedi Master who fought in the Great Hyperspace War and participated in the defens"
+  },
+  {
+   "title": "Nexu",
+   "types": [
+    "bestiary"
+   ],
+   "text": "Nexu are feline creatures native to the chilly forests of the Indona continent on the planet Cholganna. There are other "
+  },
+  {
+   "title": "Unidentified Sith Lord (Darth Bane's first Ruusan victim)",
+   "types": [
+    "character"
+   ],
+   "text": "{{ #if: | An unnamed Human male, was a Sith Lord."
+  },
+  {
+   "title": "Risha",
+   "types": [
+    "companion"
+   ],
+   "text": "Risha Drayen was a Human female who was born as a member of the Dubrillion aristocracy. She is forced to go into hiding "
+  },
+  {
+   "title": "Jon",
+   "types": [
+    "character"
+   ],
+   "text": "{{ #if: | Jon was a male human farmer who lived on Dantooine near the Jedi Enclave with his daughter, Ilsa, during the y"
+  },
+  {
+   "title": "Ybann",
+   "types": [
+    "npc"
+   ],
+   "text": "Ybann is a Hutt Baron-Surgeon of Lenico Colony Blue, a space station orbiting Lenico IV. At some point in 3,643 BBY, Yba"
+  },
+  {
+   "title": "Ferroh",
+   "types": [
+    "wookieepedia"
+   ],
+   "text": "{{ #if: | Ferroh was a Jedi Knight and a member of the Revanchist sect during the Mandalorian Wars. As a member of the R"
+  },
+  {
+   "title": "Mission:Botched Interrogation",
+   "types": [
+    "quest"
+   ],
+   "text": "This quest is a heroic 2+ quest and is repeatable."
+  },
+  {
+   "title": "Fia",
+   "types": [
+    "character"
+   ],
+   "text": "{{ #if: | Fia was a female Human Jedi Padawan studying Jedi teachings in Tython during the Cold War against the Sith Emp"
+  },
+  {
+   "title": "Dark Horse Comics",
+   "types": [
+    "stub"
+   ],
+   "text": "Dark Horse Comics is a publisher that has produced many Star Wars comics dating back to 1991. It has produced two comics"
+  },
+  {
+   "title": "Lower City",
+   "types": [],
+   "text": "Lower City is a city on the planet Taris. It is between Upper City and Undercity. It is very similar to a slums and is h"
+  },
+  {
+   "title": "Force Potency",
+   "types": [
+    "ability"
+   ],
+   "text": ""
+  },
+  {
+   "title": "Ood Bnar",
+   "types": [
+    "character"
+   ],
+   "text": "{{ #if: | Ood Bnar was a male Neti Jedi Master who had been alive since before the Great Hyperspace War. Bnar was born o"
+  },
+  {
+   "title": "Darth Glovoc",
+   "types": [
+    "character-k"
+   ],
+   "text": "Darth Glovoc was a male humanoid Sith Lord of the Sith Empire during the Jedi Civil War. He disappeared from Republic an"
+  },
+  {
+   "title": "Club Vertica Casino",
+   "types": [
+    "quote"
+   ],
+   "text": ""
+  },
+  {
+   "title": "Prolific Justice",
+   "types": [
+    "abilitiesforce"
+   ],
+   "text": "Force In Balance spreads your periodic Force Breach and Sever Force effects to the targets it damages, as long as it dam"
+  },
+  {
+   "title": "Unidentified Human apprentice",
+   "types": [
+    "character"
+   ],
+   "text": "{{ #if: | An unnamed individual, was a Human Jedi Padawan, during the founding days of the Jedi Order."
+  },
+  {
+   "title": "Darth Mekhis",
+   "types": [
+    "character"
+   ],
+   "text": "{{ #if: | Darth Mekhis was a female Sith Lord and scientist who fought for the Sith Empire during the Great Galactic War"
+  },
+  {
+   "title": "Republic Superweapon Initiative",
+   "types": [
+    "organisation"
+   ],
+   "text": "The Republic Superweapon Initiative was a scientific and engineering division run by the Galactic Republic."
+  },
+  {
+   "title": "Tetan Assault ship",
+   "types": [
+    "starship"
+   ],
+   "text": "Tetan Assault Ships were military troop carriers used by the Krath and Sith Empire during the Great Sith War."
+  },
+  {
+   "title": "Outpost Ghrent",
+   "types": [
+    "stub"
+   ],
+   "text": "Outpost Ghrent is located along the Southern Cliffs in The Glarus Valley on Alderaan."
+  },
+  {
+   "title": "Items and Equipment",
+   "types": [
+    "quote"
+   ],
+   "text": "While exploring the galaxy, you obtain various items that help you on your journey. To hold all these items, you\u2019re give"
+  },
+  {
+   "title": "Unidentified Sith Overseer",
+   "types": [
+    "character"
+   ],
+   "text": "{{ #if: | An unnamed individual, was a female Sith Lady and Sith Overseer, during the Galactic War."
+  },
+  {
+   "title": "The Imperial Guard",
+   "types": [
+    "quote"
+   ],
+   "text": "The Imperial Guard, also known as the Emperor's Guard, is a force of elite warriors who served the Sith Emperor of the r"
+  },
+  {
+   "title": "Mandalorian Dungeon ship",
+   "types": [
+    "starship"
+   ],
+   "text": "The Mandalorian dungeon ship, was a warship and mobile prison used by the Mandalorian Neo-Crusaders during the Mandalori"
+  },
+  {
+   "title": "Carnivore",
+   "types": [
+    "stub"
+   ],
+   "text": "Carnivore is an NPC class type."
+  },
+  {
+   "title": "Ak'ghal Usar",
+   "types": [
+    "quote"
+   ],
+   "text": "Ak'ghal Usar on Wookieepedia"
+  },
+  {
+   "title": "Dantooine",
+   "types": [
+    "planet"
+   ],
+   "text": "Mostly an agricultural world, Dantooine was nonetheless an important colony in the Outer Rim. The Galactic Republic had "
+  },
+  {
+   "title": "Skavak",
+   "types": [
+    "character"
+   ],
+   "text": "{{ #if: | Skavak was a Human smuggler, gunrunner and gambler who was most remembered and hunted for his incredible abili"
+  },
+  {
+   "title": "306 BTC",
+   "types": [
+    "year"
+   ],
+   "text": "The following events took place in 306 BTC."
+  },
+  {
+   "title": "Vorin",
+   "types": [
+    "character"
+   ],
+   "text": "{{ #if: | Vorin was a Human male Jedi Consular, during the Great Galactic War."
+  },
+  {
+   "title": "Qiltakka",
+   "types": [
+    "npc"
+   ],
+   "text": "Qiltakka is a Hutt doctor at Lenico Colony Blue on Nar Shaddaa. He, along with Ybann, were confronted and killed by Sith"
+  },
+  {
+   "title": "Lightning (Discipline)",
+   "types": [],
+   "text": "Lightning is one of the three Disciplines avaible for the Sorcerer Advanced Class. It focuses on long-range burst damage"
+  },
+  {
+   "title": "Planets",
+   "types": [
+    "reflist"
+   ],
+   "text": "While there are countless worlds in the Galaxy, the following planets (and moons) can be traveled to via the galaxy map "
+  },
+  {
+   "title": "Carth Onasi",
+   "types": [
+    "wookieepedia"
+   ],
+   "text": "Carth Onasi was a famed Republic soldier and pilot during the Mandalorian Wars and the Jedi Civil War."
+  }
+ ]
+}

@@ -1,0 +1,812 @@
+{
+ "marvelcinematicuniverse-marvel": {
+  "pair": "marvelcinematicuniverse-marvel",
+  "query_wiki": "marvelcinematicuniverse",
+  "target_wiki": "marvel",
+  "llm_model": "gemma4:26b",
+  "limit_llm": 0,
+  "routing": {
+   "queries": 17187,
+   "anchors": 1943,
+   "flagged_anchors": 695,
+   "accepted": 185,
+   "llm": 2351,
+   "rejected": 12708,
+   "accept_threshold": 0.9997219607742948,
+   "reject_threshold": 0.06027510487824814,
+   "budget": 0.02,
+   "accept_precision_target": 0.99,
+   "accepted_test_precision": 0.9315068493150684,
+   "accepted_test_judged": 73,
+   "dense": true,
+   "fusion_weight": 1.0
+  },
+  "instances": {
+   "anchors_only": {
+    "test": {
+     "precision": 0.8844339622641509,
+     "recall": 0.5668934240362812,
+     "f1": 0.6909258406264395,
+     "tp": 750,
+     "fp": 98,
+     "reference": 1323
+    },
+    "all": {
+     "precision": 0.8885741265344664,
+     "recall": 0.5692679975801573,
+     "f1": 0.693952802359882,
+     "tp": 941,
+     "fp": 118,
+     "reference": 1653
+    }
+   },
+   "phase1_2": {
+    "test": {
+     "precision": 0.8881650380021715,
+     "recall": 0.618291761148904,
+     "f1": 0.7290552584670232,
+     "tp": 818,
+     "fp": 103,
+     "reference": 1323
+    },
+    "all": {
+     "precision": 0.8914185639229422,
+     "recall": 0.6158499697519662,
+     "f1": 0.7284436493738821,
+     "tp": 1018,
+     "fp": 124,
+     "reference": 1653
+    }
+   },
+   "phase1_2_3": {
+    "test": {
+     "precision": 0.8618881118881119,
+     "recall": 0.745275888133031,
+     "f1": 0.7993514389947305,
+     "tp": 986,
+     "fp": 158,
+     "reference": 1323
+    },
+    "all": {
+     "precision": 0.8635724331926864,
+     "recall": 0.7428917120387175,
+     "f1": 0.7986991869918699,
+     "tp": 1228,
+     "fp": 194,
+     "reference": 1653
+    }
+   }
+  },
+  "schema": {
+   "class": {
+    "sources": 55,
+    "targets": 186,
+    "questions": 46,
+    "reference": 2,
+    "exact_label": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 2,
+     "fp": 0,
+     "reference": 2
+    },
+    "llm": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 2,
+     "fp": 0,
+     "reference": 2
+    }
+   },
+   "property": {
+    "sources": 147,
+    "targets": 139,
+    "questions": 124,
+    "reference": 11,
+    "exact_label": {
+     "precision": 1.0,
+     "recall": 0.9090909090909091,
+     "f1": 0.9523809523809523,
+     "tp": 10,
+     "fp": 0,
+     "reference": 11
+    },
+    "llm": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 11,
+     "fp": 0,
+     "reference": 11
+    }
+   }
+  },
+  "overall_all_sources": {
+   "precision": 0.864808362369338,
+   "recall": 0.7448979591836735,
+   "f1": 0.8003869719445342,
+   "tp": 1241,
+   "fp": 194,
+   "reference": 1666
+  },
+  "llm": {
+   "page_questions": 2351,
+   "anchor_checks": 695,
+   "schema_questions": 170,
+   "calls": 3216,
+   "new_calls": 3216,
+   "unparsed": 0,
+   "said_none": 1057,
+   "picked_top1": 429,
+   "picked_other": 282,
+   "test_reference_questions": 299,
+   "test_reference_right": 169,
+   "test_reference_answer_in_list": 239,
+   "anchor_check_used": false,
+   "anchor_check_val_fixes": 4,
+   "anchor_check_val_breaks": 54,
+   "anchors_proposed": 407,
+   "anchors_repointed": 0,
+   "anchor_fixes_test": 26,
+   "anchor_breaks_test": 215,
+   "seconds": 3078.039866207866
+  },
+  "demos": [
+   "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Portland",
+   "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Valkyries",
+   "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/No_Regrets"
+  ],
+  "seconds_prepare": 675.1432222919539,
+  "seconds_match": 3078.055674916832
+ },
+ "memoryalpha-memorybeta": {
+  "pair": "memoryalpha-memorybeta",
+  "query_wiki": "memoryalpha",
+  "target_wiki": "memorybeta",
+  "llm_model": "gemma4:26b",
+  "limit_llm": 0,
+  "routing": {
+   "queries": 45828,
+   "anchors": 10874,
+   "flagged_anchors": 1395,
+   "accepted": 1018,
+   "llm": 2019,
+   "rejected": 31906,
+   "accept_threshold": 0.9997219607742948,
+   "reject_threshold": 0.20726110602427691,
+   "budget": 0.02,
+   "accept_precision_target": 0.99,
+   "accepted_test_precision": 0.9786856127886323,
+   "accepted_test_judged": 563,
+   "dense": true,
+   "fusion_weight": 0.2
+  },
+  "instances": {
+   "anchors_only": {
+    "test": {
+     "precision": 0.9456326530612245,
+     "recall": 0.7789133942980097,
+     "f1": 0.8542142909814912,
+     "tp": 5792,
+     "fp": 333,
+     "reference": 7436
+    },
+    "all": {
+     "precision": 0.9444806464225205,
+     "recall": 0.7796664873587951,
+     "f1": 0.8541961338991042,
+     "tp": 7247,
+     "fp": 426,
+     "reference": 9295
+    }
+   },
+   "phase1_2": {
+    "test": {
+     "precision": 0.9488177192457348,
+     "recall": 0.8526089295320065,
+     "f1": 0.8981442130613402,
+     "tp": 6340,
+     "fp": 342,
+     "reference": 7436
+    },
+    "all": {
+     "precision": 0.9482964021920419,
+     "recall": 0.8563743948359333,
+     "f1": 0.8999943467691786,
+     "tp": 7960,
+     "fp": 434,
+     "reference": 9295
+    }
+   },
+   "phase1_2_3": {
+    "test": {
+     "precision": 0.9591103743610996,
+     "recall": 0.9337009144701452,
+     "f1": 0.9462350936967633,
+     "tp": 6943,
+     "fp": 296,
+     "reference": 7436
+    },
+    "all": {
+     "precision": 0.9580937638213181,
+     "recall": 0.9322216245293168,
+     "f1": 0.9449806423469109,
+     "tp": 8665,
+     "fp": 379,
+     "reference": 9295
+    }
+   }
+  },
+  "schema": {
+   "class": {
+    "sources": 181,
+    "targets": 240,
+    "questions": 150,
+    "reference": 14,
+    "exact_label": {
+     "precision": 1.0,
+     "recall": 0.2857142857142857,
+     "f1": 0.4444444444444445,
+     "tp": 4,
+     "fp": 0,
+     "reference": 14
+    },
+    "llm": {
+     "precision": 1.0,
+     "recall": 0.7142857142857143,
+     "f1": 0.8333333333333333,
+     "tp": 10,
+     "fp": 0,
+     "reference": 14
+    }
+   },
+   "property": {
+    "sources": 325,
+    "targets": 423,
+    "questions": 221,
+    "reference": 53,
+    "exact_label": {
+     "precision": 1.0,
+     "recall": 0.9056603773584906,
+     "f1": 0.9504950495049505,
+     "tp": 48,
+     "fp": 0,
+     "reference": 53
+    },
+    "llm": {
+     "precision": 0.9615384615384616,
+     "recall": 0.9433962264150944,
+     "f1": 0.9523809523809524,
+     "tp": 50,
+     "fp": 2,
+     "reference": 53
+    }
+   }
+  },
+  "overall_all_sources": {
+   "precision": 0.958159455304195,
+   "recall": 0.9319589831232643,
+   "f1": 0.9448776261641758,
+   "tp": 8725,
+   "fp": 381,
+   "reference": 9362
+  },
+  "llm": {
+   "page_questions": 2019,
+   "anchor_checks": 1395,
+   "schema_questions": 371,
+   "calls": 3785,
+   "new_calls": 3785,
+   "unparsed": 0,
+   "said_none": 666,
+   "picked_top1": 884,
+   "picked_other": 94,
+   "test_reference_questions": 608,
+   "test_reference_right": 533,
+   "test_reference_answer_in_list": 580,
+   "anchor_check_used": true,
+   "anchor_check_val_fixes": 20,
+   "anchor_check_val_breaks": 3,
+   "anchors_proposed": 244,
+   "anchors_repointed": 244,
+   "anchor_fixes_test": 90,
+   "anchor_breaks_test": 14,
+   "seconds": 3104.827869791072
+  },
+  "demos": [
+   "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Mirt",
+   "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Voyager_series",
+   "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Sirens"
+  ],
+  "seconds_prepare": 91.38263379200362,
+  "seconds_match": 3104.9194174159784
+ },
+ "memoryalpha-stexpanded": {
+  "pair": "memoryalpha-stexpanded",
+  "query_wiki": "stexpanded",
+  "target_wiki": "memoryalpha",
+  "llm_model": "gemma4:26b",
+  "limit_llm": 0,
+  "routing": {
+   "queries": 13426,
+   "anchors": 2594,
+   "flagged_anchors": 346,
+   "accepted": 127,
+   "llm": 1445,
+   "rejected": 9260,
+   "accept_threshold": 0.9997219607742948,
+   "reject_threshold": 0.07200791046124641,
+   "budget": 0.02,
+   "accept_precision_target": 0.99,
+   "accepted_test_precision": 0.9705882352941176,
+   "accepted_test_judged": 68,
+   "dense": true,
+   "fusion_weight": 0.4
+  },
+  "instances": {
+   "anchors_only": {
+    "test": {
+     "precision": 0.9823529411764705,
+     "recall": 0.8471014492753624,
+     "f1": 0.9097276264591441,
+     "tp": 1169,
+     "fp": 21,
+     "reference": 1380
+    },
+    "all": {
+     "precision": 0.9824797843665768,
+     "recall": 0.8452173913043478,
+     "f1": 0.908694297288875,
+     "tp": 1458,
+     "fp": 26,
+     "reference": 1725
+    }
+   },
+   "phase1_2": {
+    "test": {
+     "precision": 0.9817170111287759,
+     "recall": 0.894927536231884,
+     "f1": 0.9363153904473086,
+     "tp": 1235,
+     "fp": 23,
+     "reference": 1380
+    },
+    "all": {
+     "precision": 0.982108626198083,
+     "recall": 0.8910144927536232,
+     "f1": 0.9343465045592705,
+     "tp": 1537,
+     "fp": 28,
+     "reference": 1725
+    }
+   },
+   "phase1_2_3": {
+    "test": {
+     "precision": 0.9785661492978566,
+     "recall": 0.9594202898550724,
+     "f1": 0.9688986461763629,
+     "tp": 1324,
+     "fp": 29,
+     "reference": 1380
+    },
+    "all": {
+     "precision": 0.9780805687203792,
+     "recall": 0.9571014492753623,
+     "f1": 0.9674772927043657,
+     "tp": 1651,
+     "fp": 37,
+     "reference": 1725
+    }
+   }
+  },
+  "schema": {
+   "class": {
+    "sources": 283,
+    "targets": 181,
+    "questions": 234,
+    "reference": 13,
+    "exact_label": {
+     "precision": 1.0,
+     "recall": 0.5384615384615384,
+     "f1": 0.7000000000000001,
+     "tp": 7,
+     "fp": 0,
+     "reference": 13
+    },
+    "llm": {
+     "precision": 0.9,
+     "recall": 0.6923076923076923,
+     "f1": 0.7826086956521738,
+     "tp": 9,
+     "fp": 1,
+     "reference": 13
+    }
+   },
+   "property": {
+    "sources": 202,
+    "targets": 325,
+    "questions": 122,
+    "reference": 41,
+    "exact_label": {
+     "precision": 0.9743589743589743,
+     "recall": 0.926829268292683,
+     "f1": 0.9500000000000001,
+     "tp": 38,
+     "fp": 1,
+     "reference": 41
+    },
+    "llm": {
+     "precision": 0.9512195121951219,
+     "recall": 0.9512195121951219,
+     "f1": 0.9512195121951219,
+     "tp": 39,
+     "fp": 2,
+     "reference": 41
+    }
+   }
+  },
+  "overall_all_sources": {
+   "precision": 0.9769982748706153,
+   "recall": 0.9550309162450815,
+   "f1": 0.9658897100625355,
+   "tp": 1699,
+   "fp": 40,
+   "reference": 1779
+  },
+  "llm": {
+   "page_questions": 1445,
+   "anchor_checks": 346,
+   "schema_questions": 356,
+   "calls": 2147,
+   "new_calls": 2147,
+   "unparsed": 0,
+   "said_none": 950,
+   "picked_top1": 206,
+   "picked_other": 30,
+   "test_reference_questions": 105,
+   "test_reference_right": 91,
+   "test_reference_answer_in_list": 99,
+   "anchor_check_used": true,
+   "anchor_check_val_fixes": 1,
+   "anchor_check_val_breaks": 0,
+   "anchors_proposed": 20,
+   "anchors_repointed": 20,
+   "anchor_fixes_test": 7,
+   "anchor_breaks_test": 2,
+   "seconds": 1999.003057166934
+  },
+  "demos": [
+   "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Fitzpatrick",
+   "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Isolation_bay",
+   "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/IKS_Che%27gra"
+  ],
+  "seconds_prepare": 35.52729579200968,
+  "seconds_match": 1999.0218799998984
+ },
+ "starwars-swg": {
+  "pair": "starwars-swg",
+  "query_wiki": "swg",
+  "target_wiki": "starwars",
+  "llm_model": "gemma4:26b",
+  "limit_llm": 0,
+  "routing": {
+   "queries": 9634,
+   "anchors": 1568,
+   "flagged_anchors": 174,
+   "accepted": 69,
+   "llm": 3189,
+   "rejected": 4808,
+   "accept_threshold": 0.9997219607742948,
+   "reject_threshold": 0.008564329796539745,
+   "budget": 0.02,
+   "accept_precision_target": 0.99,
+   "accepted_test_precision": 0.96875,
+   "accepted_test_judged": 32,
+   "dense": true,
+   "fusion_weight": 0.2
+  },
+  "instances": {
+   "anchors_only": {
+    "test": {
+     "precision": 0.9273021001615509,
+     "recall": 0.6545039908779932,
+     "f1": 0.767379679144385,
+     "tp": 574,
+     "fp": 45,
+     "reference": 877
+    },
+    "all": {
+     "precision": 0.9327296248382924,
+     "recall": 0.6578467153284672,
+     "f1": 0.7715355805243446,
+     "tp": 721,
+     "fp": 52,
+     "reference": 1096
+    }
+   },
+   "phase1_2": {
+    "test": {
+     "precision": 0.9292307692307692,
+     "recall": 0.6887115165336374,
+     "f1": 0.7910936476751801,
+     "tp": 604,
+     "fp": 46,
+     "reference": 877
+    },
+    "all": {
+     "precision": 0.9346485819975339,
+     "recall": 0.6916058394160584,
+     "f1": 0.7949659150498164,
+     "tp": 758,
+     "fp": 53,
+     "reference": 1096
+    }
+   },
+   "phase1_2_3": {
+    "test": {
+     "precision": 0.9280487804878049,
+     "recall": 0.8677309007981756,
+     "f1": 0.8968768414849735,
+     "tp": 761,
+     "fp": 59,
+     "reference": 877
+    },
+    "all": {
+     "precision": 0.93359375,
+     "recall": 0.8722627737226277,
+     "f1": 0.9018867924528302,
+     "tp": 956,
+     "fp": 68,
+     "reference": 1096
+    }
+   }
+  },
+  "schema": {
+   "class": {
+    "sources": 67,
+    "targets": 269,
+    "questions": 55,
+    "reference": 5,
+    "exact_label": {
+     "precision": 1.0,
+     "recall": 0.6,
+     "f1": 0.7499999999999999,
+     "tp": 3,
+     "fp": 0,
+     "reference": 5
+    },
+    "llm": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 5,
+     "fp": 0,
+     "reference": 5
+    }
+   },
+   "property": {
+    "sources": 148,
+    "targets": 700,
+    "questions": 103,
+    "reference": 20,
+    "exact_label": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 20,
+     "fp": 0,
+     "reference": 20
+    },
+    "llm": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 20,
+     "fp": 0,
+     "reference": 20
+    }
+   }
+  },
+  "overall_all_sources": {
+   "precision": 0.9351763584366063,
+   "recall": 0.8751115075825157,
+   "f1": 0.9041474654377881,
+   "tp": 981,
+   "fp": 68,
+   "reference": 1121
+  },
+  "llm": {
+   "page_questions": 3189,
+   "anchor_checks": 174,
+   "schema_questions": 158,
+   "calls": 3521,
+   "new_calls": 3521,
+   "unparsed": 0,
+   "said_none": 2006,
+   "picked_top1": 504,
+   "picked_other": 102,
+   "test_reference_questions": 205,
+   "test_reference_right": 158,
+   "test_reference_answer_in_list": 192,
+   "anchor_check_used": false,
+   "anchor_check_val_fixes": 0,
+   "anchor_check_val_breaks": 0,
+   "anchors_proposed": 25,
+   "anchors_repointed": 0,
+   "anchor_fixes_test": 5,
+   "anchor_breaks_test": 0,
+   "seconds": 3327.974817707902
+  },
+  "demos": [
+   "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Imperial_Spec_Ops_armour",
+   "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Commander_Dulios",
+   "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Sith_Speeder"
+  ],
+  "seconds_prepare": 60.35812949994579,
+  "seconds_match": 3328.02101954096
+ },
+ "starwars-swtor": {
+  "pair": "starwars-swtor",
+  "query_wiki": "swtor",
+  "target_wiki": "starwars",
+  "llm_model": "gemma4:26b",
+  "limit_llm": 0,
+  "routing": {
+   "queries": 4180,
+   "anchors": 2372,
+   "flagged_anchors": 309,
+   "accepted": 64,
+   "llm": 265,
+   "rejected": 1479,
+   "accept_threshold": 0.9997219607742948,
+   "reject_threshold": 0.3326137004908587,
+   "budget": 0.02,
+   "accept_precision_target": 0.99,
+   "accepted_test_precision": 0.95,
+   "accepted_test_judged": 20,
+   "dense": true,
+   "fusion_weight": 0.6
+  },
+  "instances": {
+   "anchors_only": {
+    "test": {
+     "precision": 0.9398194583751254,
+     "recall": 0.8620055197792088,
+     "f1": 0.8992322456813818,
+     "tp": 937,
+     "fp": 60,
+     "reference": 1087
+    },
+    "all": {
+     "precision": 0.9416932907348243,
+     "recall": 0.8681885125184094,
+     "f1": 0.903448275862069,
+     "tp": 1179,
+     "fp": 73,
+     "reference": 1358
+    }
+   },
+   "phase1_2": {
+    "test": {
+     "precision": 0.9428007889546351,
+     "recall": 0.8794848206071757,
+     "f1": 0.9100428367444076,
+     "tp": 956,
+     "fp": 58,
+     "reference": 1087
+    },
+    "all": {
+     "precision": 0.9442700156985872,
+     "recall": 0.885861561119293,
+     "f1": 0.9141337386018237,
+     "tp": 1203,
+     "fp": 71,
+     "reference": 1358
+    }
+   },
+   "phase1_2_3": {
+    "test": {
+     "precision": 0.9372071227741331,
+     "recall": 0.9199632014719411,
+     "f1": 0.9285051067780873,
+     "tp": 1000,
+     "fp": 67,
+     "reference": 1087
+    },
+    "all": {
+     "precision": 0.9386686611817502,
+     "recall": 0.9241531664212077,
+     "f1": 0.9313543599257884,
+     "tp": 1255,
+     "fp": 82,
+     "reference": 1358
+    }
+   }
+  },
+  "schema": {
+   "class": {
+    "sources": 101,
+    "targets": 269,
+    "questions": 70,
+    "reference": 15,
+    "exact_label": {
+     "precision": 1.0,
+     "recall": 0.8,
+     "f1": 0.888888888888889,
+     "tp": 12,
+     "fp": 0,
+     "reference": 15
+    },
+    "llm": {
+     "precision": 1.0,
+     "recall": 0.9333333333333333,
+     "f1": 0.9655172413793104,
+     "tp": 14,
+     "fp": 0,
+     "reference": 15
+    }
+   },
+   "property": {
+    "sources": 368,
+    "targets": 700,
+    "questions": 259,
+    "reference": 56,
+    "exact_label": {
+     "precision": 1.0,
+     "recall": 0.8928571428571429,
+     "f1": 0.9433962264150945,
+     "tp": 50,
+     "fp": 0,
+     "reference": 56
+    },
+    "llm": {
+     "precision": 0.9818181818181818,
+     "recall": 0.9642857142857143,
+     "f1": 0.972972972972973,
+     "tp": 54,
+     "fp": 1,
+     "reference": 56
+    }
+   }
+  },
+  "overall_all_sources": {
+   "precision": 0.9409672830725462,
+   "recall": 0.9258222533240028,
+   "f1": 0.9333333333333333,
+   "tp": 1323,
+   "fp": 83,
+   "reference": 1429
+  },
+  "llm": {
+   "page_questions": 265,
+   "anchor_checks": 309,
+   "schema_questions": 329,
+   "calls": 903,
+   "new_calls": 903,
+   "unparsed": 0,
+   "said_none": 66,
+   "picked_top1": 126,
+   "picked_other": 20,
+   "test_reference_questions": 53,
+   "test_reference_right": 45,
+   "test_reference_answer_in_list": 51,
+   "anchor_check_used": false,
+   "anchor_check_val_fixes": 2,
+   "anchor_check_val_breaks": 2,
+   "anchors_proposed": 98,
+   "anchors_repointed": 0,
+   "anchor_fixes_test": 26,
+   "anchor_breaks_test": 11,
+   "seconds": 742.4827785000671
+  },
+  "demos": [
+   "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Jon",
+   "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Jedi_Knight_(rank)",
+   "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Sith_apprentice"
+  ],
+  "seconds_prepare": 39.208233708981425,
+  "seconds_match": 742.4882681670133
+ }
+}

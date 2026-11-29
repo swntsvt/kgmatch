@@ -1,0 +1,50 @@
+{
+ "marvel": {
+  "description": "A comprehensive database of Marvel Comics characters and storylines",
+  "domain": "marvel.wikia.com",
+  "name": "Marvel Wiki",
+  "topic": "Marvel"
+ },
+ "marvelcinematicuniverse": {
+  "description": "Information regarding characters, actors, and events in the franchise",
+  "domain": "marvelcinematicuniverse.wikia.com",
+  "name": "Marvel Cinematic Universe Wiki",
+  "topic": "Marvel Cinematic Universe"
+ },
+ "memoryalpha": {
+  "description": "An encyclopedia of characters, technology, and lore",
+  "domain": "memory-alpha.wikia.com",
+  "name": "Memory Alpha",
+  "topic": "Star Trek"
+ },
+ "memorybeta": {
+  "description": "An encyclopedia of expanded Star Trek universe lore",
+  "domain": "memory-beta.wikia.com",
+  "name": "Memory Beta",
+  "topic": "Star Trek"
+ },
+ "starwars": {
+  "description": "An encyclopedia of characters, planets, and lore",
+  "domain": "starwars.wikia.com",
+  "name": "Star Wars Wiki",
+  "topic": "Star Wars"
+ },
+ "stexpanded": {
+  "description": "Fan-created Star Trek characters, ships, battles, and stories",
+  "domain": "stexpanded.wikia.com",
+  "name": "stexpanded.wikia.com",
+  "topic": "Star Trek"
+ },
+ "swg": {
+  "description": "Information and guides for Star Wars Galaxies players",
+  "domain": "swg.wikia.com",
+  "name": "My English Wiki",
+  "topic": "Star Wars Galaxies"
+ },
+ "swtor": {
+  "description": "Information about characters, quests, and lore in the game",
+  "domain": "swtor.wikia.com",
+  "name": "SWTOR Wiki",
+  "topic": "Star Wars: The Old Republic"
+ }
+}

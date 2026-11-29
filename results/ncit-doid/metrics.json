@@ -1,0 +1,319 @@
+{
+  "test": {
+    "ranking": {
+      "phase1": {
+        "recall_at_20": 0.9855161787365178,
+        "hits_at_1": 0.9226502311248074,
+        "mrr": 0.9452772184378679
+      },
+      "phase2": {
+        "recall_at_5": 0.9833590138674885,
+        "hits_at_1": 0.9451463790446841,
+        "mrr": 0.9629176755447941
+      }
+    },
+    "matching": {
+      "phase1_only": {
+        "precision": 0.9496204278812974,
+        "recall": 0.834445118253487,
+        "f1": 0.8883150419625564,
+        "tp": 2752,
+        "predicted": 2898,
+        "reference": 3298,
+        "accuracy": 0.8480739599383668
+      },
+      "phase1_2": {
+        "precision": 0.9510395707578806,
+        "recall": 0.8599151000606429,
+        "f1": 0.9031847133757961,
+        "tp": 2836,
+        "predicted": 2982,
+        "reference": 3298,
+        "accuracy": 0.873959938366718
+      },
+      "phase1_2_3": {
+        "precision": 0.964390721986279,
+        "recall": 0.8950879320800486,
+        "f1": 0.9284478691618179,
+        "tp": 2952,
+        "predicted": 3061,
+        "reference": 3298,
+        "accuracy": 0.9097072419106318
+      },
+      "phase1_2_3_greedy": {
+        "precision": 0.9627450980392157,
+        "recall": 0.8932686476652517,
+        "f1": 0.9267065114815981,
+        "tp": 2946,
+        "predicted": 3060,
+        "reference": 3298,
+        "accuracy": 0.9078582434514638
+      }
+    },
+    "routing": {
+      "anchor": 1992,
+      "accept": 46,
+      "llm": 1990,
+      "reject": 762
+    },
+    "llm_cases": {
+      "routed": 1990,
+      "routed_with_reference": 1179,
+      "phase1_2_right": 1560,
+      "phase1_2_3_right": 1702,
+      "llm_kept_top1": 1082,
+      "llm_changed_choice": 48,
+      "llm_said_none": 860
+    },
+    "tiebreak": {
+      "contested_targets": 134,
+      "kept_by_anchor": 62,
+      "judged_by_llm": 72,
+      "llm_kept_most_confident": 55,
+      "llm_picked_another": 14,
+      "llm_said_none": 3,
+      "reference_claimants": 53,
+      "greedy": {
+        "right": 28,
+        "wrong": 24
+      },
+      "tiebreak": {
+        "right": 34,
+        "wrong": 19
+      }
+    }
+  },
+  "all": {
+    "ranking": {
+      "phase1": {
+        "recall_at_20": 0.9848812095032398,
+        "hits_at_1": 0.9226781857451404,
+        "mrr": 0.9449841455794609
+      },
+      "phase2": {
+        "recall_at_5": 0.9827213822894169,
+        "hits_at_1": 0.9447084233261339,
+        "mrr": 0.962066585322525
+      }
+    },
+    "matching": {
+      "phase1_only": {
+        "precision": 0.952935468219311,
+        "recall": 0.8382415706359369,
+        "f1": 0.8919164396003634,
+        "tp": 3928,
+        "predicted": 4122,
+        "reference": 4686,
+        "accuracy": 0.8483801295896328
+      },
+      "phase1_2": {
+        "precision": 0.953187485297577,
+        "recall": 0.8647033717456253,
+        "f1": 0.9067919883629854,
+        "tp": 4052,
+        "predicted": 4251,
+        "reference": 4686,
+        "accuracy": 0.8751619870410368
+      },
+      "phase1_2_3": {
+        "precision": 0.9660238751147842,
+        "recall": 0.8979940247545881,
+        "f1": 0.9307675293076751,
+        "tp": 4208,
+        "predicted": 4356,
+        "reference": 4686,
+        "accuracy": 0.9088552915766739
+      },
+      "phase1_2_3_greedy": {
+        "precision": 0.9635237439779766,
+        "recall": 0.8962868117797695,
+        "f1": 0.9286898839137646,
+        "tp": 4200,
+        "predicted": 4359,
+        "reference": 4686,
+        "accuracy": 0.9071274298056156
+      }
+    },
+    "routing": {
+      "anchor": 2835,
+      "accept": 73,
+      "llm": 2842,
+      "reject": 1085
+    },
+    "llm_cases": {
+      "routed": 2842,
+      "routed_with_reference": 1674,
+      "phase1_2_right": 2234,
+      "phase1_2_3_right": 2423,
+      "llm_kept_top1": 1543,
+      "llm_changed_choice": 64,
+      "llm_said_none": 1235
+    },
+    "tiebreak": {
+      "contested_targets": 143,
+      "kept_by_anchor": 67,
+      "judged_by_llm": 76,
+      "llm_kept_most_confident": 59,
+      "llm_picked_another": 14,
+      "llm_said_none": 3,
+      "reference_claimants": 75,
+      "greedy": {
+        "right": 41,
+        "wrong": 35
+      },
+      "tiebreak": {
+        "right": 49,
+        "wrong": 24
+      }
+    }
+  },
+  "benchmark": {
+    "protocol": "Bio-ML semi-supervised (training mappings ignored)",
+    "phase1_only": {
+      "all_predictions": {
+        "precision": 0.9339911534535557,
+        "recall": 0.836890243902439,
+        "f1": 0.8827785817655572,
+        "tp": 2745,
+        "predicted": 2939,
+        "reference": 3280
+      },
+      "reference_sources_only": {
+        "precision": 0.9931259044862518,
+        "recall": 0.836890243902439,
+        "f1": 0.9083388484447387,
+        "tp": 2745,
+        "predicted": 2764,
+        "reference": 3280
+      }
+    },
+    "phase1_2": {
+      "all_predictions": {
+        "precision": 0.9342800528401585,
+        "recall": 0.8625,
+        "f1": 0.8969562460367786,
+        "tp": 2829,
+        "predicted": 3028,
+        "reference": 3280
+      },
+      "reference_sources_only": {
+        "precision": 0.9915878023133544,
+        "recall": 0.8625,
+        "f1": 0.922550138594489,
+        "tp": 2829,
+        "predicted": 2853,
+        "reference": 3280
+      }
+    },
+    "phase1_2_3": {
+      "all_predictions": {
+        "precision": 0.9521345407503234,
+        "recall": 0.8975609756097561,
+        "f1": 0.9240426867545511,
+        "tp": 2944,
+        "predicted": 3092,
+        "reference": 3280
+      },
+      "reference_sources_only": {
+        "precision": 0.9956036523503551,
+        "recall": 0.8975609756097561,
+        "f1": 0.9440436107102774,
+        "tp": 2944,
+        "predicted": 2957,
+        "reference": 3280
+      }
+    },
+    "phase1_2_3_greedy": {
+      "all_predictions": {
+        "precision": 0.9486599935421376,
+        "recall": 0.8957317073170732,
+        "f1": 0.921436412106006,
+        "tp": 2938,
+        "predicted": 3097,
+        "reference": 3280
+      },
+      "reference_sources_only": {
+        "precision": 0.9955947136563876,
+        "recall": 0.8957317073170732,
+        "f1": 0.9430268014764885,
+        "tp": 2938,
+        "predicted": 2951,
+        "reference": 3280
+      }
+    }
+  },
+  "validation": {
+    "sources": 2045,
+    "reference_sources": 1385,
+    "phase1_hits_at_1": 0.9227436823104693,
+    "phase2_hits_at_1": 0.9436823104693141
+  },
+  "thresholds": {
+    "anchors": {
+      "exact label": {
+        "enabled": true,
+        "val_matches": 767,
+        "val_precision": 0.9895697522816167
+      },
+      "label variant": {
+        "enabled": true,
+        "val_matches": 76,
+        "val_precision": 1.0
+      },
+      "exact synonym": {
+        "enabled": false,
+        "val_matches": 353,
+        "val_precision": 0.8838526912181303
+      },
+      "synonym variant": {
+        "enabled": false,
+        "val_matches": 385,
+        "val_precision": 0.8857142857142857
+      }
+    },
+    "weight": 0.45,
+    "accept": 0.9905330002307893,
+    "margin": 0.1,
+    "reject": 0.742887669146061,
+    "phase1_only": 0.9787552356719971,
+    "phase2_only": 0.8786868840456009,
+    "one_to_one": true,
+    "val_f1_one_to_one": 0.9153180278509597,
+    "val_f1_many": 0.8932604735883424
+  },
+  "timings_seconds": {
+    "load": 6.2,
+    "phase1": 4.6,
+    "phase2": 0.6,
+    "phase3": 0.1,
+    "tiebreak": 0.0
+  },
+  "config": {
+    "preset": "ncit-doid",
+    "source": "/Users/kiran/oaei_track_cache/oaei.webdatacommons.org/bio-ml-equiv-supervised/2022/ncit-doid/source.rdf",
+    "target": "/Users/kiran/oaei_track_cache/oaei.webdatacommons.org/bio-ml-equiv-supervised/2022/ncit-doid/target.rdf",
+    "reference": "/Users/kiran/oaei_track_cache/oaei.webdatacommons.org/bio-ml-equiv-supervised/2022/ncit-doid/reference.rdf",
+    "validation_reference": "/Users/kiran/oaei_track_cache/oaei.webdatacommons.org/bio-ml-equiv-supervised/2022/ncit-doid/input.rdf",
+    "source_name": "the NCI Thesaurus (NCIt), disease branch",
+    "target_name": "the Human Disease Ontology (DOID)",
+    "domain": "human diseases",
+    "qualifiers": "subtype, stage, grade, location, age of onset, cause",
+    "llm_rules": "()",
+    "tiebreak_rules": "('Cancer means any malignant neoplasm; carcinoma, sarcoma, lymphoma and melanoma are narrower kinds of cancer.',)",
+    "out": "/Users/kiran/Documents/workspace_python/kgmatch/results/ncit-doid",
+    "cache_dir": "/Users/kiran/Documents/workspace_python/kgmatch/.cache",
+    "k1": "20",
+    "k2": "5",
+    "embedding_model": "FremyCompany/BioLORD-2023",
+    "llm_model": "gemma4:26b",
+    "ollama_host": "http://localhost:11434",
+    "llm_workers": "4",
+    "no_llm": "False",
+    "no_tiebreak": "False",
+    "val_fraction": "0.2",
+    "seed": "13",
+    "target_precision": "0.99",
+    "anchor_precision": "0.97",
+    "reject_quantile": "0.01"
+  }
+}

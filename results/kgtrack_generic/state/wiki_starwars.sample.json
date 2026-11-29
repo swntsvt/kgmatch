@@ -1,0 +1,287 @@
+{
+ "wiki": "starwars",
+ "domain": "starwars.wikia.com",
+ "pages": 145033,
+ "sample": [
+  {
+   "title": "Rogers",
+   "types": [
+    "character"
+   ],
+   "text": "Rogers was a male Human Private of the Imperial Reclamation Service of the Sith Empire living during the Galactic War. I"
+  },
+  {
+   "title": "Slottt",
+   "types": [
+    "eras"
+   ],
+   "text": "A slottt was a creature that was hunted for food. Certain recipes taught ways to hunt carbon-dated slottts."
+  },
+  {
+   "title": "Bantha-II cargo skiff/Legends",
+   "types": [
+    "repulsorlift_vehicle"
+   ],
+   "text": "The Bantha-II cargo skiff, also known as the desert skiff or sand skiff because of its use on desert planets like Tatooi"
+  },
+  {
+   "title": "Ksiczzic III",
+   "types": [
+    "planet"
+   ],
+   "text": "Ksiczzic III was a Mid Rim world in the Ksiczzic system."
+  },
+  {
+   "title": "Unidentified castle (Pleem's Nexus)",
+   "types": [
+    "structure"
+   ],
+   "text": "A castle was owned by the family of Esano. His family ran the Kozinarg Trade Guilds, and after Maul and Savage Opress fr"
+  },
+  {
+   "title": "Trade officer",
+   "types": [
+    "wizcite"
+   ],
+   "text": "A trade officer was a kind of functionary working for the Trade Federation. In 32 BBY, Gode Takrab was a trade officer."
+  },
+  {
+   "title": "Sentinel bases",
+   "types": [
+    "quote"
+   ],
+   "text": "The Sentinel bases were a series of military installations in the vicinity of Geonosis, constructed and used by both the"
+  },
+  {
+   "title": "Mithail",
+   "types": [
+    "character"
+   ],
+   "text": "Mithail was a male Human individual who was the son of Yander, a native miner of Ord Cestus, who once was the partner of"
+  },
+  {
+   "title": "Thexan",
+   "types": [
+    "character"
+   ],
+   "text": "Thexan was a Force-sensitive male Human who served the Eternal Empire. He was the son of Emperor Valkorion and Senya Tir"
+  },
+  {
+   "title": "Publictechnic",
+   "types": [
+    "company"
+   ],
+   "text": "Publictechnic was a droid manufacturer, devoted to industrial-maintenance droids. Its main manufacturing plant was on Se"
+  },
+  {
+   "title": "Improved automation gloves",
+   "types": [
+    "eras"
+   ],
+   "text": "The Improved automation gloves were a more advanced version of the automation gloves. When worn, these gloves greatly im"
+  },
+  {
+   "title": "Unidentified Minister of War (Sith Empire)",
+   "types": [
+    "character"
+   ],
+   "text": "An individual served in the Imperial High Command of the Sith Empire as the Minister of War around the year 3643 BBY."
+  },
+  {
+   "title": "ER-1C",
+   "types": [
+    "droid"
+   ],
+   "text": "ER-1C was an ER-1 probe droid built by Graf Zapalo and a team of Naboo engineers. ER-1C was put to work on Ohma-D'un, ai"
+  },
+  {
+   "title": "Magnificent Superior High Lord",
+   "types": [
+    "eras"
+   ],
+   "text": "Magnificent Superior High Lord was a title that was held by the Hutt Morgra during the time of the Clone Wars."
+  },
+  {
+   "title": "East Province",
+   "types": [
+    "sw"
+   ],
+   "text": "The East Province was an area of the planet Zygerria."
+  },
+  {
+   "title": "Commenor Run",
+   "types": [
+    "trade_route"
+   ],
+   "text": "Commenor Run was a hyperspace route that passed by Alderaan in the Core Worlds."
+  },
+  {
+   "title": "Khemerion system",
+   "types": [
+    "system"
+   ],
+   "text": "The Khemerion system was a star system located in the Expansion Region and contained the planet Khemerion."
+  },
+  {
+   "title": "Wallscope",
+   "types": [
+    "quote"
+   ],
+   "text": "A wallscope was a surveillance package manufactured by PsiCor for Galactic Federation of Free Alliances military intelli"
+  },
+  {
+   "title": "Enrichment Dome",
+   "types": [
+    "location"
+   ],
+   "text": "The Enrichment Dome was a Jedi Agricultural Corps facility located in the Eastern Enrichment Zone of the planet Bandomee"
+  },
+  {
+   "title": "Munto Codru Spaceport",
+   "types": [
+    "eras"
+   ],
+   "text": "Munto Codru Spaceport was the primary spaceport of the remote Outer Rim world of Munto Codru."
+  },
+  {
+   "title": "Corellian butterfly",
+   "types": [
+    "species"
+   ],
+   "text": "The Corellian butterfly was a butterfly that lived in the swamps of Corellia. It had a long tail containing a stinger, a"
+  },
+  {
+   "title": "CZ-W4 Observer Droid",
+   "types": [
+    "droid_series"
+   ],
+   "text": "The CZ-W4 Observer Droid was a type of small battle droid produced by Czerka Corporation that was available during the C"
+  },
+  {
+   "title": "Olia Choko",
+   "types": [
+    "character"
+   ],
+   "text": "Olia Choko was a female Pantoran who served the New Republic as the public relations representative between Chancellor M"
+  },
+  {
+   "title": "The New Rebellion",
+   "types": [
+    "book"
+   ],
+   "text": "The New Rebellion is a novel by Kristine Kathryn Rusch and was published in 1996 by Bantam Spectra. The novel takes plac"
+  },
+  {
+   "title": "Coruscant News Network",
+   "types": [
+    "interlang"
+   ],
+   "text": "The Coruscant News Network was a news agency in the later days of the Old Republic and in the age of the Galactic Allian"
+  },
+  {
+   "title": "Power converter",
+   "types": [
+    "shortstory"
+   ],
+   "text": "Power converters were a device used to transfer power from one source to another. Luke Skywalker intended to get some po"
+  },
+  {
+   "title": "Star Wars: The Clone Wars: Head-to-Head",
+   "types": [
+    "eras"
+   ],
+   "text": "Star Wars: The Clone Wars: Head-to-Head was the third in a series of Head-to-Head books. It was written by Pablo Hidalgo"
+  },
+  {
+   "title": "Naxy Screeger",
+   "types": [
+    "character"
+   ],
+   "text": "Naxy Screeger was a compulsive Sakiyan gambler who was perpetually in debt. Screeger tended to stop in the middle of sen"
+  },
+  {
+   "title": "Holocam E",
+   "types": [
+    "droid_series"
+   ],
+   "text": "Holocam E-series cam droids were a series of small, friendly holocam droids, programmed with a female personality and se"
+  },
+  {
+   "title": "Zorbian space pirates",
+   "types": [
+    "organization"
+   ],
+   "text": "The Zorbian space pirates were a disorganized group of Human pirates from Zorbia II. They were believed to be of Corelli"
+  },
+  {
+   "title": "Third moon of Kothlis",
+   "types": [
+    "moon"
+   ],
+   "text": "The third moon of Kothlis was a satellite of the planet Kothlis. Around 4 ABY, the Squib named Maja crash landed on the "
+  },
+  {
+   "title": "Starbolts",
+   "types": [
+    "organization"
+   ],
+   "text": "The Starbolts was a crime syndicate based on Asylum and led by Oggo. Oggo and his rival Tanno Vik of the Blast Crew synd"
+  },
+  {
+   "title": "Vam Margan",
+   "types": [
+    "character"
+   ],
+   "text": "Vam Margan was a former special missions battalion commander in the Imperial Army before he resigned his commission and "
+  },
+  {
+   "title": "Kyle",
+   "types": [
+    "interlang"
+   ],
+   "text": ""
+  },
+  {
+   "title": "Bolotaur Beach",
+   "types": [
+    "swg"
+   ],
+   "text": "The Bolotaur Beach was an area next to a river in the jungles of Kashyyyk. It was populated by many aggressive bolotaurs"
+  },
+  {
+   "title": "Zab Nadlish",
+   "types": [
+    "character"
+   ],
+   "text": "Zab Nadlish was a renowned holovid director who lived during the time of the Galactic Civil War. Sometime following the "
+  },
+  {
+   "title": "Ahrisa",
+   "types": [
+    "food"
+   ],
+   "text": "The Ahrisa was a spicy food that could be found on the desert planet of Tatooine. In 32 BBY, Shmi Skywalker once served "
+  },
+  {
+   "title": "Cold assault stormtrooper",
+   "types": [
+    "organization"
+   ],
+   "text": "Cold assault stormtroopers, also known more simply as snowtroopers, were Imperial stormtroopers trained to operate in ar"
+  },
+  {
+   "title": "Scimitar 1",
+   "types": [
+    "individual_ship"
+   ],
+   "text": "Scimitar 1 was the lead TIE/sa bomber of Scimitar Squadron. In 4 ABY, Scimitar 1 was flown by Major Rhymer and was prese"
+  },
+  {
+   "title": "12 ABY/Legends",
+   "types": [
+    "interlang"
+   ],
+   "text": "The following events took place in 12 ABY."
+  }
+ ]
+}
