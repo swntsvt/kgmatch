@@ -535,11 +535,50 @@ Scoring follows the track's rule for its partial reference. A predicted pair is 
 only when its source or its target is in the reference. Instance scores are reported on
 each pair's test split.
 
-### Results (full run, 2026-11-29)
+### Final runs with the frozen config (2026-11-29)
+
+Both runs used tag `kgtrack-paper-v1` and the settings in
+[configs/kgtrack_paper.json](configs/kgtrack_paper.json), started by
+`scripts/run_kgtrack_paper.sh`:
+- **Split:** 20% of each pair's reference labels its validation split.
+- **Held-out:** no labels from the matched pair; it learns from the other four pairs.
+
+Details, intervals and the analysis are in
+[step6_results.md](results/kgtrack_generic/step6_results.md).
+
+Wiki pages, F1 on each pair's test split:
+
+| Pair | Split: no LLM | **Split (20% labels)** | **Held-out (no own labels)** | Held-out, anchor check off (post hoc) | DogMa | TIM |
+|---|---:|---:|---:|---:|---:|---:|
+| marvelcinematicuniverse-marvel | 0.745 | **0.809** | **0.616** | 0.756 | 0.80 | 0.82 |
+| memoryalpha-memorybeta | 0.912 | **0.947** | **0.938** | 0.938 | 0.93 | 0.92 |
+| memoryalpha-stexpanded | 0.946 | **0.969** | **0.963** | 0.963 | 0.95 | 0.95 |
+| starwars-swg | 0.803 | **0.898** | **0.870** | 0.870 | 0.89 | 0.81 |
+| starwars-swtor | 0.916 | **0.930** | **0.925** | 0.925 | 0.93 | 0.91 |
+| Mean (95% CI) | 0.864 | **0.911** (0.905–0.917) | **0.862** (0.855–0.870) | 0.890 (0.884–0.897) | 0.90 | 0.88 |
+
+| Run | LLM calls | LLM time | Whole alignment, all sources |
+|---|---:|---:|---:|
+| Split | 12,938 | 3.1 h | 0.913 |
+| Held-out | 24,195 | 5.8 h | 0.866 |
+
+- **The generic prompt text costs nothing.** With no dataset-specific text or rules, the
+  split run scores 0.911, against 0.908 for the first run with hand-written text.
+- **The held-out run loses 0.048,** mostly on Marvel. Its anchor-check gate counts fixes and
+  breaks over the training pairs' anchors, so Marvel's many breaks decide the result:
+  - **With Marvel as a training pair,** the gate stays off for the four other pairs.
+  - **When Marvel is the matched pair,** the gate turns on and re-points 344 of its anchors
+    (19 fixes, 188 breaks).
+- **Without its own solved examples, Marvel's LLM accuracy halves** (0.59 → 0.35 of test
+  reference questions).
+- **The "anchor check off" column was computed after the runs** from the saved answers. It
+  is not part of the frozen method.
+
+### First run (hand-written prompt text, 2026-11-29)
 
 This run used the hand-written per-dataset prompt text (now `--prompt-text curated`). Its
 loader also dropped Memory Alpha's 71 project pages ("Memory Alpha:…"); none of them is in
-any reference. Results with the generic prompt text are still to come.
+any reference.
 
 gemma4:26b on an M4 Pro answered 13,572 questions in 3.4 hours (0.90 s each, 4 in
 parallel). The whole run, preparation included, took 3 h 36 min.

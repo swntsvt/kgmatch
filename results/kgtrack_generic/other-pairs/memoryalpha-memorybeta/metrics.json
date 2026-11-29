@@ -1,0 +1,185 @@
+{
+ "pair": "memoryalpha-memorybeta",
+ "query_wiki": "memoryalpha",
+ "target_wiki": "memorybeta",
+ "llm_model": "gemma4:26b",
+ "limit_llm": 0,
+ "prompt_text": "names",
+ "train_on": "other-pairs",
+ "train_pairs": [
+  "marvelcinematicuniverse-marvel",
+  "memoryalpha-stexpanded",
+  "starwars-swg",
+  "starwars-swtor"
+ ],
+ "demos_from": "none",
+ "wiki_text": {
+  "franchise": null,
+  "source_desc": "the Memory Alpha wiki",
+  "target_desc": "the Memory Beta wiki",
+  "examples": "a work and its adaptation, a person and their family, a vehicle and its model, a place and an event",
+  "qual_example": "\"Mercury (planet)\"",
+  "extra_rules": ""
+ },
+ "routing": {
+  "queries": 45828,
+  "anchors": 10874,
+  "flagged_anchors": 1395,
+  "accepted": 1352,
+  "llm": 9471,
+  "rejected": 24120,
+  "accept_threshold": 0.905739420624742,
+  "reject_threshold": 0.03325128598939553,
+  "budget": 0.02,
+  "accept_precision_target": 0.97,
+  "accepted_test_precision": 0.9505119453924915,
+  "accepted_test_judged": 586,
+  "dense": true,
+  "fusion_weight": 0.8
+ },
+ "instances": {
+  "anchors_only": {
+   "test": {
+    "precision": 0.9456326530612245,
+    "recall": 0.7789133942980097,
+    "f1": 0.8542142909814912,
+    "tp": 5792,
+    "fp": 333,
+    "reference": 7436
+   },
+   "all": {
+    "precision": 0.9444806464225205,
+    "recall": 0.7796664873587951,
+    "f1": 0.8541961338991042,
+    "tp": 7247,
+    "fp": 426,
+    "reference": 9295
+   }
+  },
+  "phase1_2": {
+   "test": {
+    "precision": 0.9464578672632364,
+    "recall": 0.8534158149542765,
+    "f1": 0.8975319991514037,
+    "tp": 6346,
+    "fp": 359,
+    "reference": 7436
+   },
+   "all": {
+    "precision": 0.945681953543776,
+    "recall": 0.8541151156535772,
+    "f1": 0.8975692481628038,
+    "tp": 7939,
+    "fp": 456,
+    "reference": 9295
+   }
+  },
+  "phase1_2_3": {
+   "test": {
+    "precision": 0.9464456923709081,
+    "recall": 0.9292630446476601,
+    "f1": 0.9377756666892855,
+    "tp": 6910,
+    "fp": 391,
+    "reference": 7436
+   },
+   "all": {
+    "precision": 0.9457653117125013,
+    "recall": 0.9286713286713286,
+    "f1": 0.9371403756378243,
+    "tp": 8632,
+    "fp": 495,
+    "reference": 9295
+   }
+  }
+ },
+ "schema": {
+  "class": {
+   "sources": 181,
+   "targets": 240,
+   "questions": 150,
+   "reference": 14,
+   "exact_label": {
+    "precision": 1.0,
+    "recall": 0.2857142857142857,
+    "f1": 0.4444444444444445,
+    "tp": 4,
+    "fp": 0,
+    "reference": 14
+   },
+   "llm": {
+    "precision": 0.8888888888888888,
+    "recall": 0.5714285714285714,
+    "f1": 0.6956521739130435,
+    "tp": 8,
+    "fp": 1,
+    "reference": 14
+   }
+  },
+  "property": {
+   "sources": 325,
+   "targets": 423,
+   "questions": 221,
+   "reference": 53,
+   "exact_label": {
+    "precision": 1.0,
+    "recall": 0.9056603773584906,
+    "f1": 0.9504950495049505,
+    "tp": 48,
+    "fp": 0,
+    "reference": 53
+   },
+   "llm": {
+    "precision": 0.9433962264150944,
+    "recall": 0.9433962264150944,
+    "f1": 0.9433962264150944,
+    "tp": 50,
+    "fp": 3,
+    "reference": 53
+   }
+  }
+ },
+ "overall_all_sources": {
+  "precision": 0.9456959407987812,
+  "recall": 0.9282204657124546,
+  "f1": 0.9368767182362138,
+  "tp": 8690,
+  "fp": 499,
+  "reference": 9362
+ },
+ "llm": {
+  "page_questions": 9470,
+  "anchor_checks": 1395,
+  "schema_questions": 371,
+  "calls": 11236,
+  "new_calls": 9293,
+  "unparsed": 0,
+  "said_none": 6387,
+  "picked_top1": 971,
+  "picked_other": 204,
+  "test_reference_questions": 733,
+  "test_reference_right": 570,
+  "test_reference_answer_in_list": 659,
+  "anchor_check_used": false,
+  "anchor_check_val_fixes": 20,
+  "anchor_check_val_breaks": 4,
+  "anchor_check_decided_by": {
+   "fixes": 59,
+   "breaks": 249,
+   "from": [
+    "marvelcinematicuniverse-marvel",
+    "memoryalpha-stexpanded",
+    "starwars-swg",
+    "starwars-swtor"
+   ]
+  },
+  "anchors_proposed": 234,
+  "anchors_repointed": 0,
+  "anchor_fixes_test": 93,
+  "anchor_breaks_test": 12,
+  "seconds": 11007.221741707996
+ },
+ "demos": [],
+ "seconds_prepare": 91.81591000012122,
+ "seconds_match": 11007.271420165896
+}

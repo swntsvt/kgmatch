@@ -1,0 +1,175 @@
+{
+ "pair": "starwars-swtor",
+ "query_wiki": "swtor",
+ "target_wiki": "starwars",
+ "llm_model": "gemma4:26b",
+ "limit_llm": 0,
+ "prompt_text": "names",
+ "train_on": "split",
+ "train_pairs": "own validation splits",
+ "demos_from": "own",
+ "wiki_text": {
+  "franchise": null,
+  "source_desc": "the Swtor wiki",
+  "target_desc": "the Starwars wiki",
+  "examples": "a work and its adaptation, a person and their family, a vehicle and its model, a place and an event",
+  "qual_example": "\"Mercury (planet)\"",
+  "extra_rules": ""
+ },
+ "routing": {
+  "queries": 4180,
+  "anchors": 2372,
+  "flagged_anchors": 309,
+  "accepted": 118,
+  "llm": 211,
+  "rejected": 1479,
+  "accept_threshold": 0.9981619266778269,
+  "reject_threshold": 0.3326137004908587,
+  "budget": 0.02,
+  "accept_precision_target": 0.97,
+  "accepted_test_precision": 0.9411764705882353,
+  "accepted_test_judged": 34,
+  "dense": true,
+  "fusion_weight": 0.6
+ },
+ "instances": {
+  "anchors_only": {
+   "test": {
+    "precision": 0.9398194583751254,
+    "recall": 0.8620055197792088,
+    "f1": 0.8992322456813818,
+    "tp": 937,
+    "fp": 60,
+    "reference": 1087
+   },
+   "all": {
+    "precision": 0.9416932907348243,
+    "recall": 0.8681885125184094,
+    "f1": 0.903448275862069,
+    "tp": 1179,
+    "fp": 73,
+    "reference": 1358
+   }
+  },
+  "phase1_2": {
+   "test": {
+    "precision": 0.9426070038910506,
+    "recall": 0.891444342226311,
+    "f1": 0.9163120567375886,
+    "tp": 969,
+    "fp": 59,
+    "reference": 1087
+   },
+   "all": {
+    "precision": 0.9435421500386698,
+    "recall": 0.898379970544919,
+    "f1": 0.9204073934364392,
+    "tp": 1220,
+    "fp": 73,
+    "reference": 1358
+   }
+  },
+  "phase1_2_3": {
+   "test": {
+    "precision": 0.9390815370196813,
+    "recall": 0.921803127874885,
+    "f1": 0.9303621169916434,
+    "tp": 1002,
+    "fp": 65,
+    "reference": 1087
+   },
+   "all": {
+    "precision": 0.9401645474943904,
+    "recall": 0.9256259204712813,
+    "f1": 0.9328385899814472,
+    "tp": 1257,
+    "fp": 80,
+    "reference": 1358
+   }
+  }
+ },
+ "schema": {
+  "class": {
+   "sources": 101,
+   "targets": 269,
+   "questions": 70,
+   "reference": 15,
+   "exact_label": {
+    "precision": 1.0,
+    "recall": 0.8,
+    "f1": 0.888888888888889,
+    "tp": 12,
+    "fp": 0,
+    "reference": 15
+   },
+   "llm": {
+    "precision": 1.0,
+    "recall": 0.9333333333333333,
+    "f1": 0.9655172413793104,
+    "tp": 14,
+    "fp": 0,
+    "reference": 15
+   }
+  },
+  "property": {
+   "sources": 368,
+   "targets": 700,
+   "questions": 259,
+   "reference": 56,
+   "exact_label": {
+    "precision": 1.0,
+    "recall": 0.8928571428571429,
+    "f1": 0.9433962264150945,
+    "tp": 50,
+    "fp": 0,
+    "reference": 56
+   },
+   "llm": {
+    "precision": 0.9818181818181818,
+    "recall": 0.9642857142857143,
+    "f1": 0.972972972972973,
+    "tp": 54,
+    "fp": 1,
+    "reference": 56
+   }
+  }
+ },
+ "overall_all_sources": {
+  "precision": 0.9423897581792319,
+  "recall": 0.927221833449965,
+  "f1": 0.9347442680776014,
+  "tp": 1325,
+  "fp": 81,
+  "reference": 1429
+ },
+ "llm": {
+  "page_questions": 211,
+  "anchor_checks": 309,
+  "schema_questions": 329,
+  "calls": 849,
+  "new_calls": 827,
+  "unparsed": 0,
+  "said_none": 60,
+  "picked_top1": 95,
+  "picked_other": 16,
+  "test_reference_questions": 39,
+  "test_reference_right": 34,
+  "test_reference_answer_in_list": 37,
+  "anchor_check_used": false,
+  "anchor_check_val_fixes": 2,
+  "anchor_check_val_breaks": 2,
+  "anchor_check_decided_by": "own validation split",
+  "anchors_proposed": 97,
+  "anchors_repointed": 0,
+  "anchor_fixes_test": 26,
+  "anchor_breaks_test": 12,
+  "seconds": 654.8538807081059
+ },
+ "demos": [
+  "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Jon",
+  "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Jedi_Knight_(rank)",
+  "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Sith_apprentice"
+ ],
+ "seconds_prepare": 36.76089966692962,
+ "seconds_match": 654.8607649169862
+}

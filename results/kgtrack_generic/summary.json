@@ -1,0 +1,877 @@
+{
+ "marvelcinematicuniverse-marvel": {
+  "pair": "marvelcinematicuniverse-marvel",
+  "query_wiki": "marvelcinematicuniverse",
+  "target_wiki": "marvel",
+  "llm_model": "gemma4:26b",
+  "limit_llm": 0,
+  "prompt_text": "names",
+  "train_on": "split",
+  "train_pairs": "own validation splits",
+  "demos_from": "own",
+  "wiki_text": {
+   "franchise": null,
+   "source_desc": "the Marvelcinematicuniverse wiki",
+   "target_desc": "the Marvel wiki",
+   "examples": "a work and its adaptation, a person and their family, a vehicle and its model, a place and an event",
+   "qual_example": "\"Mercury (planet)\"",
+   "extra_rules": ""
+  },
+  "routing": {
+   "queries": 17187,
+   "anchors": 1943,
+   "flagged_anchors": 695,
+   "accepted": 289,
+   "llm": 2247,
+   "rejected": 12708,
+   "accept_threshold": 0.9981619266778269,
+   "reject_threshold": 0.06027510487824814,
+   "budget": 0.02,
+   "accept_precision_target": 0.97,
+   "accepted_test_precision": 0.9158878504672897,
+   "accepted_test_judged": 107,
+   "dense": true,
+   "fusion_weight": 1.0
+  },
+  "instances": {
+   "anchors_only": {
+    "test": {
+     "precision": 0.8844339622641509,
+     "recall": 0.5668934240362812,
+     "f1": 0.6909258406264395,
+     "tp": 750,
+     "fp": 98,
+     "reference": 1323
+    },
+    "all": {
+     "precision": 0.8885741265344664,
+     "recall": 0.5692679975801573,
+     "f1": 0.693952802359882,
+     "tp": 941,
+     "fp": 118,
+     "reference": 1653
+    }
+   },
+   "phase1_2": {
+    "test": {
+     "precision": 0.8879581151832461,
+     "recall": 0.6409674981103552,
+     "f1": 0.7445127304653205,
+     "tp": 848,
+     "fp": 107,
+     "reference": 1323
+    },
+    "all": {
+     "precision": 0.8918005071851226,
+     "recall": 0.6382335148215366,
+     "f1": 0.7440056417489421,
+     "tp": 1055,
+     "fp": 128,
+     "reference": 1653
+    }
+   },
+   "phase1_2_3": {
+    "test": {
+     "precision": 0.8662640207075065,
+     "recall": 0.7588813303099018,
+     "f1": 0.8090249798549557,
+     "tp": 1004,
+     "fp": 155,
+     "reference": 1323
+    },
+    "all": {
+     "precision": 0.8715277777777778,
+     "recall": 0.7592256503327284,
+     "f1": 0.8115098609763983,
+     "tp": 1255,
+     "fp": 185,
+     "reference": 1653
+    }
+   }
+  },
+  "schema": {
+   "class": {
+    "sources": 55,
+    "targets": 186,
+    "questions": 46,
+    "reference": 2,
+    "exact_label": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 2,
+     "fp": 0,
+     "reference": 2
+    },
+    "llm": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 2,
+     "fp": 0,
+     "reference": 2
+    }
+   },
+   "property": {
+    "sources": 147,
+    "targets": 139,
+    "questions": 124,
+    "reference": 11,
+    "exact_label": {
+     "precision": 1.0,
+     "recall": 0.9090909090909091,
+     "f1": 0.9523809523809523,
+     "tp": 10,
+     "fp": 0,
+     "reference": 11
+    },
+    "llm": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 11,
+     "fp": 0,
+     "reference": 11
+    }
+   }
+  },
+  "overall_all_sources": {
+   "precision": 0.8726772195457674,
+   "recall": 0.7611044417767107,
+   "f1": 0.8130811157422251,
+   "tp": 1268,
+   "fp": 185,
+   "reference": 1666
+  },
+  "llm": {
+   "page_questions": 2247,
+   "anchor_checks": 695,
+   "schema_questions": 170,
+   "calls": 3112,
+   "new_calls": 2945,
+   "unparsed": 0,
+   "said_none": 1003,
+   "picked_top1": 422,
+   "picked_other": 256,
+   "test_reference_questions": 267,
+   "test_reference_right": 158,
+   "test_reference_answer_in_list": 208,
+   "anchor_check_used": false,
+   "anchor_check_val_fixes": 4,
+   "anchor_check_val_breaks": 58,
+   "anchor_check_decided_by": "own validation split",
+   "anchors_proposed": 411,
+   "anchors_repointed": 0,
+   "anchor_fixes_test": 28,
+   "anchor_breaks_test": 216,
+   "seconds": 2563.256133499788
+  },
+  "demos": [
+   "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Portland",
+   "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Valkyries",
+   "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Mean_Right_Hook"
+  ],
+  "seconds_prepare": 108.11403741617687,
+  "seconds_match": 2563.3114898339845
+ },
+ "memoryalpha-memorybeta": {
+  "pair": "memoryalpha-memorybeta",
+  "query_wiki": "memoryalpha",
+  "target_wiki": "memorybeta",
+  "llm_model": "gemma4:26b",
+  "limit_llm": 0,
+  "prompt_text": "names",
+  "train_on": "split",
+  "train_pairs": "own validation splits",
+  "demos_from": "own",
+  "wiki_text": {
+   "franchise": null,
+   "source_desc": "the Memory Alpha wiki",
+   "target_desc": "the Memory Beta wiki",
+   "examples": "a work and its adaptation, a person and their family, a vehicle and its model, a place and an event",
+   "qual_example": "\"Mercury (planet)\"",
+   "extra_rules": ""
+  },
+  "routing": {
+   "queries": 45828,
+   "anchors": 10874,
+   "flagged_anchors": 1395,
+   "accepted": 1385,
+   "llm": 1652,
+   "rejected": 31906,
+   "accept_threshold": 0.9981619266778269,
+   "reject_threshold": 0.20726110602427691,
+   "budget": 0.02,
+   "accept_precision_target": 0.97,
+   "accepted_test_precision": 0.9735099337748344,
+   "accepted_test_judged": 755,
+   "dense": true,
+   "fusion_weight": 0.2
+  },
+  "instances": {
+   "anchors_only": {
+    "test": {
+     "precision": 0.9456326530612245,
+     "recall": 0.7789133942980097,
+     "f1": 0.8542142909814912,
+     "tp": 5792,
+     "fp": 333,
+     "reference": 7436
+    },
+    "all": {
+     "precision": 0.9444806464225205,
+     "recall": 0.7796664873587951,
+     "f1": 0.8541961338991042,
+     "tp": 7247,
+     "fp": 426,
+     "reference": 9295
+    }
+   },
+   "phase1_2": {
+    "test": {
+     "precision": 0.9489380273494327,
+     "recall": 0.8772189349112426,
+     "f1": 0.9116701607267644,
+     "tp": 6523,
+     "fp": 351,
+     "reference": 7436
+    },
+    "all": {
+     "precision": 0.9482117974918718,
+     "recall": 0.878536847767617,
+     "f1": 0.9120455687719886,
+     "tp": 8166,
+     "fp": 446,
+     "reference": 9295
+    }
+   },
+   "phase1_2_3": {
+    "test": {
+     "precision": 0.9591611479028698,
+     "recall": 0.9349112426035503,
+     "f1": 0.9468809588667938,
+     "tp": 6952,
+     "fp": 296,
+     "reference": 7436
+    },
+    "all": {
+     "precision": 0.9582458853418756,
+     "recall": 0.9332974717590102,
+     "f1": 0.945607150643122,
+     "tp": 8675,
+     "fp": 378,
+     "reference": 9295
+    }
+   }
+  },
+  "schema": {
+   "class": {
+    "sources": 181,
+    "targets": 240,
+    "questions": 150,
+    "reference": 14,
+    "exact_label": {
+     "precision": 1.0,
+     "recall": 0.2857142857142857,
+     "f1": 0.4444444444444445,
+     "tp": 4,
+     "fp": 0,
+     "reference": 14
+    },
+    "llm": {
+     "precision": 0.8888888888888888,
+     "recall": 0.5714285714285714,
+     "f1": 0.6956521739130435,
+     "tp": 8,
+     "fp": 1,
+     "reference": 14
+    }
+   },
+   "property": {
+    "sources": 325,
+    "targets": 423,
+    "questions": 221,
+    "reference": 53,
+    "exact_label": {
+     "precision": 1.0,
+     "recall": 0.9056603773584906,
+     "f1": 0.9504950495049505,
+     "tp": 48,
+     "fp": 0,
+     "reference": 53
+    },
+    "llm": {
+     "precision": 0.9433962264150944,
+     "recall": 0.9433962264150944,
+     "f1": 0.9433962264150944,
+     "tp": 50,
+     "fp": 3,
+     "reference": 53
+    }
+   }
+  },
+  "overall_all_sources": {
+   "precision": 0.9580910586944597,
+   "recall": 0.9328135013885922,
+   "f1": 0.9452833252151324,
+   "tp": 8733,
+   "fp": 382,
+   "reference": 9362
+  },
+  "llm": {
+   "page_questions": 1652,
+   "anchor_checks": 1395,
+   "schema_questions": 371,
+   "calls": 3418,
+   "new_calls": 3418,
+   "unparsed": 0,
+   "said_none": 643,
+   "picked_top1": 605,
+   "picked_other": 82,
+   "test_reference_questions": 422,
+   "test_reference_right": 354,
+   "test_reference_answer_in_list": 390,
+   "anchor_check_used": true,
+   "anchor_check_val_fixes": 20,
+   "anchor_check_val_breaks": 3,
+   "anchor_check_decided_by": "own validation split",
+   "anchors_proposed": 255,
+   "anchors_repointed": 255,
+   "anchor_fixes_test": 95,
+   "anchor_breaks_test": 16,
+   "seconds": 2792.1415250420105
+  },
+  "demos": [
+   "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Mirt",
+   "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Voyager_series",
+   "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Thirteenth_UK_Story_Arc"
+  ],
+  "seconds_prepare": 91.81591000012122,
+  "seconds_match": 2792.2317888750695
+ },
+ "memoryalpha-stexpanded": {
+  "pair": "memoryalpha-stexpanded",
+  "query_wiki": "stexpanded",
+  "target_wiki": "memoryalpha",
+  "llm_model": "gemma4:26b",
+  "limit_llm": 0,
+  "prompt_text": "names",
+  "train_on": "split",
+  "train_pairs": "own validation splits",
+  "demos_from": "own",
+  "wiki_text": {
+   "franchise": null,
+   "source_desc": "the Stexpanded wiki",
+   "target_desc": "the Memory Alpha wiki",
+   "examples": "a work and its adaptation, a person and their family, a vehicle and its model, a place and an event",
+   "qual_example": "\"Mercury (planet)\"",
+   "extra_rules": ""
+  },
+  "routing": {
+   "queries": 13426,
+   "anchors": 2594,
+   "flagged_anchors": 346,
+   "accepted": 187,
+   "llm": 1385,
+   "rejected": 9260,
+   "accept_threshold": 0.9981619266778269,
+   "reject_threshold": 0.07200791046124641,
+   "budget": 0.02,
+   "accept_precision_target": 0.97,
+   "accepted_test_precision": 0.9484536082474226,
+   "accepted_test_judged": 97,
+   "dense": true,
+   "fusion_weight": 0.4
+  },
+  "instances": {
+   "anchors_only": {
+    "test": {
+     "precision": 0.9823529411764705,
+     "recall": 0.8471014492753624,
+     "f1": 0.9097276264591441,
+     "tp": 1169,
+     "fp": 21,
+     "reference": 1380
+    },
+    "all": {
+     "precision": 0.9824797843665768,
+     "recall": 0.8452173913043478,
+     "f1": 0.908694297288875,
+     "tp": 1458,
+     "fp": 26,
+     "reference": 1725
+    }
+   },
+   "phase1_2": {
+    "test": {
+     "precision": 0.9798136645962733,
+     "recall": 0.9144927536231884,
+     "f1": 0.9460269865067467,
+     "tp": 1262,
+     "fp": 26,
+     "reference": 1380
+    },
+    "all": {
+     "precision": 0.98,
+     "recall": 0.9089855072463768,
+     "f1": 0.9431578947368421,
+     "tp": 1568,
+     "fp": 32,
+     "reference": 1725
+    }
+   },
+   "phase1_2_3": {
+    "test": {
+     "precision": 0.9785502958579881,
+     "recall": 0.9586956521739131,
+     "f1": 0.9685212298682283,
+     "tp": 1323,
+     "fp": 29,
+     "reference": 1380
+    },
+    "all": {
+     "precision": 0.9775413711583925,
+     "recall": 0.9588405797101449,
+     "f1": 0.968100673105063,
+     "tp": 1654,
+     "fp": 38,
+     "reference": 1725
+    }
+   }
+  },
+  "schema": {
+   "class": {
+    "sources": 283,
+    "targets": 181,
+    "questions": 234,
+    "reference": 13,
+    "exact_label": {
+     "precision": 1.0,
+     "recall": 0.5384615384615384,
+     "f1": 0.7000000000000001,
+     "tp": 7,
+     "fp": 0,
+     "reference": 13
+    },
+    "llm": {
+     "precision": 0.8181818181818182,
+     "recall": 0.6923076923076923,
+     "f1": 0.7500000000000001,
+     "tp": 9,
+     "fp": 2,
+     "reference": 13
+    }
+   },
+   "property": {
+    "sources": 202,
+    "targets": 325,
+    "questions": 122,
+    "reference": 41,
+    "exact_label": {
+     "precision": 0.9743589743589743,
+     "recall": 0.926829268292683,
+     "f1": 0.9500000000000001,
+     "tp": 38,
+     "fp": 1,
+     "reference": 41
+    },
+    "llm": {
+     "precision": 0.9512195121951219,
+     "recall": 0.9512195121951219,
+     "f1": 0.9512195121951219,
+     "tp": 39,
+     "fp": 2,
+     "reference": 41
+    }
+   }
+  },
+  "overall_all_sources": {
+   "precision": 0.9759174311926605,
+   "recall": 0.9567172568858909,
+   "f1": 0.9662219699120068,
+   "tp": 1702,
+   "fp": 42,
+   "reference": 1779
+  },
+  "llm": {
+   "page_questions": 1385,
+   "anchor_checks": 346,
+   "schema_questions": 356,
+   "calls": 2087,
+   "new_calls": 2087,
+   "unparsed": 0,
+   "said_none": 944,
+   "picked_top1": 161,
+   "picked_other": 29,
+   "test_reference_questions": 78,
+   "test_reference_right": 62,
+   "test_reference_answer_in_list": 70,
+   "anchor_check_used": true,
+   "anchor_check_val_fixes": 1,
+   "anchor_check_val_breaks": 0,
+   "anchor_check_decided_by": "own validation split",
+   "anchors_proposed": 32,
+   "anchors_repointed": 32,
+   "anchor_fixes_test": 7,
+   "anchor_breaks_test": 3,
+   "seconds": 1908.3510100420099
+  },
+  "demos": [
+   "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Fitzpatrick",
+   "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Isolation_bay",
+   "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/USS_Bonestell_(NCC-31600)"
+  ],
+  "seconds_prepare": 34.84440195793286,
+  "seconds_match": 1908.362721750047
+ },
+ "starwars-swg": {
+  "pair": "starwars-swg",
+  "query_wiki": "swg",
+  "target_wiki": "starwars",
+  "llm_model": "gemma4:26b",
+  "limit_llm": 0,
+  "prompt_text": "names",
+  "train_on": "split",
+  "train_pairs": "own validation splits",
+  "demos_from": "own",
+  "wiki_text": {
+   "franchise": null,
+   "source_desc": "the Swg wiki",
+   "target_desc": "the Starwars wiki",
+   "examples": "a work and its adaptation, a person and their family, a vehicle and its model, a place and an event",
+   "qual_example": "\"Mercury (planet)\"",
+   "extra_rules": ""
+  },
+  "routing": {
+   "queries": 9634,
+   "anchors": 1568,
+   "flagged_anchors": 174,
+   "accepted": 118,
+   "llm": 3140,
+   "rejected": 4808,
+   "accept_threshold": 0.9981619266778269,
+   "reject_threshold": 0.008564329796539745,
+   "budget": 0.02,
+   "accept_precision_target": 0.97,
+   "accepted_test_precision": 0.94,
+   "accepted_test_judged": 50,
+   "dense": true,
+   "fusion_weight": 0.2
+  },
+  "instances": {
+   "anchors_only": {
+    "test": {
+     "precision": 0.9273021001615509,
+     "recall": 0.6545039908779932,
+     "f1": 0.767379679144385,
+     "tp": 574,
+     "fp": 45,
+     "reference": 877
+    },
+    "all": {
+     "precision": 0.9327296248382924,
+     "recall": 0.6578467153284672,
+     "f1": 0.7715355805243446,
+     "tp": 721,
+     "fp": 52,
+     "reference": 1096
+    }
+   },
+   "phase1_2": {
+    "test": {
+     "precision": 0.9281437125748503,
+     "recall": 0.7069555302166477,
+     "f1": 0.8025889967637542,
+     "tp": 620,
+     "fp": 48,
+     "reference": 877
+    },
+    "all": {
+     "precision": 0.934052757793765,
+     "recall": 0.7107664233576643,
+     "f1": 0.8072538860103626,
+     "tp": 779,
+     "fp": 55,
+     "reference": 1096
+    }
+   },
+   "phase1_2_3": {
+    "test": {
+     "precision": 0.9199522102747909,
+     "recall": 0.8779931584948689,
+     "f1": 0.8984830805134189,
+     "tp": 770,
+     "fp": 67,
+     "reference": 877
+    },
+    "all": {
+     "precision": 0.9271332694151486,
+     "recall": 0.8822992700729927,
+     "f1": 0.9041608228143992,
+     "tp": 967,
+     "fp": 76,
+     "reference": 1096
+    }
+   }
+  },
+  "schema": {
+   "class": {
+    "sources": 67,
+    "targets": 269,
+    "questions": 55,
+    "reference": 5,
+    "exact_label": {
+     "precision": 1.0,
+     "recall": 0.6,
+     "f1": 0.7499999999999999,
+     "tp": 3,
+     "fp": 0,
+     "reference": 5
+    },
+    "llm": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 5,
+     "fp": 0,
+     "reference": 5
+    }
+   },
+   "property": {
+    "sources": 148,
+    "targets": 700,
+    "questions": 103,
+    "reference": 20,
+    "exact_label": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 20,
+     "fp": 0,
+     "reference": 20
+    },
+    "llm": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 20,
+     "fp": 0,
+     "reference": 20
+    }
+   }
+  },
+  "overall_all_sources": {
+   "precision": 0.9288389513108615,
+   "recall": 0.8849241748438894,
+   "f1": 0.9063499314755596,
+   "tp": 992,
+   "fp": 76,
+   "reference": 1121
+  },
+  "llm": {
+   "page_questions": 3140,
+   "anchor_checks": 174,
+   "schema_questions": 158,
+   "calls": 3472,
+   "new_calls": 3430,
+   "unparsed": 0,
+   "said_none": 1815,
+   "picked_top1": 573,
+   "picked_other": 187,
+   "test_reference_questions": 188,
+   "test_reference_right": 152,
+   "test_reference_answer_in_list": 175,
+   "anchor_check_used": false,
+   "anchor_check_val_fixes": 0,
+   "anchor_check_val_breaks": 0,
+   "anchor_check_decided_by": "own validation split",
+   "anchors_proposed": 26,
+   "anchors_repointed": 0,
+   "anchor_fixes_test": 5,
+   "anchor_breaks_test": 0,
+   "seconds": 3225.8420037499163
+  },
+  "demos": [
+   "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Imperial_Spec_Ops_armour",
+   "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Military_Travel_Pack",
+   "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Commander_Dulios"
+  ],
+  "seconds_prepare": 59.27311633294448,
+  "seconds_match": 3225.8958667919505
+ },
+ "starwars-swtor": {
+  "pair": "starwars-swtor",
+  "query_wiki": "swtor",
+  "target_wiki": "starwars",
+  "llm_model": "gemma4:26b",
+  "limit_llm": 0,
+  "prompt_text": "names",
+  "train_on": "split",
+  "train_pairs": "own validation splits",
+  "demos_from": "own",
+  "wiki_text": {
+   "franchise": null,
+   "source_desc": "the Swtor wiki",
+   "target_desc": "the Starwars wiki",
+   "examples": "a work and its adaptation, a person and their family, a vehicle and its model, a place and an event",
+   "qual_example": "\"Mercury (planet)\"",
+   "extra_rules": ""
+  },
+  "routing": {
+   "queries": 4180,
+   "anchors": 2372,
+   "flagged_anchors": 309,
+   "accepted": 118,
+   "llm": 211,
+   "rejected": 1479,
+   "accept_threshold": 0.9981619266778269,
+   "reject_threshold": 0.3326137004908587,
+   "budget": 0.02,
+   "accept_precision_target": 0.97,
+   "accepted_test_precision": 0.9411764705882353,
+   "accepted_test_judged": 34,
+   "dense": true,
+   "fusion_weight": 0.6
+  },
+  "instances": {
+   "anchors_only": {
+    "test": {
+     "precision": 0.9398194583751254,
+     "recall": 0.8620055197792088,
+     "f1": 0.8992322456813818,
+     "tp": 937,
+     "fp": 60,
+     "reference": 1087
+    },
+    "all": {
+     "precision": 0.9416932907348243,
+     "recall": 0.8681885125184094,
+     "f1": 0.903448275862069,
+     "tp": 1179,
+     "fp": 73,
+     "reference": 1358
+    }
+   },
+   "phase1_2": {
+    "test": {
+     "precision": 0.9426070038910506,
+     "recall": 0.891444342226311,
+     "f1": 0.9163120567375886,
+     "tp": 969,
+     "fp": 59,
+     "reference": 1087
+    },
+    "all": {
+     "precision": 0.9435421500386698,
+     "recall": 0.898379970544919,
+     "f1": 0.9204073934364392,
+     "tp": 1220,
+     "fp": 73,
+     "reference": 1358
+    }
+   },
+   "phase1_2_3": {
+    "test": {
+     "precision": 0.9390815370196813,
+     "recall": 0.921803127874885,
+     "f1": 0.9303621169916434,
+     "tp": 1002,
+     "fp": 65,
+     "reference": 1087
+    },
+    "all": {
+     "precision": 0.9401645474943904,
+     "recall": 0.9256259204712813,
+     "f1": 0.9328385899814472,
+     "tp": 1257,
+     "fp": 80,
+     "reference": 1358
+    }
+   }
+  },
+  "schema": {
+   "class": {
+    "sources": 101,
+    "targets": 269,
+    "questions": 70,
+    "reference": 15,
+    "exact_label": {
+     "precision": 1.0,
+     "recall": 0.8,
+     "f1": 0.888888888888889,
+     "tp": 12,
+     "fp": 0,
+     "reference": 15
+    },
+    "llm": {
+     "precision": 1.0,
+     "recall": 0.9333333333333333,
+     "f1": 0.9655172413793104,
+     "tp": 14,
+     "fp": 0,
+     "reference": 15
+    }
+   },
+   "property": {
+    "sources": 368,
+    "targets": 700,
+    "questions": 259,
+    "reference": 56,
+    "exact_label": {
+     "precision": 1.0,
+     "recall": 0.8928571428571429,
+     "f1": 0.9433962264150945,
+     "tp": 50,
+     "fp": 0,
+     "reference": 56
+    },
+    "llm": {
+     "precision": 0.9818181818181818,
+     "recall": 0.9642857142857143,
+     "f1": 0.972972972972973,
+     "tp": 54,
+     "fp": 1,
+     "reference": 56
+    }
+   }
+  },
+  "overall_all_sources": {
+   "precision": 0.9423897581792319,
+   "recall": 0.927221833449965,
+   "f1": 0.9347442680776014,
+   "tp": 1325,
+   "fp": 81,
+   "reference": 1429
+  },
+  "llm": {
+   "page_questions": 211,
+   "anchor_checks": 309,
+   "schema_questions": 329,
+   "calls": 849,
+   "new_calls": 827,
+   "unparsed": 0,
+   "said_none": 60,
+   "picked_top1": 95,
+   "picked_other": 16,
+   "test_reference_questions": 39,
+   "test_reference_right": 34,
+   "test_reference_answer_in_list": 37,
+   "anchor_check_used": false,
+   "anchor_check_val_fixes": 2,
+   "anchor_check_val_breaks": 2,
+   "anchor_check_decided_by": "own validation split",
+   "anchors_proposed": 97,
+   "anchors_repointed": 0,
+   "anchor_fixes_test": 26,
+   "anchor_breaks_test": 12,
+   "seconds": 654.8538807081059
+  },
+  "demos": [
+   "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Jon",
+   "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Jedi_Knight_(rank)",
+   "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Sith_apprentice"
+  ],
+  "seconds_prepare": 36.76089966692962,
+  "seconds_match": 654.8607649169862
+ }
+}

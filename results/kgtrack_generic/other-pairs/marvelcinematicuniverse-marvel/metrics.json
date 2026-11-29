@@ -1,0 +1,185 @@
+{
+ "pair": "marvelcinematicuniverse-marvel",
+ "query_wiki": "marvelcinematicuniverse",
+ "target_wiki": "marvel",
+ "llm_model": "gemma4:26b",
+ "limit_llm": 0,
+ "prompt_text": "names",
+ "train_on": "other-pairs",
+ "train_pairs": [
+  "memoryalpha-memorybeta",
+  "memoryalpha-stexpanded",
+  "starwars-swg",
+  "starwars-swtor"
+ ],
+ "demos_from": "none",
+ "wiki_text": {
+  "franchise": null,
+  "source_desc": "the Marvelcinematicuniverse wiki",
+  "target_desc": "the Marvel wiki",
+  "examples": "a work and its adaptation, a person and their family, a vehicle and its model, a place and an event",
+  "qual_example": "\"Mercury (planet)\"",
+  "extra_rules": ""
+ },
+ "routing": {
+  "queries": 17187,
+  "anchors": 1943,
+  "flagged_anchors": 695,
+  "accepted": 258,
+  "llm": 4772,
+  "rejected": 10214,
+  "accept_threshold": 0.9335435794039582,
+  "reject_threshold": 0.01759052389043786,
+  "budget": 0.02,
+  "accept_precision_target": 0.97,
+  "accepted_test_precision": 0.8676470588235294,
+  "accepted_test_judged": 68,
+  "dense": true,
+  "fusion_weight": 0.3
+ },
+ "instances": {
+  "anchors_only": {
+   "test": {
+    "precision": 0.8844339622641509,
+    "recall": 0.5668934240362812,
+    "f1": 0.6909258406264395,
+    "tp": 750,
+    "fp": 98,
+    "reference": 1323
+   },
+   "all": {
+    "precision": 0.8885741265344664,
+    "recall": 0.5692679975801573,
+    "f1": 0.693952802359882,
+    "tp": 941,
+    "fp": 118,
+    "reference": 1653
+   }
+  },
+  "phase1_2": {
+   "test": {
+    "precision": 0.8831877729257642,
+    "recall": 0.6114890400604687,
+    "f1": 0.7226440375167485,
+    "tp": 809,
+    "fp": 107,
+    "reference": 1323
+   },
+   "all": {
+    "precision": 0.887817703768624,
+    "recall": 0.6128251663641864,
+    "f1": 0.7251252684323553,
+    "tp": 1013,
+    "fp": 128,
+    "reference": 1653
+   }
+  },
+  "phase1_2_3": {
+   "test": {
+    "precision": 0.6854764107308048,
+    "recall": 0.5600907029478458,
+    "f1": 0.6164725457570716,
+    "tp": 741,
+    "fp": 340,
+    "reference": 1323
+   },
+   "all": {
+    "precision": 0.6890881913303438,
+    "recall": 0.557773744706594,
+    "f1": 0.6165162153126046,
+    "tp": 922,
+    "fp": 416,
+    "reference": 1653
+   }
+  }
+ },
+ "schema": {
+  "class": {
+   "sources": 55,
+   "targets": 186,
+   "questions": 46,
+   "reference": 2,
+   "exact_label": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 2,
+    "fp": 0,
+    "reference": 2
+   },
+   "llm": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 2,
+    "fp": 0,
+    "reference": 2
+   }
+  },
+  "property": {
+   "sources": 147,
+   "targets": 139,
+   "questions": 124,
+   "reference": 11,
+   "exact_label": {
+    "precision": 1.0,
+    "recall": 0.9090909090909091,
+    "f1": 0.9523809523809523,
+    "tp": 10,
+    "fp": 0,
+    "reference": 11
+   },
+   "llm": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 11,
+    "fp": 0,
+    "reference": 11
+   }
+  }
+ },
+ "overall_all_sources": {
+  "precision": 0.692079940784604,
+  "recall": 0.5612244897959183,
+  "f1": 0.6198210142525687,
+  "tp": 935,
+  "fp": 416,
+  "reference": 1666
+ },
+ "llm": {
+  "page_questions": 4772,
+  "anchor_checks": 695,
+  "schema_questions": 170,
+  "calls": 5637,
+  "new_calls": 4698,
+  "unparsed": 0,
+  "said_none": 3054,
+  "picked_top1": 363,
+  "picked_other": 383,
+  "test_reference_questions": 292,
+  "test_reference_right": 102,
+  "test_reference_answer_in_list": 235,
+  "anchor_check_used": true,
+  "anchor_check_val_fixes": 4,
+  "anchor_check_val_breaks": 48,
+  "anchor_check_decided_by": {
+   "fixes": 149,
+   "breaks": 29,
+   "from": [
+    "memoryalpha-memorybeta",
+    "memoryalpha-stexpanded",
+    "starwars-swg",
+    "starwars-swtor"
+   ]
+  },
+  "anchors_proposed": 344,
+  "anchors_repointed": 344,
+  "anchor_fixes_test": 19,
+  "anchor_breaks_test": 188,
+  "seconds": 3400.689396834001
+ },
+ "demos": [],
+ "seconds_prepare": 108.11403741617687,
+ "seconds_match": 3400.7040982090402
+}

@@ -1,0 +1,51 @@
+{
+ "run": "split",
+ "config": "configs/kgtrack_paper.json",
+ "args": [
+  "--stage",
+  "all",
+  "--out",
+  "results/kgtrack_generic",
+  "--embedding-model",
+  "BAAI/bge-large-en-v1.5",
+  "--llm-model",
+  "gemma4:26b",
+  "--workers",
+  "4",
+  "--seed",
+  "13",
+  "--prompt-text",
+  "names",
+  "--accept-precision",
+  "0.97",
+  "--budget",
+  "0.02",
+  "--train-on",
+  "split",
+  "--demos",
+  "auto"
+ ],
+ "git": {
+  "commit": "423c34d6549e8c58621b8567dc80ff8e5d739daa",
+  "describe": "kgtrack-paper-v1",
+  "uncommitted": []
+ },
+ "ollama": {
+  "version": "0.40.16",
+  "model": "gemma4:26b",
+  "digest": "5571076f3d70050487b26b341705799e0ab29b808164f90d20d4cf84f699d251"
+ },
+ "python": "3.12.16",
+ "packages": {
+  "numpy": "2.4.2",
+  "scipy": "1.17.1",
+  "scikit-learn": "1.8.0",
+  "torch": "2.15.0",
+  "sentence-transformers": "6.3.0",
+  "pyoxigraph": "0.5.5"
+ },
+ "started": "2026-11-29 13:15:29 +0530",
+ "finished": "2026-11-29 16:21:23 +0530",
+ "minutes": 185.9,
+ "exit_code": 0
+}

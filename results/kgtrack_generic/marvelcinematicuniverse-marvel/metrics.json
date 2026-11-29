@@ -1,0 +1,175 @@
+{
+ "pair": "marvelcinematicuniverse-marvel",
+ "query_wiki": "marvelcinematicuniverse",
+ "target_wiki": "marvel",
+ "llm_model": "gemma4:26b",
+ "limit_llm": 0,
+ "prompt_text": "names",
+ "train_on": "split",
+ "train_pairs": "own validation splits",
+ "demos_from": "own",
+ "wiki_text": {
+  "franchise": null,
+  "source_desc": "the Marvelcinematicuniverse wiki",
+  "target_desc": "the Marvel wiki",
+  "examples": "a work and its adaptation, a person and their family, a vehicle and its model, a place and an event",
+  "qual_example": "\"Mercury (planet)\"",
+  "extra_rules": ""
+ },
+ "routing": {
+  "queries": 17187,
+  "anchors": 1943,
+  "flagged_anchors": 695,
+  "accepted": 289,
+  "llm": 2247,
+  "rejected": 12708,
+  "accept_threshold": 0.9981619266778269,
+  "reject_threshold": 0.06027510487824814,
+  "budget": 0.02,
+  "accept_precision_target": 0.97,
+  "accepted_test_precision": 0.9158878504672897,
+  "accepted_test_judged": 107,
+  "dense": true,
+  "fusion_weight": 1.0
+ },
+ "instances": {
+  "anchors_only": {
+   "test": {
+    "precision": 0.8844339622641509,
+    "recall": 0.5668934240362812,
+    "f1": 0.6909258406264395,
+    "tp": 750,
+    "fp": 98,
+    "reference": 1323
+   },
+   "all": {
+    "precision": 0.8885741265344664,
+    "recall": 0.5692679975801573,
+    "f1": 0.693952802359882,
+    "tp": 941,
+    "fp": 118,
+    "reference": 1653
+   }
+  },
+  "phase1_2": {
+   "test": {
+    "precision": 0.8879581151832461,
+    "recall": 0.6409674981103552,
+    "f1": 0.7445127304653205,
+    "tp": 848,
+    "fp": 107,
+    "reference": 1323
+   },
+   "all": {
+    "precision": 0.8918005071851226,
+    "recall": 0.6382335148215366,
+    "f1": 0.7440056417489421,
+    "tp": 1055,
+    "fp": 128,
+    "reference": 1653
+   }
+  },
+  "phase1_2_3": {
+   "test": {
+    "precision": 0.8662640207075065,
+    "recall": 0.7588813303099018,
+    "f1": 0.8090249798549557,
+    "tp": 1004,
+    "fp": 155,
+    "reference": 1323
+   },
+   "all": {
+    "precision": 0.8715277777777778,
+    "recall": 0.7592256503327284,
+    "f1": 0.8115098609763983,
+    "tp": 1255,
+    "fp": 185,
+    "reference": 1653
+   }
+  }
+ },
+ "schema": {
+  "class": {
+   "sources": 55,
+   "targets": 186,
+   "questions": 46,
+   "reference": 2,
+   "exact_label": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 2,
+    "fp": 0,
+    "reference": 2
+   },
+   "llm": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 2,
+    "fp": 0,
+    "reference": 2
+   }
+  },
+  "property": {
+   "sources": 147,
+   "targets": 139,
+   "questions": 124,
+   "reference": 11,
+   "exact_label": {
+    "precision": 1.0,
+    "recall": 0.9090909090909091,
+    "f1": 0.9523809523809523,
+    "tp": 10,
+    "fp": 0,
+    "reference": 11
+   },
+   "llm": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 11,
+    "fp": 0,
+    "reference": 11
+   }
+  }
+ },
+ "overall_all_sources": {
+  "precision": 0.8726772195457674,
+  "recall": 0.7611044417767107,
+  "f1": 0.8130811157422251,
+  "tp": 1268,
+  "fp": 185,
+  "reference": 1666
+ },
+ "llm": {
+  "page_questions": 2247,
+  "anchor_checks": 695,
+  "schema_questions": 170,
+  "calls": 3112,
+  "new_calls": 2945,
+  "unparsed": 0,
+  "said_none": 1003,
+  "picked_top1": 422,
+  "picked_other": 256,
+  "test_reference_questions": 267,
+  "test_reference_right": 158,
+  "test_reference_answer_in_list": 208,
+  "anchor_check_used": false,
+  "anchor_check_val_fixes": 4,
+  "anchor_check_val_breaks": 58,
+  "anchor_check_decided_by": "own validation split",
+  "anchors_proposed": 411,
+  "anchors_repointed": 0,
+  "anchor_fixes_test": 28,
+  "anchor_breaks_test": 216,
+  "seconds": 2563.256133499788
+ },
+ "demos": [
+  "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Portland",
+  "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Valkyries",
+  "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Mean_Right_Hook"
+ ],
+ "seconds_prepare": 108.11403741617687,
+ "seconds_match": 2563.3114898339845
+}
