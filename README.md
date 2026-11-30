@@ -67,6 +67,17 @@ separates the two changes:
 - **The text and "ignore" line.** Replacing the hand-written text costs at most 0.6
   points on either task.
 
+**Anatomy with the frozen settings** (the appendix run,
+[results/ontology_paper/step5_anatomy.md](results/ontology_paper/step5_anatomy.md)):
+- **Scores:** test F1 0.937 (0.926–0.947) and whole-reference F1 0.931, against 0.948 and
+  0.946 for the hand-written run.
+- **Why it drops:** without the vertebra and spelling rules, the label-variant anchor tier
+  fails its gate, and Phase 1 loses 3 points. BioLORD adds 1 point in Phase 2. With the
+  placeholder text and solved examples, the LLM answers "none" more often (22.6% against
+  13.4% of close calls with a reference target).
+- **Against published systems:** 0.931 is below Matcha (0.941) and above MILA (0.922), with
+  the highest precision (0.982).
+
 **Error analysis of the frozen runs** ([results/ontology_paper/step4_errors.md](results/ontology_paper/step4_errors.md)):
 - **Where the test misses come from:**
 
@@ -254,6 +265,7 @@ result pages or from the papers.
 | System | Edition | Precision | Recall | F1 | Recall+ |
 |---|---|---:|---:|---:|---:|
 | **kgmatch, all 2,737 source classes** | — | **0.981** | 0.914 | **0.946** | 0.774 |
+| kgmatch, frozen generic settings (paper appendix) | — | 0.982 | 0.885 | 0.931 | 0.700 |
 | kgmatch, test split only (80%) | — | 0.980 | 0.917 | 0.948 | — |
 | kgmatch, ref. sources only | — | 0.996 | 0.914 | 0.953 | — |
 | Matcha (best in each year, 2022-2025) | 2025 | 0.951 | **0.931** | 0.941 | **0.82** |
