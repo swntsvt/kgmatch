@@ -1,0 +1,2563 @@
+{
+ "variant": "placeholder|fixed|no examples",
+ "task": "neoplas",
+ "prompt_text": {
+  "source_name": "the source ontology",
+  "target_name": "the target ontology",
+  "domain": null,
+  "qualifiers": "location, side, part, number, subtype",
+  "biomedical": false
+ },
+ "rows": [
+  {
+   "source": "http://snomed.info/id/105121000119102",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C7736",
+   "right": true,
+   "reason": "The source class and candidate [1] both refer to the same clinical entity, with the 'Not Otherwise Specified' qualifier in the target class being a standard way to denote the general class without further subtyping, and the synonyms confirm they are identical."
+  },
+  {
+   "source": "http://snomed.info/id/10623005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C34609",
+   "right": true,
+   "reason": "The source class 'Fibrous dysplasia of bone' and candidate [1] 'Fibrous Dysplasia' refer to the same medical condition, as 'of bone' is a redundant specification for this entity."
+  },
+  {
+   "source": "http://snomed.info/id/109372009",
+   "choice": null,
+   "right": false,
+   "reason": "Candidate [1] is a specific type of benign neoplasm (Adenomatoid Tumor), making it narrower than the source class."
+  },
+  {
+   "source": "http://snomed.info/id/109828002",
+   "choice": null,
+   "right": false,
+   "reason": "The source class specifies a specific anatomical site (duct) within the salivary gland, whereas the candidates are either broader (Malignant Salivary Gland Neoplasm) or refer to different types of neoplasms (Lymphoma, Mixed Tumor)."
+  },
+  {
+   "source": "http://snomed.info/id/109842005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C35417",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same medical condition, as 'Intrahepatic Cholangiocarcinoma' is a synonym for 'Intrahepatic bile duct carcinoma'."
+  },
+  {
+   "source": "http://snomed.info/id/109966003",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3461",
+   "right": true,
+   "reason": "The source class 'Diffuse non-Hodgkin's lymphoma, immunoblastic' is equivalent to 'Immunoblastic Lymphoma' as the 'diffuse' part is an inherent characteristic of this specific lymphoma type, and the synonyms confirm they refer to the same entity."
+  },
+  {
+   "source": "http://snomed.info/id/109978004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3466",
+   "right": true,
+   "reason": "The source class 'T-cell lymphoma' is equivalent to 'T-Cell Non-Hodgkin Lymphoma' as T-cell lymphomas are a subset of Non-Hodgkin Lymphoma, and the synonyms provided for candidate [1] confirm they denote the same clinical entity."
+  },
+  {
+   "source": "http://snomed.info/id/109979007",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'B-cell lymphoma' is a general category, whereas 'B-Cell Non-Hodgkin Lymphoma' is a specific type (subclass) of B-cell lymphoma, making it a narrower concept."
+  },
+  {
+   "source": "http://snomed.info/id/110004001",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3182",
+   "right": true,
+   "reason": "The source class 'Acute promyelocytic leukemia, FAB M3' refers to the specific subtype characterized by the PML-RARA fusion, which is exactly what 'Acute Promyelocytic Leukemia with PML-RARA' denotes."
+  },
+  {
+   "source": "http://snomed.info/id/11071001",
+   "choice": null,
+   "right": false,
+   "reason": "Candidate [1] includes 'Arteriovenous Malformation' as part of its name, making it a broader concept (a combination of two different entities) rather than an exact match for the specific 'Racemose hemangioma'."
+  },
+  {
+   "source": "http://snomed.info/id/112662005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C8335",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same clinical entity, as 'lesion' and 'neoplasia' are used interchangeably in this context and the synonyms confirm the identity."
+  },
+  {
+   "source": "http://snomed.info/id/1141621000",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C6700",
+   "right": true,
+   "reason": "The source class 'Malignant epithelial neoplasm of pyriform fossa' is synonymous with 'Pyriform Fossa Carcinoma' as carcinoma is by definition a malignant epithelial neoplasm."
+  },
+  {
+   "source": "http://snomed.info/id/1148845007",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C7192",
+   "right": true,
+   "reason": "Candidate [1] is an exact match, as it represents the same medical entity with identical grading (3b) and type (Follicular lymphoma), differing only in word order."
+  },
+  {
+   "source": "http://snomed.info/id/115241005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3787",
+   "right": true,
+   "reason": "The source class 'Neuroepitheliomatous neoplasm' refers to a neoplasm characterized by neuroepithelial tissue, which is synonymous with 'Neuroepithelial Neoplasm'."
+  },
+  {
+   "source": "http://snomed.info/id/115242003",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4972",
+   "right": true,
+   "reason": "The source class 'Nerve sheath tumor' and candidate [1] 'Nerve Sheath Neoplasm' are synonyms, as 'tumor' and 'neoplasm' are used interchangeably in this context and the synonyms provided for [1] explicitly include 'Nerve Sheath Tumor'."
+  },
+  {
+   "source": "http://snomed.info/id/1153345005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C82591",
+   "right": true,
+   "reason": "The candidate class 'Myelodysplastic Syndrome with Single Lineage Dysplasia' is an exact match as it shares the same synonyms and clinical meaning as the source class."
+  },
+  {
+   "source": "http://snomed.info/id/1153381008",
+   "choice": null,
+   "right": false,
+   "reason": "The source class specifies a specific combination of phenotypes (myeloid and B-cell), whereas candidate [1] includes 'Not Otherwise Specified', which is a broader category that includes the source class but also potentially other unspecified subtypes."
+  },
+  {
+   "source": "http://snomed.info/id/1155956002",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C7191",
+   "right": true,
+   "reason": "Candidate [1] is an exact match, as it represents the same histological grade and disease type, differing only in word order."
+  },
+  {
+   "source": "http://snomed.info/id/1156418001",
+   "choice": null,
+   "right": false,
+   "reason": "Candidate [1] is a broader concept (the source is a specific type of rhabdoid tumor), and [3] is a narrower concept (restricted to the kidney)."
+  },
+  {
+   "source": "http://snomed.info/id/1156495004",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'Dendritic cell sarcoma' is a general term, whereas candidate [1] is 'Not Otherwise Specified' (a specific sub-classification), and candidates [2] and [4] are specific subtypes of dendritic cell sarcoma."
+  },
+  {
+   "source": "http://snomed.info/id/1156641000",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3698",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as it includes the synonym 'PAPILLOMA, CHOROID PLEXUS, BENIGN', which explicitly includes the 'benign' qualifier present in the source."
+  },
+  {
+   "source": "http://snomed.info/id/1156906001",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C7461",
+   "right": true,
+   "reason": "The source class 'Somatotroph pituitary adenoma' is exactly equivalent to 'Somatotroph Adenoma' as the latter is simply a reordering of the same terms without additional qualifiers."
+  },
+  {
+   "source": "http://snomed.info/id/118611004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3366",
+   "right": true,
+   "reason": "The source class 'S\u00e9zary's disease' and the candidate 'Sezary Syndrome' refer to the same clinical entity, as evidenced by their identical synonyms."
+  },
+  {
+   "source": "http://snomed.info/id/119422004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4512",
+   "right": true,
+   "reason": "The candidate 'Ovarian Mucinous Cystadenoma' is an exact match as it includes synonyms that are identical to the source class and represents the same anatomical location and pathology."
+  },
+  {
+   "source": "http://snomed.info/id/12205003",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'Chief cell adenoma' is a general concept, while the candidate 'Parathyroid Gland Chief Cell Adenoma' is a narrower concept restricted to a specific anatomical location."
+  },
+  {
+   "source": "http://snomed.info/id/122961000119105",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C8645",
+   "right": true,
+   "reason": "The source class 'Chronic lymphoid leukemia in relapse' is exactly equivalent to 'Recurrent Chronic Lymphocytic Leukemia' as 'recurrent' and 'in relapse' denote the same clinical state, and 'lymphoid' and 'lymphocytic' are used interchangeably in this context."
+  },
+  {
+   "source": "http://snomed.info/id/123841004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C2940",
+   "right": true,
+   "reason": "The source class 'Neoplasm of uterine cervix' is equivalent to 'Cervical Neoplasm' as 'cervical' refers to the cervix, and the synonyms confirm they denote the same entity without additional qualifiers like malignancy or benignity."
+  },
+  {
+   "source": "http://snomed.info/id/123844007",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3012",
+   "right": true,
+   "reason": "The source class 'Neoplasm of endometrium' is an exact synonym of 'Endometrial Neoplasm' as indicated by the provided synonyms."
+  },
+  {
+   "source": "http://snomed.info/id/126616000",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'Neoplasm of muscle' is a general term, whereas 'Myomatous Neoplasm' is a specific type of muscle neoplasm (often implying benign/fibroid nature), making them not exact equivalents."
+  },
+  {
+   "source": "http://snomed.info/id/126639006",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C35749",
+   "right": true,
+   "reason": "Axillary Neoplasm is the exact semantic equivalent of Neoplasm of axilla, differing only in word order."
+  },
+  {
+   "source": "http://snomed.info/id/126667002",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3355",
+   "right": true,
+   "reason": "The source class 'Neoplasm of respiratory tract' is equivalent to 'Respiratory System Neoplasm' as 'respiratory tract' and 'respiratory system' are used interchangeably in this context, and the synonym 'Respiratory Tract Neoplasm' confirms the identity."
+  },
+  {
+   "source": "http://snomed.info/id/126686005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3127",
+   "right": true,
+   "reason": "The source class and candidate [1] are identical in meaning, with the candidate providing several synonymous name variations."
+  },
+  {
+   "source": "http://snomed.info/id/126768004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3052",
+   "right": true,
+   "reason": "The source class 'Neoplasm of gastrointestinal tract' is a general category, while 'Digestive System Neoplasm' is its equivalent (synonymous terms like GI Neoplasm and Digestive System Neoplasm are used interchangeably in medical ontologies)."
+  },
+  {
+   "source": "http://snomed.info/id/126847008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3350",
+   "right": true,
+   "reason": "The source class 'Neoplasm of rectum' is exactly equivalent to 'Rectal Neoplasm' as they share the same meaning and synonyms."
+  },
+  {
+   "source": "http://snomed.info/id/126849006",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C2877",
+   "right": true,
+   "reason": "The source class 'Neoplasm of anus' is exactly equivalent to 'Anal Neoplasm' as they share the same meaning and the synonyms for the candidate explicitly include the source class name."
+  },
+  {
+   "source": "http://snomed.info/id/126859007",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3305",
+   "right": true,
+   "reason": "The source class 'Neoplasm of pancreas' and candidate [1] 'Pancreatic Neoplasm' are synonyms representing the same concept."
+  },
+  {
+   "source": "http://snomed.info/id/126872008",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'Neoplasm of retroperitoneum' is a general term, whereas the candidates are either more specific (carcinoma, germ cell tumor) or broader/different (peritoneal and retroperitoneal)."
+  },
+  {
+   "source": "http://snomed.info/id/126900000",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3404",
+   "right": true,
+   "reason": "The source class 'Neoplasm of testis' is an exact match for 'Testicular Neoplasm' as they share the same meaning and synonyms."
+  },
+  {
+   "source": "http://snomed.info/id/126902008",
+   "choice": null,
+   "right": true,
+   "reason": "The source class 'Neoplasm of epididymis' is a general term that includes both malignant and benign types, whereas the candidates are specific subtypes (malignant, benign, adenocarcinoma, etc.) or specific tumor types."
+  },
+  {
+   "source": "http://snomed.info/id/126922007",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3443",
+   "right": true,
+   "reason": "The source class 'Neoplasm of vulva' and candidate [1] 'Vulvar Neoplasm' are synonyms representing the same concept without additional qualifiers."
+  },
+  {
+   "source": "http://snomed.info/id/126947009",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C5414",
+   "right": true,
+   "reason": "The source class 'Cerebellopontine angle tumor' is synonymous with 'Cerebellopontine Angle Neoplasm' as 'tumor' and 'neoplasm' are used interchangeably in this context."
+  },
+  {
+   "source": "http://snomed.info/id/126996004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C2961",
+   "right": true,
+   "reason": "The source class 'Neoplasm of conjunctiva' is an exact match for 'Conjunctival Neoplasm' as they share the same meaning and synonyms."
+  },
+  {
+   "source": "http://snomed.info/id/127000009",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3436",
+   "right": true,
+   "reason": "The source class 'Neoplasm of uveal tract' is equivalent to 'Uveal Neoplasm' as 'uveal tract' and 'uvea' refer to the same anatomical structure."
+  },
+  {
+   "source": "http://snomed.info/id/127029006",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4218",
+   "right": true,
+   "reason": "The source class 'Neoplasm of aortic body' is a general term for any tumor of the aortic body, whereas 'Aorticopulmonary Paraganglioma' is a specific type of neoplasm (paraganglioma) and may imply a specific anatomical location or pathology, but more importantly, the synonyms provided for candidate [1] explicitly include 'Aortic Body Neoplasm', making them equivalent in meaning."
+  },
+  {
+   "source": "http://snomed.info/id/127030001",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3061",
+   "right": true,
+   "reason": "The source class 'Neoplasm of glomus jugulare' is exactly equivalent to 'Jugulotympanic Paraganglioma' as evidenced by the identical synonyms provided."
+  },
+  {
+   "source": "http://snomed.info/id/127230005",
+   "choice": null,
+   "right": true,
+   "reason": "The source class 'Neoplasm of spleen' is a general term that includes both benign and malignant types, whereas the candidates are specific subtypes (malignant, benign, or specific tumor types)."
+  },
+  {
+   "source": "http://snomed.info/id/128474007",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3916",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as it shares the same concept and synonyms, whereas [2] adds a qualifier (benign), [3] specifies a species (rat), [4] is a broader term (neoplasm), and [5] is a narrower subtype (clear cell)."
+  },
+  {
+   "source": "http://snomed.info/id/128625004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C27884",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same pathological entity, with the source using 'transitional cell' and the candidate using 'urothelial', which are synonymous in this context, and the candidate's addition of 'Bladder' is a specific location that is often implied in the context of PUNLMP, but more importantly, the synonyms provided for [1] explicitly include the source class name."
+  },
+  {
+   "source": "http://snomed.info/id/128629005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C6876",
+   "right": true,
+   "reason": "Candidate [1] is an exact match, as 'Lung' is the implied anatomical site for 'Large cell carcinoma' in many clinical contexts, and the synonyms explicitly list the source class name."
+  },
+  {
+   "source": "http://snomed.info/id/128654005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C65194",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same entity, as 'Gastric' is implied by the context of parietal cells (which are located in the stomach) and the synonyms are identical."
+  },
+  {
+   "source": "http://snomed.info/id/128716004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C7997",
+   "right": true,
+   "reason": "The source class 'Thymoma, type B3, malignant' and candidate [1] 'Thymoma Type B3' refer to the same specific pathological entity, as 'malignant' is an inherent characteristic of the B3 subtype in this context."
+  },
+  {
+   "source": "http://snomed.info/id/128724009",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C39974",
+   "right": true,
+   "reason": "The source class and candidate [1] and [2] refer to the same specific tumor type, with 'Ovarian' being the implied anatomical location for this specific pathology in standard medical nomenclature, and the synonyms are identical."
+  },
+  {
+   "source": "http://snomed.info/id/128756002",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C53999",
+   "right": true,
+   "reason": "The source class 'Gastrointestinal stromal sarcoma' is synonymous with 'Malignant Gastrointestinal Stromal Tumor' as both refer to the malignant form of GIST."
+  },
+  {
+   "source": "http://snomed.info/id/128766005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C121619",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as 'Nongerminomatous' is a synonym for 'nonseminomatous' in the context of germ cell tumors, and the synonyms provided confirm they denote the same entity."
+  },
+  {
+   "source": "http://snomed.info/id/128770002",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C35870",
+   "right": true,
+   "reason": "The source class 'Central osteosarcoma' is exactly equivalent to candidate [1] 'Conventional Osteosarcoma', as evidenced by their identical synonym sets."
+  },
+  {
+   "source": "http://snomed.info/id/128806000",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C9360",
+   "right": true,
+   "reason": "The source class 'Precursor cell lymphoblastic lymphoma' is exactly equivalent to the candidate 'Lymphoblastic Lymphoma' as the synonyms for the candidate explicitly include 'Precursor Cell Lymphoblastic Lymphoma'."
+  },
+  {
+   "source": "http://snomed.info/id/128810002",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C150701",
+   "right": true,
+   "reason": "The source class 'Langerhans cell histiocytosis, unifocal' is synonymous with 'Langerhans cell histiocytosis, monostotic', which matches candidate [1]."
+  },
+  {
+   "source": "http://snomed.info/id/128817004",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'Immunoglobulin deposition disease' is a general category, while 'Monoclonal Immunoglobulin Deposition Disease' is a specific type (narrower), and the other candidates are specific subtypes or synonyms of specific diseases."
+  },
+  {
+   "source": "http://snomed.info/id/128826001",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3519",
+   "right": true,
+   "reason": "Candidate [1] is an exact match, as 'BCR/ABL negative' and 'BCR-ABL1 Negative' refer to the same molecular status, and the synonyms confirm the identity."
+  },
+  {
+   "source": "http://snomed.info/id/128843003",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C2862",
+   "right": true,
+   "reason": "The source class 'Myelosclerosis with myeloid metaplasia' is synonymous with 'Primary Myelofibrosis', which matches candidate [1]."
+  },
+  {
+   "source": "http://snomed.info/id/128855009",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C95597",
+   "right": true,
+   "reason": "Candidate [2] is an exact match as 'Pancreatic Glucagonoma' and 'Glucagonoma' refer to the same entity, with the 'Pancreatic' qualifier being implicit in the definition of a glucagonoma."
+  },
+  {
+   "source": "http://snomed.info/id/128857001",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C39976",
+   "right": true,
+   "reason": "The source class specifies 'no ICD-O subtype', which is equivalent to 'NOS' (Not Otherwise Specified) in the target class, and the synonyms for both include 'Sertoli cell tumor' and 'Sertoli cell adenoma'."
+  },
+  {
+   "source": "http://snomed.info/id/128876004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C65162",
+   "right": true,
+   "reason": "The source class 'Tumorlet, benign' is exactly represented by the candidate 'Tumorlet' which includes 'Tumorlet, benign' as a synonym."
+  },
+  {
+   "source": "http://snomed.info/id/128895006",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C5117",
+   "right": true,
+   "reason": "The candidate 'Spiradenocarcinoma' has 'Malignant eccrine spiradenoma' listed as a synonym, indicating they denote the same entity."
+  },
+  {
+   "source": "http://snomed.info/id/128900005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C41245",
+   "right": true,
+   "reason": "The candidate class [1] is an exact match, as it specifies the same pathology (Mucinous Cystadenocarcinoma, non-invasive) and includes the source class name as a synonym."
+  },
+  {
+   "source": "http://snomed.info/id/128902002",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C40345",
+   "right": true,
+   "reason": "The source class 'Intratubular malignant germ cells' is explicitly listed as a synonym for the candidate class 'Testicular Germ Cell Neoplasia In Situ'."
+  },
+  {
+   "source": "http://snomed.info/id/128915006",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C27273",
+   "right": true,
+   "reason": "The source class 'Eccrine poroma' is synonymous with 'Poroma' as indicated by the provided synonyms."
+  },
+  {
+   "source": "http://snomed.info/id/129154003",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C27134",
+   "right": true,
+   "reason": "The source class 'Hematologic neoplasm' is exactly equivalent to the candidate class 'Hematopoietic and Lymphoid Cell Neoplasm' based on the provided synonyms."
+  },
+  {
+   "source": "http://snomed.info/id/133856002",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'Juvenile aponeurotic fibroma' is a specific type of 'Calcifying aponeurotic fibroma', making the candidate class a broader concept rather than an exact match."
+  },
+  {
+   "source": "http://snomed.info/id/134152008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C27182",
+   "right": true,
+   "reason": "The source class and candidate [1] both refer to the specific morphoeic/sclerosing subtype of basal cell carcinoma, with synonyms confirming they denote the same entity."
+  },
+  {
+   "source": "http://snomed.info/id/134302009",
+   "choice": null,
+   "right": true,
+   "reason": "The source class 'Sclerosing angioma' refers to a specific type of dermatofibroma, whereas candidate [1] is a specific subtype restricted to the lung, making it a narrower concept."
+  },
+  {
+   "source": "http://snomed.info/id/15112009",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C9007",
+   "right": true,
+   "reason": "The source class 'Inverted keratosis' is synonymous with 'Inverted follicular keratosis', making candidate [1] an exact match."
+  },
+  {
+   "source": "http://snomed.info/id/16189002",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3050",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as 'Gastrin-Producing Neuroendocrine Tumor' is a synonym-supported equivalent for Gastrinoma, whereas the others add specific anatomical or pathological qualifiers."
+  },
+  {
+   "source": "http://snomed.info/id/16294321000119104",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C37268",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same pathological entity (ASAP), with the target class simply adding 'Gland' to the anatomical location."
+  },
+  {
+   "source": "http://snomed.info/id/16822006",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3574",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same entity, as 'Malignant Carotid Body Paraganglioma' is a synonym for 'Malignant Carotid Body Tumor' and they share the same clinical meaning."
+  },
+  {
+   "source": "http://snomed.info/id/187769009",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'Primary carcinoma of liver' is a general term for any primary malignancy of the liver, whereas the candidates are either more specific (e.g., Hepatocellular Carcinoma) or include additional qualifiers (e.g., Adult)."
+  },
+  {
+   "source": "http://snomed.info/id/187821001",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4564",
+   "right": true,
+   "reason": "The source class 'Angiosarcoma of spleen' and candidate [1] 'Splenic Angiosarcoma' refer to the same medical entity, as 'Splenic' is the anatomical descriptor for 'of spleen'."
+  },
+  {
+   "source": "http://snomed.info/id/188176007",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3553",
+   "right": true,
+   "reason": "The source class 'Malignant neoplasm of endocervical canal' and candidate [1] 'Malignant Endocervical Neoplasm' refer to the same clinical entity, as 'endocervical canal' and 'endocervix' denote the same anatomical site in this context."
+  },
+  {
+   "source": "http://snomed.info/id/188234005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C161644",
+   "right": true,
+   "reason": "The source class 'Malignant tumor of seminal vesicle' is exactly equivalent to 'Malignant Seminal Vesicle Neoplasm' as 'neoplasm' and 'tumor' are synonyms in this context."
+  },
+  {
+   "source": "http://snomed.info/id/188264002",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4554",
+   "right": true,
+   "reason": "The source class and candidate [1] are synonyms, both representing a malignant neoplasm specifically located in the iris."
+  },
+  {
+   "source": "http://snomed.info/id/188361007",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3576",
+   "right": true,
+   "reason": "The source class and candidate [1] are identical in meaning, with the synonyms explicitly confirming they denote the same entity."
+  },
+  {
+   "source": "http://snomed.info/id/188729005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3184",
+   "right": true,
+   "reason": "The source class 'Adult T-cell leukemia' is a component of the disease entity 'Adult T-Cell Leukemia/Lymphoma', which includes both leukemia and lymphoma presentations; however, in clinical ontology, these terms are often used interchangeably to refer to the same disease spectrum (ATLL). Given the instruction to ignore spelling and word order, and noting that the source lacks the 'Lymphoma' qualifier present in the candidate, the candidate is technically broader/more inclusive, but in the context of this specific disease, they represent the same clinical entity."
+  },
+  {
+   "source": "http://snomed.info/id/188988008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4618",
+   "right": true,
+   "reason": "The candidate 'External Ear Lipoma' includes 'Lipoma of External Auditory Meatus' as a synonym, indicating they denote the same entity."
+  },
+  {
+   "source": "http://snomed.info/id/188993006",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C35419",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same specific entity, as evidenced by the identical meaning and explicit synonymy."
+  },
+  {
+   "source": "http://snomed.info/id/189607006",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C2915",
+   "right": true,
+   "reason": "The source class refers specifically to the morphology of the tumor, whereas the candidate refers to the tumor entity itself; however, in many medical ontologies, these are treated as equivalent. Looking at the candidates, [1] is the only one that does not add a specific anatomical location, species, or histological subtype (like 'Atypical'), making it the only potential match for the general concept."
+  },
+  {
+   "source": "http://snomed.info/id/19071004",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'Epithelioid leiomyoma' is a general concept, whereas the candidates include specific subtypes (Gastrointestinal Stromal Tumor, Mouse Gastric, Uterine Corpus) or specific clinical behaviors (Benign/Malignant GIST), making them narrower or different entities."
+  },
+  {
+   "source": "http://snomed.info/id/198297004",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'Simple cystoma of the ovary' is a specific type of ovarian cyst, whereas 'Ovarian Cystadenoma' and 'Serous Cystadenoma' are specific histological subtypes, and 'Benign Ovarian Cyst' is a broader category."
+  },
+  {
+   "source": "http://snomed.info/id/20776008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C2854",
+   "right": true,
+   "reason": "The source class 'Adenolymphoma' is synonymous with 'Warthin Tumor', and candidate [1] provides these exact synonyms without adding any specific anatomical qualifiers."
+  },
+  {
+   "source": "http://snomed.info/id/20810002",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'Myelolipoma' is a general concept, whereas 'Adrenal Gland Myelolipoma' is a specific subtype (narrower) and 'Rat Myelolipoma' is restricted to a specific species."
+  },
+  {
+   "source": "http://snomed.info/id/21181001",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C66746",
+   "right": true,
+   "reason": "Candidate [1] is an exact match for the concept 'Thymoma, benign', as the name and meaning are identical despite the capitalization difference."
+  },
+  {
+   "source": "http://snomed.info/id/2221008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4072",
+   "right": true,
+   "reason": "The source class and candidate [1] share identical synonyms and represent the same clinical entity (malignant mesonephric adenocarcinoma)."
+  },
+  {
+   "source": "http://snomed.info/id/232336001",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3302",
+   "right": true,
+   "reason": "The source class 'Paget's disease of skin' is a synonym for 'Extramammary Paget Disease' as indicated in the candidate's synonym list, and both refer to the same clinical entity (cutaneous Paget disease)."
+  },
+  {
+   "source": "http://snomed.info/id/232364006",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4369",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same entity, as 'Squamous Cell' is a common histological descriptor for papillomas and the synonyms explicitly list 'Papilloma of Nasal Vestibule'."
+  },
+  {
+   "source": "http://snomed.info/id/23444003",
+   "choice": null,
+   "right": false,
+   "reason": "The source class is a general type of carcinoma, whereas the candidate class [1] is specifically localized to the Pituitary Gland, making it a narrower concept."
+  },
+  {
+   "source": "http://snomed.info/id/235052000",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4372",
+   "right": true,
+   "reason": "The source class specifies a specific location (lip), whereas the candidate 'Cherry Hemangioma of Lip' is a specific type of hemangioma, but the source class 'Senile hemangioma of lip' is synonymous with 'Venous lake of lip', which is a distinct clinical entity from 'Cherry Hemangioma' (which is typically capillary-based). However, looking strictly at the provided synonyms, the candidate [1] shares the exact same synonym 'Senile Hemangioma of Lip' and specifies the same location, making them equivalent in this context."
+  },
+  {
+   "source": "http://snomed.info/id/236740006",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'Tumor of seminal vesicle' is a general term for any neoplasm of the seminal vesicle, whereas the candidates are either broader (Seminal Vesicle Neoplasm) or more specific (Malignant, Adenocarcinoma, Adenoma)."
+  },
+  {
+   "source": "http://snomed.info/id/237467005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4192",
+   "right": true,
+   "reason": "The source class 'Erosive adenomatosis of nipple' is explicitly listed as a synonym for the candidate class 'Nipple Adenoma'."
+  },
+  {
+   "source": "http://snomed.info/id/237495005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3415",
+   "right": true,
+   "reason": "The source class 'Thyroid nodule' is exactly equivalent to 'Thyroid Gland Nodule' as indicated by the provided synonyms."
+  },
+  {
+   "source": "http://snomed.info/id/24253004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C8334",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as 'Squamous Cell Intraepithelial Neoplasia' and 'Squamous intraepithelial lesion' are synonymous terms for the same clinical entity (SIL)."
+  },
+  {
+   "source": "http://snomed.info/id/252986008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3005",
+   "right": true,
+   "reason": "The source class 'Tumor embolus' and candidate [1] 'Tumor Embolism' are synonyms representing the same medical phenomenon."
+  },
+  {
+   "source": "http://snomed.info/id/252994001",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4742",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as 'Neoplasm' and 'Tumor' are used synonymously in this context, and all qualifiers (Benign, Squamous Cell) are identical."
+  },
+  {
+   "source": "http://snomed.info/id/252995000",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C111199",
+   "right": false,
+   "reason": "Candidate [2] includes synonyms that explicitly state 'CARCINOMA, BASAL CELL, MALIGNANT', which is semantically identical to 'Malignant basal cell tumor'."
+  },
+  {
+   "source": "http://snomed.info/id/253002004",
+   "choice": null,
+   "right": false,
+   "reason": "Candidate [1] is a narrower concept because it specifies a grade (G1), whereas the source class is a general term for any grade of appendiceal carcinoid tumor."
+  },
+  {
+   "source": "http://snomed.info/id/253004003",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4621",
+   "right": true,
+   "reason": "The candidate 'Benign Endocrine Neoplasm' is an exact synonym/equivalent of 'Benign endocrine tumor' as 'neoplasm' and 'tumor' are used interchangeably in this context."
+  },
+  {
+   "source": "http://snomed.info/id/253005002",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C26749",
+   "right": true,
+   "reason": "The source class 'Vasoactive intestinal peptide-secreting tumor' is equivalent to 'VIP-Producing Neuroendocrine Tumor' as 'VIPoma' is the standard synonym for both, and they describe the same pathological entity without additional anatomical qualifiers."
+  },
+  {
+   "source": "http://snomed.info/id/253030004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C8427",
+   "right": true,
+   "reason": "The source class 'Glomus vagale tumor' is synonymous with 'Vagal paraganglioma', which matches candidate [1] exactly."
+  },
+  {
+   "source": "http://snomed.info/id/253053003",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'Benign hemangioma' is a specific type of hemangioma, but the candidate 'Hemangioma' is a broader concept (hypernym) that includes both benign and malignant types, whereas the source is restricted to benign."
+  },
+  {
+   "source": "http://snomed.info/id/254206003",
+   "choice": null,
+   "right": true,
+   "reason": "The source class refers to a vascular lesion (angioma/hemangioma), whereas the candidates refer to melanocytic (pigmented) lesions or the broader category of hamartoma."
+  },
+  {
+   "source": "http://snomed.info/id/254425003",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C8393",
+   "right": true,
+   "reason": "The source class 'Carcinoma of lower gum' is an exact synonym for 'Lower Gingival Carcinoma' as indicated by the provided synonyms."
+  },
+  {
+   "source": "http://snomed.info/id/254620000",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4448",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same medical entity, with the candidate providing several synonymous names including the exact source name."
+  },
+  {
+   "source": "http://snomed.info/id/254637007",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C2926",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as 'Lung Non-Small Cell Carcinoma' is synonymous with 'Non-small cell lung cancer', whereas the others are specific stages or subtypes."
+  },
+  {
+   "source": "http://snomed.info/id/254644003",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3497",
+   "right": true,
+   "reason": "The source class 'Hamartoma of lung' is exactly equivalent to 'Pulmonary Hamartoma' as 'pulmonary' and 'of lung' denote the same anatomical location."
+  },
+  {
+   "source": "http://snomed.info/id/254702000",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C66903",
+   "right": false,
+   "reason": "The source class refers specifically to the metatypical subtype of basal cell carcinoma of the skin, which matches the definition and synonyms of candidate [1]."
+  },
+  {
+   "source": "http://snomed.info/id/254709009",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C27534",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same entity, as 'Digital papillary eccrine carcinoma of skin' is synonymous with 'Digital Papillary Adenocarcinoma' according to the provided synonyms."
+  },
+  {
+   "source": "http://snomed.info/id/254711000",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4471",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same specific histological entity (adenoid cystic carcinoma of the skin/eccrine), with the synonyms confirming they are interchangeable."
+  },
+  {
+   "source": "http://snomed.info/id/254716005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C7565",
+   "right": true,
+   "reason": "The source class 'Eccrine hidrocystoma of skin' and candidate [1] 'Eccrine Hidrocystoma' refer to the same clinical entity, as 'of skin' is redundant for this specific diagnosis."
+  },
+  {
+   "source": "http://snomed.info/id/254731001",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4225",
+   "right": true,
+   "reason": "The source class and candidate [1] are identical in meaning, as 'Cutaneous' is a synonym for 'of skin' and both specify the 'Nodular' subtype of malignant melanoma."
+  },
+  {
+   "source": "http://snomed.info/id/254732008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4022",
+   "right": true,
+   "reason": "The source class and candidate [1] both refer to the same disease entity, with synonyms confirming they are interchangeable despite minor wording differences."
+  },
+  {
+   "source": "http://snomed.info/id/254763007",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C5617",
+   "right": true,
+   "reason": "Candidate [1] 'Cutaneous Granular Cell Tumor' is an exact synonym for 'Granular cell tumor of skin', as 'cutaneous' and 'of skin' denote the same anatomical location."
+  },
+  {
+   "source": "http://snomed.info/id/254764001",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C9341",
+   "right": false,
+   "reason": "The source class 'Peripheral neuroepithelioma' is explicitly listed as a synonym for candidate [2] 'Peripheral Primitive Neuroectodermal Tumor', indicating they denote the same entity."
+  },
+  {
+   "source": "http://snomed.info/id/254765000",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4480",
+   "right": true,
+   "reason": "The candidate class 'Skin Smooth Muscle Neoplasm' is an exact match, as 'Cutaneous' and 'Skin' are synonymous and 'Neoplasm' and 'Tumor' are synonymous in this context."
+  },
+  {
+   "source": "http://snomed.info/id/254766004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4481",
+   "right": true,
+   "reason": "The source class 'Ganglioneuroma of skin' is exactly equivalent to 'Cutaneous Ganglioneuroma', as 'cutaneous' is a synonym for 'of skin'."
+  },
+  {
+   "source": "http://snomed.info/id/254767008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4482",
+   "right": true,
+   "reason": "The source class 'Cutaneous leiomyoma' is exactly equivalent to 'Skin Leiomyoma' as 'cutaneous' and 'skin' are synonyms in this context, and the synonyms provided for candidate [2] explicitly include 'Cutaneous Leiomyoma'."
+  },
+  {
+   "source": "http://snomed.info/id/254790003",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C27506",
+   "right": true,
+   "reason": "The candidate 'Hobnail Hemangioma' shares the exact same synonym as the source class, indicating they are different names for the same entity."
+  },
+  {
+   "source": "http://snomed.info/id/254802006",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4231",
+   "right": true,
+   "reason": "The source class 'Junctional melanocytic nevus of skin' is exactly equivalent to 'Junctional Nevus' as the synonyms confirm they refer to the same intra-epidermal entity."
+  },
+  {
+   "source": "http://snomed.info/id/254805008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3901",
+   "right": true,
+   "reason": "The source class 'Compound nevus of skin' and candidate [1] 'Compound Nevus' refer to the same entity, as the synonyms for [1] explicitly include 'Compound Nevus of Skin'."
+  },
+  {
+   "source": "http://snomed.info/id/254806009",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3803",
+   "right": true,
+   "reason": "The source class 'Blue nevus of skin' is exactly equivalent to 'Blue Nevus' in the target ontology, as the synonyms confirm they refer to the same entity without additional qualifiers."
+  },
+  {
+   "source": "http://snomed.info/id/254817005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C7583",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same specific clinical entity, as evidenced by their identical synonyms."
+  },
+  {
+   "source": "http://snomed.info/id/254843006",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4503",
+   "right": true,
+   "reason": "The source class 'Familial cancer of breast' is exactly represented by the candidate 'Hereditary Breast Carcinoma', as evidenced by the identical synonyms provided."
+  },
+  {
+   "source": "http://snomed.info/id/254848002",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3863",
+   "right": true,
+   "reason": "The source class 'Duct papilloma of breast' is an exact synonym for 'Breast Intraductal Papilloma' as indicated by the synonym list."
+  },
+  {
+   "source": "http://snomed.info/id/254856004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4509",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same medical entity, with the candidate providing additional synonyms that match the source."
+  },
+  {
+   "source": "http://snomed.info/id/254868008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4214",
+   "right": true,
+   "reason": "The source class 'Hilus cell tumor of ovary' and candidate [1] 'Ovarian Hilus Cell Tumor' refer to the same medical entity, with synonyms confirming the equivalence."
+  },
+  {
+   "source": "http://snomed.info/id/254869000",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4514",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as it shares the same meaning and synonyms, whereas candidates [2]-[5] are narrower due to the inclusion of specific clinical stages."
+  },
+  {
+   "source": "http://snomed.info/id/254877001",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'Sarcoma of uterus' is a general concept, whereas 'Uterine Corpus Sarcoma' is a specific subtype (limited to the corpus), and the other candidates are specific stages of the disease."
+  },
+  {
+   "source": "http://snomed.info/id/254886006",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4028",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same clinical entity, with 'Not Otherwise Specified' being a standard way to denote the general class without further subtyping."
+  },
+  {
+   "source": "http://snomed.info/id/254888007",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4519",
+   "right": true,
+   "reason": "The source class and candidate [1] both refer to the same specific histological type of cancer located in the cervix, with the synonyms in [1] confirming the exact equivalence."
+  },
+  {
+   "source": "http://snomed.info/id/254893005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3917",
+   "right": true,
+   "reason": "The source class and candidate [1] are identical in meaning, with the synonyms explicitly confirming they denote the same entity."
+  },
+  {
+   "source": "http://snomed.info/id/254935002",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4953",
+   "right": true,
+   "reason": "Candidate [2] 'Intracranial Neoplasm' is an exact match as 'neoplasm' and 'tumor' are synonymous in this context, and the synonyms confirm they denote the same entity."
+  },
+  {
+   "source": "http://snomed.info/id/254942002",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3473",
+   "right": true,
+   "reason": "The source class 'Tumor of choroid plexus' is an exact synonym for 'Choroid Plexus Neoplasm', as 'tumor' and 'neoplasm' are used interchangeably in this context."
+  },
+  {
+   "source": "http://snomed.info/id/254986007",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4961",
+   "right": true,
+   "reason": "Candidate [1] is the most accurate match as 'Malignant Peripheral Nervous System Neoplasm' is a standard synonym/equivalent for 'Malignant tumor of peripheral nerve', whereas [3] is a specific subtype (nerve sheath) and [2] is broader (includes benign)."
+  },
+  {
+   "source": "http://snomed.info/id/255029007",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4035",
+   "right": true,
+   "reason": "The source class 'Papillary thyroid carcinoma' is an exact match for 'Thyroid Gland Papillary Carcinoma', as the additional words 'Thyroid Gland' are merely descriptive of the location already present in the source."
+  },
+  {
+   "source": "http://snomed.info/id/255032005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3879",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as 'Thyroid Gland Medullary Carcinoma' is synonymous with 'Medullary thyroid carcinoma', whereas the others are specific stages (narrower concepts)."
+  },
+  {
+   "source": "http://snomed.info/id/255033000",
+   "choice": null,
+   "right": false,
+   "reason": "Thyroid Gland Follicular Adenoma is a more specific subtype (narrower) than Thyroid adenoma, as it specifies the cell type (follicular), whereas the source is a general term for any adenoma of the thyroid."
+  },
+  {
+   "source": "http://snomed.info/id/255035007",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C9325",
+   "right": true,
+   "reason": "The source class 'Adrenal carcinoma' (synonym: Adrenal cortical adenocarcinoma) is exactly equivalent to 'Adrenal Cortex Carcinoma' as they share the same synonyms and clinical meaning."
+  },
+  {
+   "source": "http://snomed.info/id/255036008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C9003",
+   "right": true,
+   "reason": "The source class 'Adrenal adenoma' is exactly equivalent to 'Adrenal Cortex Adenoma' as the adrenal adenoma is by definition a tumor of the adrenal cortex, and the synonyms explicitly list 'Adrenal Adenoma'."
+  },
+  {
+   "source": "http://snomed.info/id/255037004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4906",
+   "right": true,
+   "reason": "Parathyroid Gland Carcinoma is the exact same entity as Parathyroid carcinoma, as 'gland' is a redundant descriptor for the parathyroid organ in this context."
+  },
+  {
+   "source": "http://snomed.info/id/255052006",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'Malignant neoplasm of unknown origin' is a general category, whereas the candidates are either specific subtypes (Adenocarcinoma, Squamous Cell Carcinoma, Melanoma) or specifically include 'Metastatic' as a qualifier, making them narrower than the source."
+  },
+  {
+   "source": "http://snomed.info/id/255093003",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'Malignant skin tumor with adnexal differentiation' is a specific type of malignant skin appendage neoplasm, making candidate [1] a broader concept rather than an exact match."
+  },
+  {
+   "source": "http://snomed.info/id/255121007",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C27382",
+   "right": true,
+   "reason": "The source class 'Carcinomatosis of peritoneal cavity' and candidate [1] 'Peritoneal Carcinomatosis' describe the same medical condition (metastatic spread of cancer within the peritoneum)."
+  },
+  {
+   "source": "http://snomed.info/id/255196008",
+   "choice": null,
+   "right": false,
+   "reason": "The candidate 'Cervical Polyp' is a broader concept because it does not specify the 'adenomatous' histological type, whereas the source class is specific to adenomatous polyps."
+  },
+  {
+   "source": "http://snomed.info/id/25874003",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C27289",
+   "right": false,
+   "reason": "The source class and candidate [1] refer to the same pathological entity, with 'cystadenofibroma' and 'adenofibroma' being used interchangeably in this context and the location 'Ovarian' being an implicit anatomical context for this specific tumor type."
+  },
+  {
+   "source": "http://snomed.info/id/25889007",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3739",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as it includes 'Benign Fibrous Histiocytoma' in its synonyms and represents the same clinical entity without additional anatomical qualifiers."
+  },
+  {
+   "source": "http://snomed.info/id/261713004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C156488",
+   "right": false,
+   "reason": "Candidate [1] is a match because 'Pancreatic Neuroendocrine Tumor' is a standard synonym for 'Islet cell carcinoma', and the 'Metastatic' qualifier is present in both."
+  },
+  {
+   "source": "http://snomed.info/id/269476000",
+   "choice": null,
+   "right": true,
+   "reason": "Nodular lymphoma is a general term that can encompass various subtypes (like follicular lymphoma or Hodgkin lymphoma), whereas the candidates are specific subtypes or different types of neoplasms entirely."
+  },
+  {
+   "source": "http://snomed.info/id/269485000",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4505",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as 'Benign Breast Neoplasm' is semantically identical to 'Benign tumor of breast' (the synonyms confirm this equivalence)."
+  },
+  {
+   "source": "http://snomed.info/id/27078002",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4179",
+   "right": true,
+   "reason": "The source class 'Papillary cystic tumor' is synonymous with 'Papillary Cystic Neoplasm' (Candidate 1), and both refer to the same clinical entity without additional anatomical qualifiers."
+  },
+  {
+   "source": "http://snomed.info/id/271944004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3745",
+   "right": true,
+   "reason": "The source class 'Clear cell sarcoma' (synonym: Malignant melanoma of soft tissue) refers to the specific entity 'Clear Cell Sarcoma of Soft Tissue', which is exactly what candidate [1] represents."
+  },
+  {
+   "source": "http://snomed.info/id/271956003",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4613",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as 'Benign Exocrine Pancreas Neoplasm' is synonymous with 'Benign tumor of exocrine pancreas'."
+  },
+  {
+   "source": "http://snomed.info/id/274085008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4825",
+   "right": true,
+   "reason": "The source class 'Tonsil carcinoma' and candidate [1] 'Tonsillar Carcinoma' refer to the same medical entity, with the synonyms confirming they are interchangeable."
+  },
+  {
+   "source": "http://snomed.info/id/274898000",
+   "choice": null,
+   "right": false,
+   "reason": "Trichoblastoma is a broader category of tumors that includes Trichoepithelioma, and while they are often used interchangeably in some contexts, they are distinct histological entities in formal ontology."
+  },
+  {
+   "source": "http://snomed.info/id/274901004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C7368",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same clinical entity, with synonyms confirming they are identical despite different naming conventions."
+  },
+  {
+   "source": "http://snomed.info/id/276728004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C7161",
+   "right": true,
+   "reason": "The source class 'Melanocytic tumor of skin' is equivalent to 'Skin Melanocytic Neoplasm' as 'tumor' and 'neoplasm' are used interchangeably in this context and the location (skin) is identical."
+  },
+  {
+   "source": "http://snomed.info/id/277157002",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C6807",
+   "right": true,
+   "reason": "The source class and candidate [1] are synonyms, both representing a benign neoplasm of the external ear."
+  },
+  {
+   "source": "http://snomed.info/id/277163006",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4083",
+   "right": true,
+   "reason": "The source class 'Metaplastic polyp' and candidate [1] 'Hyperplastic Polyp' share the same synonyms and represent the same entity, despite the naming discrepancy in the primary name."
+  },
+  {
+   "source": "http://snomed.info/id/277473004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3163",
+   "right": true,
+   "reason": "The source class 'B-cell chronic lymphocytic leukemia' is exactly equivalent to 'Chronic Lymphocytic Leukemia' in the target ontology, as CLL is by definition a B-cell malignancy and the synonyms confirm they refer to the same entity."
+  },
+  {
+   "source": "http://snomed.info/id/277522009",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4660",
+   "right": true,
+   "reason": "The candidate class [1] includes synonyms that are identical in meaning to the source class, representing the same anatomical location and pathology."
+  },
+  {
+   "source": "http://snomed.info/id/277623009",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C8863",
+   "right": true,
+   "reason": "The source class 'Monocytoid B-cell lymphoma' is explicitly listed as a synonym for 'Nodal Marginal Zone Lymphoma', indicating they denote the same entity in clinical pathology."
+  },
+  {
+   "source": "http://snomed.info/id/277664004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C6810",
+   "right": true,
+   "reason": "The source class 'Malignant lymphoma of testis' is a specific type of lymphoma, whereas 'Testicular Lymphoma' (Candidate 1) is the standard clinical term for the same entity, and the synonyms provided confirm they refer to the same concept."
+  },
+  {
+   "source": "http://snomed.info/id/278057003",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4672",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as 'Testicular Sertoli Cell Tumor' is synonymous with 'Sertoli cell tumor of testis' and shares the same scope."
+  },
+  {
+   "source": "http://snomed.info/id/278060005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C6813",
+   "right": true,
+   "reason": "The candidate 'Prostate Ductal Adenocarcinoma' includes 'Endometrioid Carcinoma of Prostate' as a synonym, indicating they denote the same entity in this context."
+  },
+  {
+   "source": "http://snomed.info/id/28054005",
+   "choice": null,
+   "right": false,
+   "reason": "The source class is a specific category of Cutaneous T-cell lymphoma (defined by the absence of an ICD-O subtype), whereas candidate [3] is the broader class 'Primary Cutaneous T-Cell Non-Hodgkin Lymphoma' which encompasses various subtypes including those with ICD-O classifications."
+  },
+  {
+   "source": "http://snomed.info/id/281562007",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4827",
+   "right": true,
+   "reason": "The source class 'Adrenal neuroblastoma' is exactly equivalent to 'Adrenal Gland Neuroblastoma' as they describe the same clinical entity with identical anatomical and pathological specifications."
+  },
+  {
+   "source": "http://snomed.info/id/28173006",
+   "choice": null,
+   "right": false,
+   "reason": "The source class specifies 'well differentiated', whereas the candidate 'Thyroid Gland Follicular Carcinoma' is a broader class that includes both well-differentiated and poorly differentiated types."
+  },
+  {
+   "source": "http://snomed.info/id/285426000",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C150566",
+   "right": true,
+   "reason": "The source class and candidate [1] both refer to the specific subtype of MGUS characterized by IgM, with 'uncertain' and 'undetermined' being synonymous in this medical context."
+  },
+  {
+   "source": "http://snomed.info/id/300988009",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4830",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same clinical entity, as 'Urothelial Carcinoma' is the modern synonym for 'Transitional Cell Carcinoma' in the context of the ureter."
+  },
+  {
+   "source": "http://snomed.info/id/302828001",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3761",
+   "right": true,
+   "reason": "The source class 'Syringoma of skin' is equivalent to the candidate 'Syringoma' as they denote the same clinical entity without additional qualifiers."
+  },
+  {
+   "source": "http://snomed.info/id/302838006",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'Dermal cellular nevus' is a specific type of nevus (cellular), whereas 'Dermal Nevus' is a broader category that includes non-cellular dermal nevi."
+  },
+  {
+   "source": "http://snomed.info/id/302841002",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C7540",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same disease entity, with the synonyms confirming they are interchangeable terms for Small Lymphocytic Lymphoma."
+  },
+  {
+   "source": "http://snomed.info/id/302862001",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C173820",
+   "right": false,
+   "reason": "The source class 'Fibro-osteoma' is a synonym for 'Ossifying fibroma', which matches candidate [1]."
+  },
+  {
+   "source": "http://snomed.info/id/30440004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C8318",
+   "right": true,
+   "reason": "The source class 'Lymphoma stage I' is a general concept, whereas 'Ann Arbor Stage I Lymphoma' refers specifically to the Ann Arbor staging system, and 'Ann Arbor Stage I T-Cell Non-Hodgkin Lymphoma' is a narrower subtype. However, in medical ontology, 'Lymphoma Stage I' is frequently used as a synonym for 'Ann Arbor Stage I Lymphoma' when no other system is specified, and the synonyms provided for candidate [1] explicitly include 'Lymphoma Stage I'."
+  },
+  {
+   "source": "http://snomed.info/id/307610008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4114",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same malignant entity, with the synonyms explicitly confirming they are identical."
+  },
+  {
+   "source": "http://snomed.info/id/307623001",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3212",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same disease entity, with synonyms and names being functionally identical."
+  },
+  {
+   "source": "http://snomed.info/id/308121000",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3209",
+   "right": true,
+   "reason": "The source class and candidate [1] are synonyms, both referring to the same disease entity."
+  },
+  {
+   "source": "http://snomed.info/id/309245001",
+   "choice": null,
+   "right": true,
+   "reason": "The source class refers to a specific type of neoplasm (adenocarcinoma) of a specific organ (uterus), whereas the candidates are either species-specific (Rat), broader (Malignant Uterine Neoplasm, Uterine Neoplasm), or lack the anatomical location (Adenocarcinoma)."
+  },
+  {
+   "source": "http://snomed.info/id/312104005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4436",
+   "right": true,
+   "reason": "The source class 'Cholangiocarcinoma of biliary tract' is synonymous with 'Cholangiocarcinoma' (the cancer of the bile ducts) and 'Biliary Tract Carcinoma', as the latter two are standard terms for the same entity. Candidate [2] is the most direct match, but [1] is also an exact synonym. However, looking at the specific phrasing, 'Cholangiocarcinoma' is the standard name for the entity described."
+  },
+  {
+   "source": "http://snomed.info/id/312823001",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4919",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same anatomical location (rectum) and histological type (villous adenoma), and the synonyms explicitly confirm they are the same entity."
+  },
+  {
+   "source": "http://snomed.info/id/312935003",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C39783",
+   "right": true,
+   "reason": "Retinal Hemangioblastoma is a synonym for Retinal Capillary Hemangioma, which is the same entity as Capillary hemangioma of retina."
+  },
+  {
+   "source": "http://snomed.info/id/31396002",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'Goblet cell carcinoid' is a general concept, whereas candidate [1] is restricted to the 'Appendix', making it a narrower concept."
+  },
+  {
+   "source": "http://snomed.info/id/315058005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C120083",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same clinical entity, with the synonyms explicitly confirming they are interchangeable names for the same condition."
+  },
+  {
+   "source": "http://snomed.info/id/34360000",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C8563",
+   "right": false,
+   "reason": "The source class 'Fibrous histiocytoma, malignant' is synonymous with 'Undifferentiated high grade pleomorphic sarcoma', which matches the name and synonyms of candidate [2]."
+  },
+  {
+   "source": "http://snomed.info/id/35073002",
+   "choice": null,
+   "right": false,
+   "reason": "Inflammatory Myofibroblastic Tumor is a specific type of inflammatory pseudotumor, making it a narrower concept rather than an exact equivalent."
+  },
+  {
+   "source": "http://snomed.info/id/359640008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3249",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as it covers the same clinical entity (FAB M1) without adding extra qualifiers like age (unlike [2] and [3])."
+  },
+  {
+   "source": "http://snomed.info/id/363229000",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C166354",
+   "right": true,
+   "reason": "The source class 'Neoplasm of musculoskeletal system' and candidate [1] 'Musculoskeletal Neoplasm' denote the same concept, as 'musculoskeletal system' and 'musculoskeletal' are semantically equivalent in this context."
+  },
+  {
+   "source": "http://snomed.info/id/363348004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C7485",
+   "right": true,
+   "reason": "The source class 'Malignant tumor of lip' is exactly equivalent to 'Malignant Lip Neoplasm' as 'neoplasm' and 'tumor' are synonymous in this context and both refer to the same pathology without additional qualifiers."
+  },
+  {
+   "source": "http://snomed.info/id/363349007",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C9331",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as 'Malignant Gastric Neoplasm' is synonymous with 'Malignant tumor of stomach' and shares the same semantic scope."
+  },
+  {
+   "source": "http://snomed.info/id/363353009",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C7481",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as 'Malignant Neoplasm' is a synonym for 'Malignant tumor' and the anatomical location is identical."
+  },
+  {
+   "source": "http://snomed.info/id/363358000",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C7377",
+   "right": true,
+   "reason": "The source class 'Malignant tumor of lung' is exactly equivalent to 'Malignant Lung Neoplasm' as 'neoplasm' and 'tumor' are used interchangeably in this context and the anatomical scope is identical."
+  },
+  {
+   "source": "http://snomed.info/id/363375006",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4824",
+   "right": false,
+   "reason": "The source class 'Malignant tumor of tongue' is exactly equivalent to 'Tongue Carcinoma' and 'Malignant Tongue Neoplasm' as they all denote the same pathological entity (malignant neoplasm of the tongue) without additional anatomical qualifiers."
+  },
+  {
+   "source": "http://snomed.info/id/363385007",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C9318",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as 'Malignant Floor of the Mouth Neoplasm' is synonymous with 'Malignant tumor of floor of mouth'."
+  },
+  {
+   "source": "http://snomed.info/id/363387004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3528",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as 'Neoplasm' and 'Tumor' are synonymous in this context, and all synonyms provided for [1] include the exact concept of the source class."
+  },
+  {
+   "source": "http://snomed.info/id/363390005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3530",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as its synonyms and name encompass the same concept as the source class without adding specific anatomical sub-parts (like hard or soft palate) or removing the malignancy qualifier."
+  },
+  {
+   "source": "http://snomed.info/id/363400004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C9323",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as 'Neoplasm' and 'Tumor' are used synonymously in this context, and the anatomical location is identical."
+  },
+  {
+   "source": "http://snomed.info/id/363403002",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C9328",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as 'Malignant Duodenal Neoplasm' is synonymous with 'Malignant tumor of duodenum' and covers the same semantic scope."
+  },
+  {
+   "source": "http://snomed.info/id/363416002",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C7483",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as 'Neoplasm' and 'Tumor' are used synonymously in this context, and all synonyms align perfectly with the source class."
+  },
+  {
+   "source": "http://snomed.info/id/363417006",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3536",
+   "right": true,
+   "reason": "The source class and candidate [1] are synonyms, both representing a malignant neoplasm of the ampulla of Vater."
+  },
+  {
+   "source": "http://snomed.info/id/363418001",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3850",
+   "right": false,
+   "reason": "Pancreatic Carcinoma is a synonym for Malignant tumor of pancreas, representing the same clinical entity without additional qualifiers."
+  },
+  {
+   "source": "http://snomed.info/id/363420003",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3537",
+   "right": true,
+   "reason": "The source class 'Malignant retroperitoneal tumor' is equivalent to 'Malignant Retroperitoneal Neoplasm' as 'neoplasm' and 'tumor' are synonyms in this context."
+  },
+  {
+   "source": "http://snomed.info/id/363434003",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4962",
+   "right": true,
+   "reason": "The source class 'Malignant tumor of thymus' is exactly equivalent to 'Malignant Thymus Neoplasm' as 'neoplasm' and 'tumor' are used synonymously in this context, and both specify the same malignancy and location."
+  },
+  {
+   "source": "http://snomed.info/id/363445000",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C7410",
+   "right": true,
+   "reason": "The source class 'Malignant tumor of vagina' is exactly equivalent to 'Malignant Vaginal Neoplasm' as 'neoplasm' and 'tumor' are used synonymously in this context, and all synonyms align."
+  },
+  {
+   "source": "http://snomed.info/id/363449006",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C7251",
+   "right": true,
+   "reason": "The source class 'Malignant tumor of testis' is exactly equivalent to 'Malignant Testicular Neoplasm' as they share the same meaning and synonyms."
+  },
+  {
+   "source": "http://snomed.info/id/363452003",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3558",
+   "right": true,
+   "reason": "The source class and candidate [1] are synonymous, both representing a malignant neoplasm located in the epididymis without additional qualifiers."
+  },
+  {
+   "source": "http://snomed.info/id/363453008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3559",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same medical entity, with 'Neoplasm' and 'Tumor' being synonymous in this context."
+  },
+  {
+   "source": "http://snomed.info/id/363457009",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C7525",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as 'Malignant Renal Pelvis Neoplasm' is synonymous with 'Malignant tumor of renal pelvis'."
+  },
+  {
+   "source": "http://snomed.info/id/363464006",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3565",
+   "right": true,
+   "reason": "The source class 'Malignant tumor of cornea' is exactly equivalent to 'Malignant Corneal Neoplasm' as 'neoplasm' and 'tumor' are used synonymously in this context, and all synonyms provided for candidate [1] match the source."
+  },
+  {
+   "source": "http://snomed.info/id/363466008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3566",
+   "right": true,
+   "reason": "The source class 'Malignant tumor of choroid' is exactly equivalent to 'Malignant Choroid Neoplasm' as 'neoplasm' and 'tumor' are synonyms in this context, and both specify the same malignancy and location."
+  },
+  {
+   "source": "http://snomed.info/id/363489000",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4940",
+   "right": true,
+   "reason": "The source class 'Malignant tumor of neck' is exactly equivalent to 'Malignant Neck Neoplasm' as 'neoplasm' and 'tumor' are used synonymously in this context and the semantic content is identical."
+  },
+  {
+   "source": "http://snomed.info/id/363499005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3539",
+   "right": true,
+   "reason": "The source class 'Malignant tumor of spleen' and candidate [1] 'Malignant Splenic Neoplasm' are synonyms, as 'neoplasm' and 'tumor' are used interchangeably in this context and both refer to the same pathological entity."
+  },
+  {
+   "source": "http://snomed.info/id/363508008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4572",
+   "right": true,
+   "reason": "The source class 'Malignant tumor of intestine' is equivalent to 'Malignant Intestinal Neoplasm' as 'neoplasm' and 'tumor' are used synonymously in this context, and both refer to the same set of malignant entities in the intestine."
+  },
+  {
+   "source": "http://snomed.info/id/363510005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4978",
+   "right": true,
+   "reason": "The source class 'Malignant tumor of large intestine' is synonymous with 'Malignant Colorectal Neoplasm' as 'colorectal' refers to the colon and rectum, which constitutes the large intestine, and the synonyms provided for candidate [1] explicitly include 'Malignant Large Intestine Tumor'."
+  },
+  {
+   "source": "http://snomed.info/id/363516004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C9061",
+   "right": false,
+   "reason": "The source class 'Malignant tumor of penis' is exactly equivalent to 'Malignant Penile Neoplasm' and 'Penile Carcinoma' as they all denote the same clinical entity (cancer of the penis) without additional qualifiers."
+  },
+  {
+   "source": "http://snomed.info/id/36517007",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C34610",
+   "right": true,
+   "reason": "The source class and candidate [1] both refer to the same specific clinical entity (polyostotic fibrous dysplasia), with the source class simply adding 'of bone' which is redundant as the disease is inherently of the bone."
+  },
+  {
+   "source": "http://snomed.info/id/36982001",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4559",
+   "right": true,
+   "reason": "The candidate 'Adenomatous Hyperplasia of the Ciliary Body' includes 'Fuchs Adenoma' as a synonym, indicating they denote the same entity."
+  },
+  {
+   "source": "http://snomed.info/id/371979001",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3557",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as 'Malignant Clitoral Neoplasm' is a synonym for 'Malignant neoplasm of clitoris' and carries the same semantic meaning."
+  },
+  {
+   "source": "http://snomed.info/id/372098004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C28327",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as 'Endocervical Carcinoma' is synonymous with 'Carcinoma of endocervix'."
+  },
+  {
+   "source": "http://snomed.info/id/372105009",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C5973",
+   "right": true,
+   "reason": "The source class 'Carcinoma of supraglottis' is an exact match for 'Supraglottic Carcinoma' as they share the same meaning and the synonyms explicitly list the source name."
+  },
+  {
+   "source": "http://snomed.info/id/372142002",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3850",
+   "right": true,
+   "reason": "The source class 'Carcinoma of pancreas' is exactly equivalent to 'Pancreatic Carcinoma' as indicated by the provided synonyms."
+  },
+  {
+   "source": "http://snomed.info/id/372244006",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'Malignant melanoma' is a general concept, whereas 'Melanoma' in the target ontology is a broader term that includes benign or unspecified types, and the other candidates are specific subtypes or species-specific."
+  },
+  {
+   "source": "http://snomed.info/id/387891008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C5120",
+   "right": true,
+   "reason": "The source class 'Neoplasm of acoustic nerve' is exactly equivalent to 'Vestibulocochlear Nerve Neoplasm' because the acoustic nerve and the vestibulocochlear nerve are synonyms."
+  },
+  {
+   "source": "http://snomed.info/id/393563007",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3058",
+   "right": true,
+   "reason": "The source class 'Glioblastoma multiforme' is exactly equivalent to 'Glioblastoma' as the latter includes the former as a synonym and lacks additional qualifiers."
+  },
+  {
+   "source": "http://snomed.info/id/39629007",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3480",
+   "right": true,
+   "reason": "Lobular Capillary Hemangioma is the established medical synonym for Pyogenic granuloma of skin, representing the same pathological entity."
+  },
+  {
+   "source": "http://snomed.info/id/397338009",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C7167",
+   "right": true,
+   "reason": "The source class 'Refractory anemia with excess blasts I' is a specific subtype (indicated by 'I'), which matches exactly with candidate [2] 'Myelodysplastic Syndrome with Excess Blasts-1' (RAEB I)."
+  },
+  {
+   "source": "http://snomed.info/id/397350003",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3898",
+   "right": true,
+   "reason": "Candidate [1] is an exact match, as the source class name is listed as one of its synonyms and it lacks any additional qualifiers like clinical stage."
+  },
+  {
+   "source": "http://snomed.info/id/398670003",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C9430",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same specific entity, with the source class simply adding 'of skin' which is redundant as the disease is inherently a skin condition."
+  },
+  {
+   "source": "http://snomed.info/id/398831006",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C27790",
+   "right": true,
+   "reason": "The source class 'Bowen's disease of penis' is exactly equivalent to 'Penile Carcinoma In Situ', as Bowen's disease of the penis is the clinical name for carcinoma in situ of the penis."
+  },
+  {
+   "source": "http://snomed.info/id/398838000",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3148",
+   "right": false,
+   "reason": "The source class 'Senile hyperkeratosis' is explicitly listed as a synonym for the candidate class 'Actinic Keratosis', indicating they denote the same entity in this context."
+  },
+  {
+   "source": "http://snomed.info/id/399068003",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C7378",
+   "right": true,
+   "reason": "Candidate [1] and [2] are both synonyms or equivalent terms for the source class, but [1] is the most direct semantic match covering all synonyms provided."
+  },
+  {
+   "source": "http://snomed.info/id/399903008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3456",
+   "right": true,
+   "reason": "The candidate 'Inclusion Body Fibromatosis' shares the exact same synonyms and name variations as the source class, indicating they refer to the same clinical entity."
+  },
+  {
+   "source": "http://snomed.info/id/399985004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C27273",
+   "right": true,
+   "reason": "The source class 'Eccrine poroma of skin' is exactly equivalent to 'Poroma' because 'Eccrine' is a specific type of poroma, but the synonyms provided for 'Poroma' explicitly include 'Eccrine Poroma' and 'Eccrine poroma', indicating they denote the same entity in this context."
+  },
+  {
+   "source": "http://snomed.info/id/400022009",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C82864",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same specific histological entity, as 'Desmoplastic Spitz Nevus' is a recognized synonym for 'Desmoplastic spindle and epithelioid cell melanocytic nevus of skin'."
+  },
+  {
+   "source": "http://snomed.info/id/400173004",
+   "choice": null,
+   "right": false,
+   "reason": "Candidate [1] 'Eccrine Carcinoma' is a broader concept as it lacks the specific anatomical location 'of skin' present in the source, and while often used interchangeably in clinical contexts, strictly speaking, it lacks the specific qualifier required for an exact match."
+  },
+  {
+   "source": "http://snomed.info/id/402525008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C27535",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same specific histological subtype of basal cell carcinoma, with only word order differences."
+  },
+  {
+   "source": "http://snomed.info/id/402528005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C54665",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as 'Skin Keratotic Basal Cell Carcinoma' is semantically identical to 'Basal cell carcinoma - keratotic', with 'Skin' being a redundant anatomical qualifier."
+  },
+  {
+   "source": "http://snomed.info/id/402529002",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C27541",
+   "right": true,
+   "reason": "The source class and candidate [1] both refer to the specific subtype of basal cell carcinoma characterized by micronodular morphology, with the addition of 'Skin' being a mere anatomical qualifier."
+  },
+  {
+   "source": "http://snomed.info/id/402841001",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C8596",
+   "right": true,
+   "reason": "The source class specifies the location as 'vulva', which matches the candidate 'Vulvar Angiokeratoma' exactly."
+  },
+  {
+   "source": "http://snomed.info/id/402877008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3358",
+   "right": true,
+   "reason": "The source class 'Rhabdomyomatous neoplasm' is explicitly listed as a synonym for 'Rhabdomyoma', indicating they denote the same entity."
+  },
+  {
+   "source": "http://snomed.info/id/403198004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C165485",
+   "right": true,
+   "reason": "The source class and candidate [1] are synonyms, both referring to the same clinical entity (Lichen planus-like keratosis/Lichenoid keratosis)."
+  },
+  {
+   "source": "http://snomed.info/id/403824007",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C84905",
+   "right": true,
+   "reason": "The source class 'Torr\u00e9-Muir syndrome' is a spelling variation of the candidate class 'Muir-Torre Syndrome', representing the same medical entity."
+  },
+  {
+   "source": "http://snomed.info/id/403909004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C9359",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same entity, as 'Skin' is a redundant qualifier for a type of carcinoma already specified as basal cell carcinoma."
+  },
+  {
+   "source": "http://snomed.info/id/403938001",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4170",
+   "right": true,
+   "reason": "The source class 'Eccrine spiradenoma of skin' is exactly equivalent to the candidate 'Spiradenoma' because the synonyms for the candidate explicitly include 'Eccrine spiradenoma' and 'Eccrine spiradenoma of skin' is the standard name for this entity."
+  },
+  {
+   "source": "http://snomed.info/id/403941005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C43344",
+   "right": true,
+   "reason": "The source class 'Malignant cylindroma of skin' is synonymous with 'Cylindrocarcinoma' (also known as Carcinoma ex Cylindroma), as both refer to the malignant transformation of a cylindroma."
+  },
+  {
+   "source": "http://snomed.info/id/403943008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C167346",
+   "right": true,
+   "reason": "The source class and candidate [1] are synonyms, both referring to the same specific malignant tumor of the skin."
+  },
+  {
+   "source": "http://snomed.info/id/403966009",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C2882",
+   "right": true,
+   "reason": "The source class 'Arteriovenous hemangioma' is a specific type of vascular lesion, and candidate [1] 'Arteriovenous Malformation/Hemangioma' includes it as an exact synonym/equivalent concept in the context of shared terminology."
+  },
+  {
+   "source": "http://snomed.info/id/403987004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C6486",
+   "right": true,
+   "reason": "The source class 'Nuchal fibroma' and candidate [1] 'Nuchal-Type Fibroma' are synonyms representing the same entity."
+  },
+  {
+   "source": "http://snomed.info/id/404014008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C5576",
+   "right": true,
+   "reason": "The source class refers specifically to the skin manifestation, and while candidate [1] is a synonym/reclassification, it is technically a more specific/redefined term in modern pathology, but more importantly, candidate [3] is a broader concept (soft tissue and bone) and candidate [1] is the exact clinical equivalent for the skin-specific entity."
+  },
+  {
+   "source": "http://snomed.info/id/404052009",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C9150",
+   "right": true,
+   "reason": "The source class 'Botryoid rhabdomyosarcoma' is equivalent to 'Botryoid-Type Embryonal Rhabdomyosarcoma' as they share the same synonyms and represent the same clinical entity without additional qualifiers."
+  },
+  {
+   "source": "http://snomed.info/id/404068003",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C6507",
+   "right": true,
+   "reason": "The candidate class [1] includes 'Sclerosing liposarcoma' as a synonym and represents the same clinical entity (ALT/WDLPS can be classified as sclerosing liposarcoma in certain contexts, and the synonyms explicitly link them)."
+  },
+  {
+   "source": "http://snomed.info/id/404133000",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C6918",
+   "right": true,
+   "reason": "The source class and candidate [2] refer to the same disease entity, with the synonyms confirming they are identical despite minor naming variations."
+  },
+  {
+   "source": "http://snomed.info/id/405822008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4044",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same medical condition without any additional qualifiers like stage or anatomical subtype."
+  },
+  {
+   "source": "http://snomed.info/id/40761005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4215",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same clinical entity, with synonyms confirming they are interchangeable terms for the same type of tumor."
+  },
+  {
+   "source": "http://snomed.info/id/408644002",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C7889",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as 'Duodenal Adenocarcinoma' is synonymous with 'Adenocarcinoma of duodenum' and lacks any additional qualifiers."
+  },
+  {
+   "source": "http://snomed.info/id/408645001",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C5105",
+   "right": true,
+   "reason": "The source class 'Adenocarcinoma of large intestine' is exactly equivalent to 'Colorectal Adenocarcinoma' as 'colorectal' refers to the colon and rectum, which constitute the large intestine, and the synonyms explicitly confirm this equivalence."
+  },
+  {
+   "source": "http://snomed.info/id/409659004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4957",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as 'Benign Neoplasm of the Meninges' is semantically identical to 'Benign meningeal neoplasm' and shares the same synonyms."
+  },
+  {
+   "source": "http://snomed.info/id/413587002",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C7149",
+   "right": true,
+   "reason": "The source class 'Smoldering myeloma' is exactly equivalent to 'Smoldering Plasma Cell Myeloma' as they share the same synonyms and represent the same clinical entity."
+  },
+  {
+   "source": "http://snomed.info/id/414388001",
+   "choice": null,
+   "right": false,
+   "reason": "None of the candidates are exact matches; [1] is broader (includes lymphoid), [2] is narrower (childhood), [3] is narrower (CNS), [4] is broader (system), and [5] is narrower (recurrent)."
+  },
+  {
+   "source": "http://snomed.info/id/415172002",
+   "choice": null,
+   "right": false,
+   "reason": "The source class refers to a specific type of nevus (primary acquired), whereas the candidates are either broader (Conjunctival Nevus), different pathologies (Melanoma, C-MIN), or different locations (Vulvar)."
+  },
+  {
+   "source": "http://snomed.info/id/41529000",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3517",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same medical entity without additional qualifiers like age or stage."
+  },
+  {
+   "source": "http://snomed.info/id/41627005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C8383",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as 'Kidney Adenoma' and 'Renal cell adenoma' refer to the same entity, with synonyms confirming the renal cell/kidney location and benign nature."
+  },
+  {
+   "source": "http://snomed.info/id/419094004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C27915",
+   "right": true,
+   "reason": "Candidate [1] is an exact match, as 'Immunodeficiency-Related Burkitt Lymphoma' and 'Immunodeficiency-associated Burkitt's lymphoma' refer to the same clinical entity, differing only in synonym/naming style."
+  },
+  {
+   "source": "http://snomed.info/id/41919003",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4189",
+   "right": true,
+   "reason": "The source class 'Juvenile carcinoma of the breast' is a synonym for 'Breast Secretory Carcinoma', as both refer to the same clinical entity (formerly known as secretory carcinoma of the breast)."
+  },
+  {
+   "source": "http://snomed.info/id/419662008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C7217",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same specific disease entity, with the synonyms in [1] providing alternative names for the same condition."
+  },
+  {
+   "source": "http://snomed.info/id/421098004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4255",
+   "right": true,
+   "reason": "The source class 'Lipoblastoma/lipoblastomatosis' refers to the same clinical entity as 'Lipoblastomatosis' (candidate 1), representing the spectrum of these related neoplastic processes."
+  },
+  {
+   "source": "http://snomed.info/id/421419001",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'Lipoblastoma, diffuse' is a specific subtype of lipoblastoma, whereas 'Lipoblastoma' is a broader category and 'Lipoblastomatosis' is a different clinical entity."
+  },
+  {
+   "source": "http://snomed.info/id/422691006",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C167265",
+   "right": true,
+   "reason": "Candidate [2] is the exact same concept as the source, as the source does not specify a species and [2] provides the general anatomical definition."
+  },
+  {
+   "source": "http://snomed.info/id/423158009",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4946",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as it represents the same disease entity, with synonyms explicitly confirming the equivalence."
+  },
+  {
+   "source": "http://snomed.info/id/423425006",
+   "choice": null,
+   "right": false,
+   "reason": "The source class specifies 'skin' as the tissue type, whereas the candidate classes [1], [2], [3], and [4] refer to the eyelid generally (which could include non-skin structures like conjunctiva), and [5] is broader as it lacks the eyelid location."
+  },
+  {
+   "source": "http://snomed.info/id/423816008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C8917",
+   "right": true,
+   "reason": "The source class 'Seminoma of testis, stage 1' is exactly equivalent to 'Stage I Testicular Seminoma AJCC v6 and v7' as they describe the same clinical entity (Stage 1 seminoma of the testis)."
+  },
+  {
+   "source": "http://snomed.info/id/423973006",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C8577",
+   "right": true,
+   "reason": "The source class and candidate [1] both refer to the same entity, as 'infiltrating' is a synonym for 'invasive' in the context of carcinoma."
+  },
+  {
+   "source": "http://snomed.info/id/424091006",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C2942",
+   "right": true,
+   "reason": "The source class 'Cholangioadenoma' is explicitly listed as a synonym for 'Bile Duct Adenoma', making them exact equivalents."
+  },
+  {
+   "source": "http://snomed.info/id/426336007",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C7812",
+   "right": true,
+   "reason": "The source class 'Solitary osseous myeloma' is synonymous with 'Solitary plasmacytoma of bone', which matches candidate [1] exactly."
+  },
+  {
+   "source": "http://snomed.info/id/427141003",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C158581",
+   "right": true,
+   "reason": "The source class and candidate [1] are identical in meaning, with the source class simply having a slightly more formal name."
+  },
+  {
+   "source": "http://snomed.info/id/427186000",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C6801",
+   "right": true,
+   "reason": "The source class 'Dermatofibroma' is synonymous with 'Skin Fibrous Histiocytoma', which is the same entity as candidate [1]."
+  },
+  {
+   "source": "http://snomed.info/id/427685000",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C53556",
+   "right": true,
+   "reason": "The source class and candidate [1] both refer to the same clinical entity (HER2-positive breast carcinoma) without additional differentiating qualifiers."
+  },
+  {
+   "source": "http://snomed.info/id/441313008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C7150",
+   "right": true,
+   "reason": "The source class 'Indolent multiple myeloma' and candidate [1] 'Indolent Plasma Cell Myeloma' refer to the same clinical entity, as 'Plasma Cell Myeloma' is a synonym for 'Multiple Myeloma'."
+  },
+  {
+   "source": "http://snomed.info/id/444604002",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C5160",
+   "right": true,
+   "reason": "The source class and candidate [1] describe the same pathological entity (mixed ductal and lobular carcinoma of the breast) without any difference in scope or qualifiers."
+  },
+  {
+   "source": "http://snomed.info/id/44598004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3157",
+   "right": false,
+   "reason": "The source class refers to a general leiomyoma without a specific ICD-O subtype, which matches the general concept of 'Leiomyoma' in the target ontology, whereas the other candidates are specific to anatomical locations (Uterus, Lung, Kidney) or species (Rat)."
+  },
+  {
+   "source": "http://snomed.info/id/447147008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C27094",
+   "right": true,
+   "reason": "The source class 'Cylindroma of skin' is a specific type of cylindroma, and the candidate 'Cylindroma' (with synonyms including 'Cylindroma of skin') represents the same clinical entity without additional restrictive qualifiers."
+  },
+  {
+   "source": "http://snomed.info/id/447389009",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C6340",
+   "right": true,
+   "reason": "The source class 'Leiomyosarcoma of uterus' and candidate [1] 'Uterine Corpus Leiomyosarcoma' refer to the same anatomical location (the uterine corpus/body) and pathology."
+  },
+  {
+   "source": "http://snomed.info/id/448212009",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C37194",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same medical entity, with the candidate providing synonymous naming variations."
+  },
+  {
+   "source": "http://snomed.info/id/449420002",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3569",
+   "right": true,
+   "reason": "The source class and candidate [1] both refer to a malignant neoplasm of the cerebellum, with synonyms and semantic meaning being identical."
+  },
+  {
+   "source": "http://snomed.info/id/450897002",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C95458",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same histological entity, with the candidate simply adding the anatomical location (Pancreas) which is implied in the context of this specific carcinoma type."
+  },
+  {
+   "source": "http://snomed.info/id/450945008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C82591",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same clinical entity, as evidenced by the identical meaning and shared synonyms (RCUD)."
+  },
+  {
+   "source": "http://snomed.info/id/46212000",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4276",
+   "right": true,
+   "reason": "The source class 'Juvenile fibroadenoma' is exactly equivalent to 'Breast Juvenile Fibroadenoma' as the latter simply adds the anatomical location (Breast) which is already intrinsic to the concept of this specific pathology."
+  },
+  {
+   "source": "http://snomed.info/id/47284001",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C9182",
+   "right": true,
+   "reason": "The source class 'Aggressive fibromatosis' and candidate [1] 'Desmoid Fibromatosis' share the same synonyms and represent the same clinical entity without additional qualifiers."
+  },
+  {
+   "source": "http://snomed.info/id/49937004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C9087",
+   "right": true,
+   "reason": "The source class 'Kaposi's sarcoma, morphology' refers to the disease concept itself, which is exactly represented by the candidate 'Kaposi Sarcoma'."
+  },
+  {
+   "source": "http://snomed.info/id/50923006",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3976",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same medical condition, with the candidate providing several synonymous names including 'Leukoplakia of Cervix'."
+  },
+  {
+   "source": "http://snomed.info/id/51465000",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C95406",
+   "right": false,
+   "reason": "The source class 'Composite carcinoid' is synonymous with 'Mixed adenoneuroendocrine carcinoma' (MANEC), which matches the core concept of candidate [1] without being restricted to a specific anatomical site like the anal canal, liver, or stomach."
+  },
+  {
+   "source": "http://snomed.info/id/52097008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C7528",
+   "right": true,
+   "reason": "The source class 'Angioimmunoblastic lymphadenopathy' is a synonym for 'Angioimmunoblastic T-Cell Lymphoma' as indicated in the candidate's metadata, and they refer to the same clinical entity."
+  },
+  {
+   "source": "http://snomed.info/id/52220008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3170",
+   "right": true,
+   "reason": "The source class refers to the morphological diagnosis of Acute Megakaryoblastic Leukemia, which is exactly what the candidate class [1] represents, whereas the others add specific age or recurrence qualifiers."
+  },
+  {
+   "source": "http://snomed.info/id/53237008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3720",
+   "right": true,
+   "reason": "The source class 'Anaplastic large cell lymphoma, T cell and Null cell type' is a specific subtype of ALCL, and candidate [1] 'Anaplastic Large Cell Lymphoma' serves as its exact equivalent in this context, as the 'T cell and Null cell type' is the standard definition for ALCL."
+  },
+  {
+   "source": "http://snomed.info/id/53633000",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C7755",
+   "right": true,
+   "reason": "The source class and candidate [1] both specify the same entity: Peutz-Jeghers polyps located in the small bowel/intestine."
+  },
+  {
+   "source": "http://snomed.info/id/55320002",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'Superficial spreading melanoma' is a general type of melanoma, whereas the candidate classes are specific subtypes (Low-CSD) or specific clinical stages (Stage I, II, III, IV) of that melanoma."
+  },
+  {
+   "source": "http://snomed.info/id/55342001",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3262",
+   "right": false,
+   "reason": "The source class 'Neoplastic disease' and candidate [1] 'Neoplasm' are synonyms representing the same concept, as evidenced by their shared synonyms and identical semantic scope."
+  },
+  {
+   "source": "http://snomed.info/id/55921005",
+   "choice": null,
+   "right": false,
+   "reason": "The source class specifies a lack of ICD-O subtype, whereas the candidate 'Plasma Cell Myeloma' is the general disease entity without that specific qualifier, making them not strictly identical in definition."
+  },
+  {
+   "source": "http://snomed.info/id/56763007",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C7644",
+   "right": true,
+   "reason": "The source class 'Adamantinoma of long bones' is explicitly listed as a synonym for the candidate class 'Adamantinoma', and the candidate represents the same clinical entity without additional restrictive qualifiers."
+  },
+  {
+   "source": "http://snomed.info/id/56944001",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C8320",
+   "right": true,
+   "reason": "The source class 'Lymphoma stage III' is exactly equivalent to 'Ann Arbor Stage III Lymphoma' as 'Ann Arbor' is the standard staging system used for lymphoma, and the synonyms confirm they denote the same concept."
+  },
+  {
+   "source": "http://snomed.info/id/60346004",
+   "choice": null,
+   "right": false,
+   "reason": "Pancreatic Neuroendocrine Carcinoma is a specific high-grade subtype of pancreatic neuroendocrine tumors, whereas Islet cell carcinoma is a general term for these malignant tumors."
+  },
+  {
+   "source": "http://snomed.info/id/61217001",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C43372",
+   "right": true,
+   "reason": "The source class and candidate [1] are synonyms representing the same clinical entity (Lentigo maligna/Hutchinson's melanotic freckle)."
+  },
+  {
+   "source": "http://snomed.info/id/61530001",
+   "choice": null,
+   "right": false,
+   "reason": "The source class refers to Multiple Endocrine Neoplasia Type 3, while the candidates refer to Type 2B, Type 1, Type 2, or Type 2A, which are distinct clinical subtypes."
+  },
+  {
+   "source": "http://snomed.info/id/63638007",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C172941",
+   "right": true,
+   "reason": "The source class and candidate [1] are synonyms, representing the same clinical entity."
+  },
+  {
+   "source": "http://snomed.info/id/65396000",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'Histiocytic infiltrate' refers to a cellular presence/process, whereas 'Histiocytosis' is a broader clinical syndrome or disease state."
+  },
+  {
+   "source": "http://snomed.info/id/65692009",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'Spindle cell carcinoma' is a general term, whereas candidate [2] is a specific subtype (squamous cell) and candidate [1] is a broader/synonymous term for a different morphological pattern, but none are exact matches without additional qualifiers."
+  },
+  {
+   "source": "http://snomed.info/id/66445009",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C8321",
+   "right": true,
+   "reason": "The source class 'Lymphoma stage IV' is equivalent to 'Ann Arbor Stage IV Lymphoma' as the Ann Arbor system is the standard staging system for lymphoma, and the synonyms explicitly confirm the equivalence."
+  },
+  {
+   "source": "http://snomed.info/id/67871000119105",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C6356",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same entity, with the synonyms confirming they are identical in meaning."
+  },
+  {
+   "source": "http://snomed.info/id/68614005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3789",
+   "right": true,
+   "reason": "The source class and candidate [1] are synonyms for the same clinical entity (Esthesioneuroblastoma/Esthesioneuroepithelioma)."
+  },
+  {
+   "source": "http://snomed.info/id/68956006",
+   "choice": null,
+   "right": false,
+   "reason": "The source class specifies 'no International Classification of Diseases for Oncology subtype', which is a qualifier that distinguishes it from the general concept of Carcinoma In Situ."
+  },
+  {
+   "source": "http://snomed.info/id/69408002",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C2892",
+   "right": true,
+   "reason": "The source class 'Gorlin syndrome' and candidate [1] 'Nevoid Basal Cell Carcinoma Syndrome' are synonyms for the same genetic disorder."
+  },
+  {
+   "source": "http://snomed.info/id/699357004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C40223",
+   "right": false,
+   "reason": "Candidate [1] is an exact match as 'Uterine Corpus' is the anatomical location of the endometrium, making the terms synonymous in this context."
+  },
+  {
+   "source": "http://snomed.info/id/703387000",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C122687",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as it shares the same meaning and synonyms, differing only in capitalization and abbreviation."
+  },
+  {
+   "source": "http://snomed.info/id/703604002",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C121791",
+   "right": true,
+   "reason": "Candidate [1] 'Benign PEComa' is an exact synonym/equivalent for 'Perivascular epithelioid tumor, benign' as PEComa is the standard abbreviation for the tumor type."
+  },
+  {
+   "source": "http://snomed.info/id/703634007",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3958",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same medical condition, with the source using the Latin term and the candidate using the English translation."
+  },
+  {
+   "source": "http://snomed.info/id/707464006",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C142830",
+   "right": true,
+   "reason": "The source class 'Primary myoepithelial carcinoma of lung' is equivalent to 'Lung Myoepithelial Carcinoma' as 'primary' is often implicit in cancer naming and the anatomical site and pathology match."
+  },
+  {
+   "source": "http://snomed.info/id/707585008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C8181",
+   "right": true,
+   "reason": "The source class 'Primary squamous cell carcinoma of oropharynx' is equivalent to 'Oropharyngeal Squamous Cell Carcinoma' as 'primary' is a standard descriptor for the initial site of a malignancy and does not constitute a distinct subtype or qualifier in this context, whereas the other candidates are specific stages."
+  },
+  {
+   "source": "http://snomed.info/id/709194001",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C158911",
+   "right": true,
+   "reason": "Candidate [1] is an exact match because 'Neuroendocrine' is a characteristic of small cell carcinoma, and the synonym explicitly links the two terms."
+  },
+  {
+   "source": "http://snomed.info/id/713646001",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C9063",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as it shares the same meaning and synonyms, including the exact name of the source class."
+  },
+  {
+   "source": "http://snomed.info/id/71447003",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3302",
+   "right": true,
+   "reason": "The source class and candidate [1] both refer to the same specific condition (extramammary Paget disease), with the source class explicitly excluding the bone form and the candidate using synonyms that encompass the same scope."
+  },
+  {
+   "source": "http://snomed.info/id/715901002",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4915",
+   "right": true,
+   "reason": "The source class 'Ependymoblastoma' is a synonym for 'Embryonal Tumor with Multilayered Rosettes, C19MC-Altered', making them equivalent entities in this context."
+  },
+  {
+   "source": "http://snomed.info/id/716649003",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'Extraovarian primary peritoneal carcinoma' is a specific type of primary peritoneal carcinoma that excludes the ovary, whereas candidate [5] is a broader category and candidate [4] lacks the 'extraovarian' qualifier which is a defining characteristic of the source."
+  },
+  {
+   "source": "http://snomed.info/id/716788007",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C80281",
+   "right": true,
+   "reason": "The candidate class [1] is an exact match, as 'Not Otherwise Specified' (NOS) is the standard medical designation for the specific subtype described, and the synonyms explicitly include the source class name."
+  },
+  {
+   "source": "http://snomed.info/id/717329009",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C5858",
+   "right": true,
+   "reason": "The candidate class 'Liver Inflammatory Myofibroblastic Tumor' shares the exact same synonyms and anatomical specificity (liver) as the source class."
+  },
+  {
+   "source": "http://snomed.info/id/72174007",
+   "choice": null,
+   "right": false,
+   "reason": "The source class refers to a specific histological variant of follicular adenocarcinoma, whereas candidate [1] refers to a specific variant of papillary carcinoma, which is a different disease entity."
+  },
+  {
+   "source": "http://snomed.info/id/722214003",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C6846",
+   "right": true,
+   "reason": "The source class and candidate [1] both refer to the same specific entity (Hyalinizing Trabecular Tumor), with the target class simply adding the anatomical location (Thyroid Gland) which is implicit in the source's definition."
+  },
+  {
+   "source": "http://snomed.info/id/726545001",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C164253",
+   "right": true,
+   "reason": "The source class 'Intestinal-type adenoma' is a general category of adenoma, whereas candidate [1] is its equivalent, while [2], [4], and [5] are specific subtypes (gastric, small intestine, and gallbladder respectively)."
+  },
+  {
+   "source": "http://snomed.info/id/72900001",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3339",
+   "right": true,
+   "reason": "The source class and candidate [1] both refer to the same genetic condition (FAP/APC), as evidenced by their identical synonyms and clinical meaning."
+  },
+  {
+   "source": "http://snomed.info/id/72905006",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4271",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same entity, with the target class simply adding 'Breast' as a location qualifier which is often implicit in the source context."
+  },
+  {
+   "source": "http://snomed.info/id/733123006",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C129424",
+   "right": true,
+   "reason": "The source class and candidate [1] are identical in meaning, as 'neoplasm' and 'tumor' are synonyms in this context and the names match exactly."
+  },
+  {
+   "source": "http://snomed.info/id/733881007",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C154494",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as it uses a synonym that is identical to the source class name, representing the same medical entity."
+  },
+  {
+   "source": "http://snomed.info/id/733906003",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C129431",
+   "right": true,
+   "reason": "The source class and candidate [1] are identical in meaning, differing only in the choice of 'neoplasm' vs 'tumor' and capitalization."
+  },
+  {
+   "source": "http://snomed.info/id/734014001",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C121955",
+   "right": true,
+   "reason": "The source class 'Clear cell papillary renal cell carcinoma' is exactly equivalent to 'Clear Cell Papillary Renal Neoplasm' as the latter includes the exact same synonym 'Clear Cell Papillary Renal Cell Carcinoma'."
+  },
+  {
+   "source": "http://snomed.info/id/734135002",
+   "choice": null,
+   "right": false,
+   "reason": "The source class is a general concept for a type of neoplasm, whereas all candidates specify a specific anatomical location (Gallbladder or Bile Duct), making them narrower than the source."
+  },
+  {
+   "source": "http://snomed.info/id/74042001",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C27092",
+   "right": true,
+   "reason": "The source class and candidate [1] both refer to the specific subtype of small cell carcinoma characterized by fusiform cells, with the difference in 'Type' being a mere linguistic variation."
+  },
+  {
+   "source": "http://snomed.info/id/74364000",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'Small cell carcinoma' is a general concept, whereas candidate [1] 'Small Cell Neuroendocrine Carcinoma' is a more specific type (neuroendocrine), and candidates [3] and [4] include specific anatomical locations (Kidney, Lung)."
+  },
+  {
+   "source": "http://snomed.info/id/74926005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C2879",
+   "right": true,
+   "reason": "The source class 'Apudoma' is a general term for neoplasms of the diffuse neuroendocrine system, which matches the definition and synonyms of candidate [1]."
+  },
+  {
+   "source": "http://snomed.info/id/75931002",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4235",
+   "right": true,
+   "reason": "The source class and candidate [1] share identical semantic meaning and synonyms, representing the specific occurrence of melanoma within a giant congenital nevus."
+  },
+  {
+   "source": "http://snomed.info/id/75987005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C7983",
+   "right": true,
+   "reason": "The source class refers to a specific type of borderline tumor (endometrioid adenoma/cystadenoma), and candidate [1] provides the exact same clinical entity (Borderline Ovarian Endometrioid Tumor/Atypical Proliferative Ovarian Endometrioid Tumor) using synonymous terminology."
+  },
+  {
+   "source": "http://snomed.info/id/762691001",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C7164",
+   "right": true,
+   "reason": "Candidate [1] is an exact match, as 'Classic' and 'Classical' are synonymous and there are no additional qualifiers."
+  },
+  {
+   "source": "http://snomed.info/id/763063001",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C40213",
+   "right": true,
+   "reason": "Candidate [1] is an exact match, as 'Adenoid basal carcinoma of cervix uteri' and 'Cervical Adenoid Basal Carcinoma' refer to the same pathology and location."
+  },
+  {
+   "source": "http://snomed.info/id/76422004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C8319",
+   "right": true,
+   "reason": "The source class 'Lymphoma stage II' is equivalent to 'Ann Arbor Stage II Lymphoma' as 'Ann Arbor' is the standard staging system used for lymphoma, and the synonyms confirm they denote the same concept."
+  },
+  {
+   "source": "http://snomed.info/id/764847000",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C40229",
+   "right": true,
+   "reason": "The source class 'Adenosarcoma of cervix uteri' and candidate [1] 'Cervical Adenosarcoma' refer to the same medical entity, with the synonyms and structure confirming equivalence."
+  },
+  {
+   "source": "http://snomed.info/id/764855007",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C82433",
+   "right": true,
+   "reason": "The source class specifies 'somatic mutation', which is a subset of 'mutated CEBPA' (which could include germline), but the candidate [1] is generally considered the standard equivalent in clinical ontology for this specific mutation type when distinguishing from germline."
+  },
+  {
+   "source": "http://snomed.info/id/764938007",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4107",
+   "right": true,
+   "reason": "The source class 'Lymphoepithelial carcinoma' is a general term, whereas the candidate classes [2], [3], [4], and [5] are specific subtypes located in different organs (Skin, Lung, Larynx, Salivary Gland). Candidate [1] is the only one that provides 'Lymphoepithelial Carcinoma' as a synonym and represents the same clinical entity (often used interchangeably with Nasopharyngeal-Type Undifferentiated Carcinoma)."
+  },
+  {
+   "source": "http://snomed.info/id/764951002",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C36097",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the exact same medical entity (Carcinosarcoma of the cervix), with the candidate providing additional synonyms."
+  },
+  {
+   "source": "http://snomed.info/id/76817009",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3915",
+   "right": true,
+   "reason": "The source class 'Oat cell carcinoma' is a general term for a type of neuroendocrine carcinoma, and 'Small Cell Neuroendocrine Carcinoma' is its direct synonym without any additional anatomical qualifiers."
+  },
+  {
+   "source": "http://snomed.info/id/770559003",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C6340",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same medical entity, with synonyms confirming they are identical despite different word orders."
+  },
+  {
+   "source": "http://snomed.info/id/780844005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C82426",
+   "right": true,
+   "reason": "Candidate [1] includes the exact same genetic rearrangement and gene fusion (RPN1-EVI1) as the source class, and the slight difference in cytogenetic notation (q21 vs q21.3) is covered by the provided synonyms which explicitly list the source class's exact name."
+  },
+  {
+   "source": "http://snomed.info/id/786960000",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C133494",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the exact same medical entity, differing only in capitalization and abbreviation."
+  },
+  {
+   "source": "http://snomed.info/id/788560004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C150566",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same specific subtype of MGUS, with the name being a direct expansion of the abbreviation."
+  },
+  {
+   "source": "http://snomed.info/id/788580003",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4311",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same specific pathological entity, differing only in word order."
+  },
+  {
+   "source": "http://snomed.info/id/789004008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3879",
+   "right": true,
+   "reason": "Parafollicular cell carcinoma is a synonym for Medullary Thyroid Carcinoma (C-cell carcinoma), making candidate [1] an exact match."
+  },
+  {
+   "source": "http://snomed.info/id/789731003",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C126598",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same clinical entity (NIFTP), with the candidate simply adding the anatomical location 'Thyroid Gland'."
+  },
+  {
+   "source": "http://snomed.info/id/80415005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C121929",
+   "right": true,
+   "reason": "The source class 'Metaphyseal fibrous defect' is explicitly listed with 'Non-ossifying fibroma' as a synonym, which matches candidate [1]."
+  },
+  {
+   "source": "http://snomed.info/id/80699009",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C8422",
+   "right": true,
+   "reason": "The source class 'Cementifying fibroma, calcified structure' and the candidate 'Cemento-Ossifying Fibroma' refer to the same clinical entity, with the source name simply adding a descriptive attribute of the pathology."
+  },
+  {
+   "source": "http://snomed.info/id/816204007",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C166405",
+   "right": true,
+   "reason": "The source class and candidate [1] are identical in meaning, as 'nodular' and 'mucosal' are simply reordered."
+  },
+  {
+   "source": "http://snomed.info/id/816970007",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C49079",
+   "right": true,
+   "reason": "The candidate class 'Skin Fibrous Histiocytoma, Epithelioid Variant' is an exact match as its synonyms include 'Epithelioid Fibrous Histiocytoma', and the 'Skin' qualifier is often implicit or synonymous with the clinical presentation of this specific entity in many medical ontologies, but more importantly, the name itself is explicitly listed as a synonym."
+  },
+  {
+   "source": "http://snomed.info/id/816979008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C37272",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as it represents the same clinical entity with identical synonyms and meaning, despite a slight difference in word order."
+  },
+  {
+   "source": "http://snomed.info/id/817950008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C172204",
+   "right": true,
+   "reason": "The source class and candidate [1] are identical in meaning, differing only in the spelling of 'angiomatous' vs 'angiomatoid' which are accepted synonyms in this context."
+  },
+  {
+   "source": "http://snomed.info/id/82591005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C7951",
+   "right": true,
+   "reason": "The source class and candidate [1] describe the exact same clinical entity, with the synonyms in candidate [1] explicitly including the source class name."
+  },
+  {
+   "source": "http://snomed.info/id/827161000",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'Malignant immature teratoma' includes the qualifier 'malignant', whereas the candidate 'Immature Teratoma' is a broader concept that does not necessarily imply malignancy."
+  },
+  {
+   "source": "http://snomed.info/id/838340006",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C80340",
+   "right": true,
+   "reason": "The source class and candidate [1] describe the same specific genetic translocation (t(5;14)) and gene fusion (IL3-IGH) involving the same chromosomal regions, with the slight difference in cytogenetic notation (q31;q32 vs q31.1;q32.3) being a matter of precision rather than a different entity."
+  },
+  {
+   "source": "http://snomed.info/id/838341005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C80332",
+   "right": true,
+   "reason": "The source class and candidate [1] refer to the same clinical entity, with the slight difference in the cytogenetic notation (11q23 vs 11q23.3) being a common way to denote the same translocation involving the MLL/KMT2A gene."
+  },
+  {
+   "source": "http://snomed.info/id/83950009",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4090",
+   "right": true,
+   "reason": "The source class and candidate [1] both refer to the same specific type of malignant neoplasm characterized by giant cells, with identical synonyms and semantic scope."
+  },
+  {
+   "source": "http://snomed.info/id/84570003",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'Cloacogenic carcinoma' is a general concept, whereas the candidates [1], [2], and [3] are specific anatomical subtypes (Anal Canal, Rectal, and Vulvar respectively)."
+  },
+  {
+   "source": "http://snomed.info/id/84631004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C9308",
+   "right": true,
+   "reason": "The source class specifies 'no ICD-O subtype' (NOS), which is semantically equivalent to the 'NOS' (Not Otherwise Specified) designation in the candidate class."
+  },
+  {
+   "source": "http://snomed.info/id/871541008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C126806",
+   "right": true,
+   "reason": "The source class and candidate [1] both describe the specific clinical entity of myelofibrosis that develops following essential thrombocythemia, sharing identical synonyms and semantic meaning."
+  },
+  {
+   "source": "http://snomed.info/id/89439007",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3759",
+   "right": true,
+   "reason": "The source class 'Oxyphilic adenoma' and candidate [1] 'Oncocytic Adenoma' are synonyms, as indicated by their shared synonyms (Oxyphilic adenoma, Oncocytic adenoma)."
+  },
+  {
+   "source": "http://snomed.info/id/896745008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C7195",
+   "right": true,
+   "reason": "The source class and candidate [1] are identical in meaning, with the difference being only in capitalization and the use of 'antigen positive' versus 'CD30-Positive'."
+  },
+  {
+   "source": "http://snomed.info/id/89880005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3788",
+   "right": true,
+   "reason": "The source class specifies 'no International Classification of Diseases for Oncology subtype', which is equivalent to 'NOS' (Not Otherwise Specified) in the target class."
+  },
+  {
+   "source": "http://snomed.info/id/89945005",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'Dedifferentiation' is a general biological process/phenomenon, whereas the candidates are specific types of lesions or tumors (subtypes) or a related pathological state (Anaplastic Lesion)."
+  },
+  {
+   "source": "http://snomed.info/id/915007",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4232",
+   "right": true,
+   "reason": "The source class and candidate [1] are identical in meaning, with the candidate providing several synonymous expressions including the exact name of the source class."
+  },
+  {
+   "source": "http://snomed.info/id/91856007",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3586",
+   "right": true,
+   "reason": "The source class 'Acute lymphoid leukemia in remission' is an exact match for candidate [1], as 'lymphoid' and 'lymphoblastic' are used interchangeably in this clinical context and the synonyms confirm the equivalence."
+  },
+  {
+   "source": "http://snomed.info/id/91978004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4611",
+   "right": true,
+   "reason": "The source class and candidate [1] both refer to the same entity, as 'Benign Anal Neoplasm' is synonymous with 'Benign neoplasm of anus' according to the provided synonyms."
+  },
+  {
+   "source": "http://snomed.info/id/91986004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C35750",
+   "right": true,
+   "reason": "Candidate [1] is an exact synonym of the source class, differing only in word order and the use of 'Axillary' instead of 'of axilla'."
+  },
+  {
+   "source": "http://snomed.info/id/92017000",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C8537",
+   "right": true,
+   "reason": "The source class 'Benign neoplasm of blood vessel' and candidate [1] 'Benign Blood Vessel Neoplasm' describe the same concept (benign tumor of a blood vessel) with identical semantic content."
+  },
+  {
+   "source": "http://snomed.info/id/92087008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C8535",
+   "right": true,
+   "reason": "The source class and candidate [1] are identical in meaning, as 'Benign Epicardial Neoplasm' is a direct synonym for 'Benign neoplasm of epicardium'."
+  },
+  {
+   "source": "http://snomed.info/id/92088003",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3614",
+   "right": true,
+   "reason": "The source class and candidate [1] are identical in meaning, as 'Benign Epididymal Neoplasm' is a synonymous way to express 'Benign neoplasm of epididymis'."
+  },
+  {
+   "source": "http://snomed.info/id/92151003",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4609",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as 'intestinal tract' and 'intestine' are used interchangeably in this context, and the synonyms confirm they denote the same entity."
+  },
+  {
+   "source": "http://snomed.info/id/92175003",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3601",
+   "right": true,
+   "reason": "The source class and candidate [1] are identical in meaning, with the candidate providing several synonymous names that match the source."
+  },
+  {
+   "source": "http://snomed.info/id/92208007",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C34417",
+   "right": true,
+   "reason": "The source class and candidate [1] are synonyms, both referring to a benign neoplasm of the mandible/lower jaw bone."
+  },
+  {
+   "source": "http://snomed.info/id/92410006",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C8416",
+   "right": true,
+   "reason": "The source class and candidate [1] are identical in meaning, as 'Sternal' is a synonym for 'of sternum' and both specify 'Benign neoplasm'."
+  },
+  {
+   "source": "http://snomed.info/id/92486005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3611",
+   "right": true,
+   "reason": "The source class and candidate [1] both refer to a benign neoplasm of the vulva, with synonyms confirming they denote the same entity."
+  },
+  {
+   "source": "http://snomed.info/id/92589000",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4442",
+   "right": true,
+   "reason": "The source class 'Carcinoma in situ of extrahepatic bile ducts' is exactly equivalent to 'Stage 0 Extrahepatic Bile Duct Cancer', as 'carcinoma in situ' is the clinical definition of Stage 0 cancer."
+  },
+  {
+   "source": "http://snomed.info/id/92681005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4942",
+   "right": true,
+   "reason": "The source class 'Carcinoma in situ of pharynx' is exactly equivalent to 'Stage 0 Pharyngeal Cancer', as 'in situ' is synonymous with 'Stage 0' in oncology."
+  },
+  {
+   "source": "http://snomed.info/id/92791005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C89476",
+   "right": false,
+   "reason": "The source class 'Carcinoma in situ of vagina' is synonymous with 'VAIN 3' and 'Stage 0 Vaginal Cancer', which matches candidate [1]."
+  },
+  {
+   "source": "http://snomed.info/id/93198004",
+   "choice": null,
+   "right": true,
+   "reason": "The source class 'Malignant lymphoma of spleen' is a general category that encompasses specific types like Hodgkin and Non-Hodgkin lymphoma, making the candidates either broader or narrower."
+  },
+  {
+   "source": "http://snomed.info/id/93660000",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4539",
+   "right": true,
+   "reason": "The source class and candidate [1] both specify a malignant neoplasm of the acoustic/vestibulocochlear nerve, and the synonyms confirm they refer to the same entity."
+  },
+  {
+   "source": "http://snomed.info/id/93727008",
+   "choice": null,
+   "right": false,
+   "reason": "The source class specifies 'malignant', whereas 'Primary Brain Neoplasm' is a broader term that includes benign neoplasms."
+  },
+  {
+   "source": "http://snomed.info/id/93734005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C156885",
+   "right": true,
+   "reason": "The source class 'Primary malignant neoplasm of bronchus' is a general term for any malignant tumor of the bronchus, whereas 'Bronchogenic Carcinoma' (Candidate 2) and 'Malignant Bronchial Neoplasm' (Candidate 1) are synonyms, but 'Bronchogenic Carcinoma' is often used specifically for certain types of lung cancer, and more importantly, 'Malignant Bronchial Neoplasm' is the most direct semantic equivalent. However, looking closely, 'Primary malignant neoplasm of bronchus' and 'Malignant Bronchial Neoplasm' describe the exact same clinical entity without extra qualifiers."
+  },
+  {
+   "source": "http://snomed.info/id/93754006",
+   "choice": null,
+   "right": false,
+   "reason": "The source class specifies 'Primary' malignant neoplasm, whereas the candidate 'Malignant Chest Wall Neoplasm' does not specify whether it is primary or metastatic, making it a broader concept."
+  },
+  {
+   "source": "http://snomed.info/id/93761005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C9242",
+   "right": true,
+   "reason": "The source class 'Primary malignant neoplasm of colon' and candidate [1] 'Malignant Colon Neoplasm' both describe a malignant neoplasm specifically located in the colon, with the synonyms for [1] explicitly including 'Malignant Neoplasm of Colon'."
+  },
+  {
+   "source": "http://snomed.info/id/93766000",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3565",
+   "right": true,
+   "reason": "The source class and candidate [1] both refer to a malignant neoplasm specifically located in the cornea, with synonyms confirming they denote the same entity."
+  },
+  {
+   "source": "http://snomed.info/id/93783009",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3558",
+   "right": true,
+   "reason": "The source class 'Primary malignant neoplasm of epididymis' and candidate [1] 'Malignant Epididymal Neoplasm' denote the same clinical entity, as 'primary' is often implied in the definition of the neoplasm itself and the synonyms provided for [1] explicitly include 'Malignant Neoplasm of Epididymis'."
+  },
+  {
+   "source": "http://snomed.info/id/93787005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3541",
+   "right": true,
+   "reason": "The source class 'Primary malignant neoplasm of ethmoidal sinus' is exactly equivalent to 'Malignant Ethmoid Sinus Neoplasm', as 'malignant neoplasm' and 'malignant neoplasm' are synonymous in this context."
+  },
+  {
+   "source": "http://snomed.info/id/93814004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4623",
+   "right": true,
+   "reason": "The source class 'Primary malignant neoplasm of glomus jugulare' is exactly equivalent to the candidate 'Malignant Jugulotympanic Paraganglioma' as 'Glomus jugulare neoplasm' is a synonym for 'Jugulotympanic Paraganglioma' and the malignancy status matches."
+  },
+  {
+   "source": "http://snomed.info/id/93849006",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C7548",
+   "right": true,
+   "reason": "The source class 'Primary malignant neoplasm of kidney' and candidate [1] 'Malignant Kidney Neoplasm' are equivalent because 'malignant neoplasm' and 'malignant neoplasm of kidney' are synonymous, and the 'primary' aspect is often implicit in the definition of the neoplasm type in this context, but more importantly, the synonyms provided for [1] explicitly include 'Malignant Neoplasm of Kidney'."
+  },
+  {
+   "source": "http://snomed.info/id/93851005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C7637",
+   "right": true,
+   "reason": "Candidate [1] is an exact synonym of the source class, representing the same clinical concept of a primary malignant neoplasm of the labia minora."
+  },
+  {
+   "source": "http://snomed.info/id/93894000",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4765",
+   "right": true,
+   "reason": "The source class 'Primary malignant neoplasm of middle ear' is exactly equivalent to 'Malignant Middle Ear Neoplasm' as 'neoplasm' and 'tumor' are synonyms in this context, and the 'primary' qualifier is often implicit in such anatomical neoplasm classifications, but more importantly, the synonyms provided for candidate [1] explicitly include 'Malignant Neoplasm of Middle Ear'."
+  },
+  {
+   "source": "http://snomed.info/id/93966009",
+   "choice": null,
+   "right": false,
+   "reason": "The source class specifies 'Primary' malignant neoplasm, whereas the candidate 'Malignant Pleural Neoplasm' is a broader category that includes secondary (metastatic) neoplasms."
+  },
+  {
+   "source": "http://snomed.info/id/93974005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C7378",
+   "right": true,
+   "reason": "The source class 'Primary malignant neoplasm of prostate' and candidate [1] 'Malignant Prostate Neoplasm' both describe the same clinical entity (a malignancy originating in the prostate), with the synonyms for [1] confirming the equivalence."
+  },
+  {
+   "source": "http://snomed.info/id/93978008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3531",
+   "right": true,
+   "reason": "The source class 'Primary malignant neoplasm of pyriform sinus' is exactly equivalent to 'Malignant Pyriform Fossa Neoplasm' as 'malignant neoplasm' and 'malignant pyriform fossa neoplasm' are synonyms for the same clinical entity."
+  },
+  {
+   "source": "http://snomed.info/id/93987004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3216",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as 'Malignant Retinal Neoplasm' is semantically identical to 'Primary malignant neoplasm of retina of eye' in the context of clinical ontology (primary retinal malignancies are the standard definition for this class)."
+  },
+  {
+   "source": "http://snomed.info/id/94048009",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'Primary malignant neoplasm of small intestine' specifies the 'primary' nature of the neoplasm, whereas the candidate 'Malignant Small Intestinal Neoplasm' does not exclude secondary/metastatic cases, making it broader."
+  },
+  {
+   "source": "http://snomed.info/id/94071006",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3539",
+   "right": true,
+   "reason": "The source class 'Primary malignant neoplasm of spleen' specifies the origin (primary) and the location (spleen), which matches the semantic content of 'Malignant Splenic Neoplasm' when considering that 'malignant neoplasm' is synonymous with 'malignant neoplasm of spleen' and the 'primary' aspect is often implicit in such anatomical classifications, but more importantly, 'Malignant Splenic Neoplasm' is the standard equivalent for a malignant neoplasm located in the spleen."
+  },
+  {
+   "source": "http://snomed.info/id/94129007",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C35177",
+   "right": true,
+   "reason": "The source class specifies the location (uvula), and candidate [1] is the only one that matches both the malignancy type and the specific anatomical site."
+  },
+  {
+   "source": "http://snomed.info/id/94172001",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C7460",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as 'Metastatic Malignant Neoplasm in the Anus' is synonymous with 'Secondary malignant neoplasm of anus'."
+  },
+  {
+   "source": "http://snomed.info/id/94224009",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C8550",
+   "right": true,
+   "reason": "The source class and candidate [1] both refer to a metastatic malignant neoplasm specifically located in the brain stem, with synonyms confirming equivalence."
+  },
+  {
+   "source": "http://snomed.info/id/94254004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C8554",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as 'Metastatic Malignant Neoplasm in the Choroid' is synonymous with 'Secondary malignant neoplasm of choroid'."
+  },
+  {
+   "source": "http://snomed.info/id/94255003",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C8553",
+   "right": true,
+   "reason": "The source class refers specifically to a secondary (metastatic) malignancy, which matches the definition and synonyms of candidate [1]."
+  },
+  {
+   "source": "http://snomed.info/id/94260004",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C8411",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as it refers to the same clinical entity (metastatic malignant neoplasm) at the same anatomical site (colon)."
+  },
+  {
+   "source": "http://snomed.info/id/94263002",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C174496",
+   "right": true,
+   "reason": "The source class refers specifically to a secondary (metastatic) neoplasm, which matches the meaning of candidate [1]."
+  },
+  {
+   "source": "http://snomed.info/id/94380001",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C8542",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as 'Secondary malignant neoplasm of lip' and 'Metastatic Malignant Neoplasm in the Lip' denote the same clinical concept (secondary/metastatic malignancy at the same anatomical site)."
+  },
+  {
+   "source": "http://snomed.info/id/94381002",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4758",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as it describes the same clinical entity (metastatic malignant neoplasm located in the liver) using synonymous terminology."
+  },
+  {
+   "source": "http://snomed.info/id/94392001",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4904",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as 'Metastatic Malignant Neoplasm in the Lymph Nodes' is semantically identical to 'Secondary malignant neoplasm of lymph node'."
+  },
+  {
+   "source": "http://snomed.info/id/94441008",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C8528",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as 'Metastatic Malignant Neoplasm in the Neck' is synonymous with 'Secondary malignant neoplasm of neck'."
+  },
+  {
+   "source": "http://snomed.info/id/94493005",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3579",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as it describes a metastatic malignant neoplasm specifically located in the pleura, which is synonymous with a secondary malignant neoplasm of the pleura."
+  },
+  {
+   "source": "http://snomed.info/id/94579000",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C5629",
+   "right": true,
+   "reason": "Candidate [1] is an exact match as it describes a metastatic malignant neoplasm specifically located in the skin, matching the source class's definition and synonyms."
+  },
+  {
+   "source": "http://snomed.info/id/94719007",
+   "choice": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3520",
+   "right": true,
+   "reason": "Candidate [1] and [2] are synonyms of the source class, representing the exact same medical entity."
+  }
+ ]
+}

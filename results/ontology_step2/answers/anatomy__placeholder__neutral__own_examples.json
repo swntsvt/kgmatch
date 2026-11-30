@@ -1,0 +1,691 @@
+{
+ "variant": "placeholder|neutral|own examples",
+ "task": "anatomy",
+ "prompt_text": {
+  "source_name": "the source ontology",
+  "target_name": "the target ontology",
+  "domain": null,
+  "qualifiers": "location, side, part, number, subtype",
+  "biomedical": false
+ },
+ "rows": [
+  {
+   "source": "http://mouse.owl#MA_0000057",
+   "choice": "http://human.owl#NCI_C32235",
+   "right": true,
+   "reason": "Brown fat and Brown Adipose Tissue are synonymous terms for the same biological entity."
+  },
+  {
+   "source": "http://mouse.owl#MA_0000080",
+   "choice": "http://human.owl#NCI_C12371",
+   "right": true,
+   "reason": "The source class 'heart myocardium' and candidate [1] 'Myocardium' refer to the same anatomical entity (the muscular tissue of the heart), as 'heart' is already specified in the source's hierarchy and synonyms."
+  },
+  {
+   "source": "http://mouse.owl#MA_0000085",
+   "choice": "http://human.owl#NCI_C32874",
+   "right": true,
+   "reason": "The source class 'ventricular septum' (synonym: 'interventricular septum') is exactly equivalent to candidate [1] 'Interventricular Septum'."
+  },
+  {
+   "source": "http://mouse.owl#MA_0000086",
+   "choice": "http://human.owl#NCI_C12729",
+   "right": true,
+   "reason": "The source class 'heart valve' and the candidate 'Cardiac Valve' refer to the same anatomical concept, as 'cardiac' is a synonym for 'heart' in this context."
+  },
+  {
+   "source": "http://mouse.owl#MA_0000114",
+   "choice": "http://human.owl#NCI_C12473",
+   "right": true,
+   "reason": "The source class 'synovium' is explicitly listed as a synonym for 'Synovial Membrane', making them exact equivalents."
+  },
+  {
+   "source": "http://mouse.owl#MA_0000119",
+   "choice": "http://human.owl#NCI_C12397",
+   "right": true,
+   "reason": "The source class 'adrenal gland medulla' and candidate [1] 'Adrenal Medulla' refer to the same anatomical structure, with the synonym 'Medulla of adrenal gland' confirming the identity."
+  },
+  {
+   "source": "http://mouse.owl#MA_0000122",
+   "choice": "http://human.owl#NCI_C12269",
+   "right": true,
+   "reason": "The source class 'pancreas head' and candidate [1] 'Head of the Pancreas' refer to the same anatomical entity."
+  },
+  {
+   "source": "http://mouse.owl#MA_0000170",
+   "choice": "http://human.owl#NCI_C40185",
+   "right": true,
+   "reason": "Both 'forebrain' and 'Prosencephalon' are synonyms for the same anatomical structure, and 'Fore-Brain' is also an exact match via spelling variation."
+  },
+  {
+   "source": "http://mouse.owl#MA_0000185",
+   "choice": "http://human.owl#NCI_C12443",
+   "right": true,
+   "reason": "The source class 'cerebral cortex' is exactly represented by the candidate 'Cortex' which has 'Cerebral Cortex' as a synonym and shares the same parent 'Cerebral Hemisphere'."
+  },
+  {
+   "source": "http://mouse.owl#MA_0000201",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'cerebellar layer' is a general concept, whereas the candidates are specific types of cerebellar layers (Molecular, Granular, Purkinje) or broader structures (Cerebellar Cortex)."
+  },
+  {
+   "source": "http://mouse.owl#MA_0000205",
+   "choice": "http://human.owl#NCI_C12442",
+   "right": true,
+   "reason": "The source class 'myelencephalon' is explicitly listed as a synonym for 'Medulla Oblongata' in the target ontology."
+  },
+  {
+   "source": "http://mouse.owl#MA_0000207",
+   "choice": "http://human.owl#NCI_C12510",
+   "right": true,
+   "reason": "The source class 'midbrain' (synonym: mesencephalon) is exactly equivalent to the target class 'Mesencephalon', as they share the same synonyms and hierarchical relationships."
+  },
+  {
+   "source": "http://mouse.owl#MA_0000237",
+   "choice": "http://human.owl#NCI_C12499",
+   "right": true,
+   "reason": "The source class 'inner ear' (synonym: labyrinth) is exactly equivalent to the target class 'Internal Ear' (synonym: Inner Ear; Labyrinth)."
+  },
+  {
+   "source": "http://mouse.owl#MA_0000238",
+   "choice": "http://human.owl#NCI_C33227",
+   "right": true,
+   "reason": "The source class 'bony labyrinth' is synonymous with 'Osseous Labyrinth', and both represent the same anatomical structure."
+  },
+  {
+   "source": "http://mouse.owl#MA_0000256",
+   "choice": "http://human.owl#NCI_C33148",
+   "right": true,
+   "reason": "The source class 'tympanic cavity muscle' is a general category of muscles in the tympanic cavity, whereas 'Muscle of the Tympanum' is its equivalent, and 'Tensor Tympani' is a specific instance (narrower) of that category."
+  },
+  {
+   "source": "http://mouse.owl#MA_0000322",
+   "choice": null,
+   "right": true,
+   "reason": "The source class 'synovial joint' is a specific type of joint, whereas candidate [3] 'Joint' is a broader concept (super-class). None of the other candidates represent the same entity."
+  },
+  {
+   "source": "http://mouse.owl#MA_0000380",
+   "choice": "http://human.owl#NCI_C12414",
+   "right": true,
+   "reason": "The source class 'urinary bladder' is exactly represented by the candidate 'Bladder', which includes 'Urinary Bladder' as a synonym and shares the same fundamental identity."
+  },
+  {
+   "source": "http://mouse.owl#MA_0000388",
+   "choice": "http://human.owl#NCI_C12598",
+   "right": true,
+   "reason": "The source class 'unfertilized egg' (synonym: oocyte) is exactly represented by the candidate 'Egg', which includes 'Unfertilized' and 'Oocyte' in its synonyms and shares the same fundamental concept."
+  },
+  {
+   "source": "http://mouse.owl#MA_0000401",
+   "choice": "http://human.owl#NCI_C32395",
+   "right": true,
+   "reason": "The source class 'bulbourethral gland' is explicitly listed as a synonym for 'Cowper s Gland' in the target ontology, and both represent the same anatomical entity."
+  },
+  {
+   "source": "http://mouse.owl#MA_0000517",
+   "choice": "http://human.owl#NCI_C12295",
+   "right": true,
+   "reason": "The source class 'trunk skin' and candidate [1] 'Skin of the Trunk' describe the exact same anatomical entity with identical properties."
+  },
+  {
+   "source": "http://mouse.owl#MA_0000545",
+   "choice": "http://human.owl#NCI_C13017",
+   "right": true,
+   "reason": "The source class refers to an organ/gland, whereas candidate [1] is a synonym for the same concept, but candidate [2] is the system itself, and the others are parts or the system. However, 'Male Genital Organ' is the most direct semantic equivalent to 'male reproductive gland/organ'."
+  },
+  {
+   "source": "http://mouse.owl#MA_0000571",
+   "choice": "http://human.owl#NCI_C32716",
+   "right": true,
+   "reason": "The source class 'head/neck muscle' and candidate [1] 'Head and Neck Muscle' represent the same concept, differing only in punctuation/formatting."
+  },
+  {
+   "source": "http://mouse.owl#MA_0000728",
+   "choice": "http://human.owl#NCI_C32973",
+   "right": true,
+   "reason": "The source class 'thyroid gland left lobe' is exactly equivalent to 'Left Thyroid Gland Lobe' in the target ontology."
+  },
+  {
+   "source": "http://mouse.owl#MA_0000749",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'efferent lymphatic vessel' is a specific type of lymphatic vessel (defined by its direction of flow), whereas the candidates are either broader (Lymphatic Vessel), narrower (Lymph Node Efferent Vessel, Superficial Lymphatic Vessel), or different entities (Lymphatic Vessel Endothelium, Renal Efferent Vessel)."
+  },
+  {
+   "source": "http://mouse.owl#MA_0000753",
+   "choice": "http://human.owl#NCI_C33598",
+   "right": true,
+   "reason": "The source class 'spleen capsule' and candidate [1] 'Splenic Capsule' refer to the same anatomical structure, with 'Splenic' being the adjective form of 'Spleen'."
+  },
+  {
+   "source": "http://mouse.owl#MA_0000756",
+   "choice": "http://human.owl#NCI_C12992",
+   "right": true,
+   "reason": "The source class 'spleen red pulp' is exactly equivalent to 'Splenic Red Pulp' in the target ontology."
+  },
+  {
+   "source": "http://mouse.owl#MA_0000776",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'tonsil capsule' refers to the capsule of a tonsil in general, while the candidate 'Tonsillar Capsule' is specifically part of the 'Palatine Tonsil', making it a narrower concept."
+  },
+  {
+   "source": "http://mouse.owl#MA_0000777",
+   "choice": "http://human.owl#NCI_C33791",
+   "right": true,
+   "reason": "The source class 'tonsil crypt' and candidate [1] 'Tonsillar Crypt' refer to the same anatomical structure, with 'tonsillar' being the adjective form of 'tonsil'."
+  },
+  {
+   "source": "http://mouse.owl#MA_0000778",
+   "choice": "http://human.owl#NCI_C32534",
+   "right": true,
+   "reason": "The source class 'arrector pili smooth muscle' refers to a specific muscle associated with hair follicles, which is synonymous with 'Erector Muscle of the Hair'."
+  },
+  {
+   "source": "http://mouse.owl#MA_0000793",
+   "choice": null,
+   "right": true,
+   "reason": "The source class refers to a specific structural unit (lobule) of the mammary gland, whereas the candidates are either the whole gland, the tissue, or a generic lobule without the mammary specification."
+  },
+  {
+   "source": "http://mouse.owl#MA_0000804",
+   "choice": "http://human.owl#NCI_C33625",
+   "right": true,
+   "reason": "The source class 'epidermis stratum corneum' refers specifically to the stratum corneum layer of the epidermis, which is exactly what 'Stratum Corneum' (synonym: Horny Layer) represents in the target ontology."
+  },
+  {
+   "source": "http://mouse.owl#MA_0000809",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'brain ependyma' is a general term for the ependyma of the brain, whereas the candidates are either too broad (Ependyma), too narrow (Fourth/Lateral Ventricle Ependyma), or represent a different entity (Ependymocyte)."
+  },
+  {
+   "source": "http://mouse.owl#MA_0000815",
+   "choice": "http://human.owl#NCI_C49332",
+   "right": true,
+   "reason": "The source class 'brain dura mater' is exactly equivalent to 'Cerebral Dura Mater' as indicated by the synonym mapping."
+  },
+  {
+   "source": "http://mouse.owl#MA_0000858",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'infundibulum' is specified as part of the neurohypophysis (pituitary), whereas the candidates refer to different anatomical structures (brain base, hair follicle, heart valve, or fallopian tube)."
+  },
+  {
+   "source": "http://mouse.owl#MA_0000897",
+   "choice": "http://human.owl#NCI_C33137",
+   "right": true,
+   "reason": "The source class 'cortical layer I' (synonym: plexiform layer) is exactly represented by 'Molecular Layer' in the target ontology, which includes 'Plexiform Layer of the Cerebral Cortex' as a synonym."
+  },
+  {
+   "source": "http://mouse.owl#MA_0000898",
+   "choice": "http://human.owl#NCI_C32557",
+   "right": true,
+   "reason": "The source class 'cortical layer II' is explicitly synonymous with 'external granular layer', and candidate [1] provides this exact match including the specific anatomical context of the cerebral cortex."
+  },
+  {
+   "source": "http://mouse.owl#MA_0000913",
+   "choice": "http://human.owl#NCI_C12355",
+   "right": true,
+   "reason": "The source class 'occipital cortex' is explicitly listed as a synonym for the target class 'Occipital Lobe', and in neuroanatomy, these terms are used interchangeably to denote the same anatomical entity."
+  },
+  {
+   "source": "http://mouse.owl#MA_0000952",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'hippocampus CA3' refers to a specific subfield (CA3) of the hippocampus, whereas candidate [2] 'CA3 Field of the Cornu Ammonis' refers to the CA3 field within the Cornu Ammonis structure, which is a different anatomical grouping/context, and none of the other candidates are equivalent."
+  },
+  {
+   "source": "http://mouse.owl#MA_0000997",
+   "choice": "http://human.owl#NCI_C49140",
+   "right": true,
+   "reason": "The source class 'cerebellum purkinje cell layer' is exactly equivalent to 'Purkinje Cell Layer of the Cerebellum' as they describe the same anatomical layer."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001088",
+   "choice": "http://human.owl#NCI_C32041",
+   "right": true,
+   "reason": "The source class 'accessory XI nerve' refers to the eleventh cranial nerve, which is exactly what 'Accessory Nerve' (synonym: Eleventh Cranial Nerve) denotes."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001090",
+   "choice": null,
+   "right": false,
+   "reason": "The source class refers specifically to the spinal component of the accessory nerve, whereas the candidates refer to the whole nerve, the nerve itself, or general spinal nerve roots."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001095",
+   "choice": "http://human.owl#NCI_C12758",
+   "right": true,
+   "reason": "The source class 'oculomotor III nerve' is exactly the same entity as 'Oculomotor Nerve' (Cranial Nerve III)."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001097",
+   "choice": "http://human.owl#NCI_C12761",
+   "right": true,
+   "reason": "The source class 'optic II nerve' refers specifically to the second cranial nerve, which is synonymous with the 'Optic Nerve' (Cranial Nerve II) provided in candidate 1."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001098",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'optic chiasma' refers to a specific anatomical structure, and none of the candidates represent this exact entity; 'Optic Commissure' is a different structure, 'Optic Tract' is a downstream part, 'Optic Nerve' is a different nerve, 'Optic Disc' is a part of the retina, and 'Chiasmatic Cistern' is a CSF space."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001109",
+   "choice": "http://human.owl#NCI_C12996",
+   "right": true,
+   "reason": "The source class 'vestibulocochlear VIII nerve' is exactly equivalent to 'Vestibulocochlear Nerve' as 'VIII' is simply the Roman numeral for 'Eight' used in the synonyms."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001117",
+   "choice": "http://human.owl#NCI_C12891",
+   "right": true,
+   "reason": "The source class 'spinal cord central canal' is exactly represented by 'Central Canal' in the target ontology, as the synonyms explicitly link it to the spinal cord and its hierarchy matches."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001184",
+   "choice": "http://human.owl#NCI_C32921",
+   "right": true,
+   "reason": "The source class 'osseus spiral lamina' is the English term for 'Lamina Spiralis Ossea', and both refer to the same anatomical structure within the cochlea."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001185",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'osseus labyrinth vestibule' refers to the vestibule of the bony labyrinth, whereas candidate [2] 'Vestibule' is a broader concept (it does not specify it is part of the osseous labyrinth in its name, though the hierarchy implies it, the source class specifically identifies the osseous component) and the other candidates are either broader (Osseous Labyrinth) or different structures. However, looking closely, 'osseus labyrinth vestibule' is a specific part of the bony labyrinth. Candidate [2] 'Vestibule' is the standard name for this entity in many ontologies, but strictly speaking, the source class contains a qualifier (osseus labyrinth) that the candidate lacks in its name, and there is no candidate that is an exact synonym/equivalent without being broader or narrower."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001280",
+   "choice": null,
+   "right": false,
+   "reason": "The source class refers specifically to an extraocular muscle (eye muscle), while the candidate 'Lateral Rectus Muscle' is classified under 'Oculomotor Muscle' (which is a broader category) and the other candidates are different muscles entirely."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001281",
+   "choice": "http://human.owl#NCI_C33068",
+   "right": true,
+   "reason": "The source class refers specifically to the medial rectus extraocular muscle, and candidate [1] 'Medial Rectus Muscle' is the exact same entity."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001282",
+   "choice": "http://human.owl#NCI_C33694",
+   "right": true,
+   "reason": "The source class 'superior rectus extraocular muscle' refers to a specific muscle, and 'Superior Rectus Muscle' is its exact equivalent, as 'extraocular' is a redundant descriptor for the rectus muscles."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001301",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'lens epithelium' is a general term, whereas candidate [1] 'Subcapsular Epithelium of the Lens' is a specific subtype (narrower), and the other candidates refer to different anatomical structures or the lens itself."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001305",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'choroid fissure' is part of the retina, whereas the candidate 'Choroidal Fissure' is defined as a cerebral fissure (part of the brain), making them anatomically distinct entities."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001307",
+   "choice": "http://human.owl#NCI_C26463",
+   "right": true,
+   "reason": "The source class 'fovea' is synonymous with 'Fovea Centralis', which is the standard anatomical term for the fovea in the retina."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001310",
+   "choice": "http://human.owl#NCI_C32652",
+   "right": true,
+   "reason": "The source class 'retina ganglion cell layer' refers specifically to the layer within the retina, which matches 'Ganglion Cell Layer' in the target ontology as it is identified as a 'Retina Layer' and part of the 'Neural Retina'."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001312",
+   "choice": "http://human.owl#NCI_C32809",
+   "right": true,
+   "reason": "The source class 'retina inner plexiform layer' is exactly represented by 'Inner Plexiform Layer' in the target ontology, as the 'retina' context is provided by its 'is a' and 'part of' relations."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001339",
+   "choice": "http://human.owl#NCI_C12855",
+   "right": true,
+   "reason": "The source class 'pisiform' is synonymous with 'Pisiform Bone', and both refer to the same specific anatomical entity."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001342",
+   "choice": "http://human.owl#NCI_C12856",
+   "right": true,
+   "reason": "The source class 'capitate' is synonymous with 'Capitate Bone', and both refer to the same specific carpal bone."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001343",
+   "choice": "http://human.owl#NCI_C12860",
+   "right": true,
+   "reason": "The source class 'hamate' and candidate [1] 'Hamate Bone' refer to the same anatomical entity, with the synonyms 'unciform' and 'uncinate' also matching."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001355",
+   "choice": "http://human.owl#NCI_C32414",
+   "right": true,
+   "reason": "The source class 'cuboid' refers to the specific tarsal bone, which is exactly represented by 'Cuboid Bone' in the target ontology."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001394",
+   "choice": "http://human.owl#NCI_C12863",
+   "right": true,
+   "reason": "The source class 'middle phalanx of hand' is exactly equivalent to candidate [1], as they refer to the same anatomical structure."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001421",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'cervical vertebra 1' (atlas) is a specific vertebra, whereas the candidates are either the general class 'Cervical Vertebra' or other specific vertebrae (C3, C5, C6). Candidate [1] 'Atlas of the Vertebra' is a part of a cervical vertebra, not the vertebra itself."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001425",
+   "choice": null,
+   "right": true,
+   "reason": "The source class refers to a specific vertebra (C5), while all candidates are either broader (Cervical Vertebra, Vertebra) or different specific vertebrae (C1, C3, C7)."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001426",
+   "choice": null,
+   "right": true,
+   "reason": "The source class refers specifically to the 6th cervical vertebra (C6), but none of the candidates represent C6; they represent the general class (Cervical Vertebra) or other specific vertebrae (C1, C2, C3, C5)."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001432",
+   "choice": "http://human.owl#NCI_C32903",
+   "right": true,
+   "reason": "L5 Vertebra is the standard abbreviation for lumbar vertebra 5, making them exact equivalents."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001435",
+   "choice": "http://human.owl#NCI_C33499",
+   "right": true,
+   "reason": "S2 Vertebra is the standard abbreviation and exact equivalent for sacral vertebra 2."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001438",
+   "choice": "http://human.owl#NCI_C33720",
+   "right": true,
+   "reason": "T1 Vertebra is an exact match for thoracic vertebra 1, as 'T' is the standard abbreviation for 'thoracic'."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001439",
+   "choice": null,
+   "right": true,
+   "reason": "The source class refers specifically to the second thoracic vertebra (T2), while the candidates represent the general class of thoracic vertebrae or other specific vertebrae (T1, T3, T4, T8)."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001440",
+   "choice": null,
+   "right": true,
+   "reason": "The source class refers to a specific vertebra (T3), while the candidates are either the general class (Thoracic Vertebra) or other specific vertebrae (T6, T2, T5, T4)."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001444",
+   "choice": null,
+   "right": true,
+   "reason": "The source class refers to a specific vertebra (T7), while the candidates are either the general class (Thoracic Vertebra) or other specific vertebrae (T6, T8, T1, T5)."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001449",
+   "choice": "http://human.owl#NCI_C33723",
+   "right": true,
+   "reason": "T12 Vertebra is an exact match for thoracic vertebra 12, as 'T' is the standard abbreviation for 'Thoracic'."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001514",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'joint of vertebral body' refers to a specific type of joint, while the candidate 'Vertebral Joint' (synonym: Joint of the Vertebra) is a broader concept that encompasses joints of various parts of the vertebra, not just the body."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001538",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'intestine serosa' refers to the serosa of the intestine in general, whereas the candidates specify particular parts (small intestine, large intestine, or stomach) or are broader (Serosa)."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001540",
+   "choice": "http://human.owl#NCI_C12380",
+   "right": true,
+   "reason": "The source class 'appendix' (synonym: apex of cecum) is exactly represented by 'Vermiform Appendix' in the target ontology."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001559",
+   "choice": null,
+   "right": false,
+   "reason": "The source class refers specifically to the smooth muscle of the small intestine, whereas candidate [1] refers to intestinal smooth muscle in general (broader), and candidates [2], [3], and [5] refer to different layers or parts of the intestinal wall."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001565",
+   "choice": "http://human.owl#NCI_C49221",
+   "right": true,
+   "reason": "The source class 'esophagus epithelium' is exactly equivalent to 'Esophageal Epithelium' in the target ontology, as they refer to the same anatomical tissue layer."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001584",
+   "choice": "http://human.owl#NCI_C33249",
+   "right": true,
+   "reason": "The source class 'palatine gland' and candidate [1] 'Palatine Salivary Gland' refer to the same anatomical entity, as 'palatine gland' is a common way to refer to the palatine salivary gland."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001588",
+   "choice": "http://human.owl#NCI_C12234",
+   "right": true,
+   "reason": "The source class 'sublingual gland' and candidate [1] 'Sublingual Salivary Gland' refer to the same anatomical entity, with the synonym explicitly confirming the identity."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001659",
+   "choice": "http://human.owl#NCI_C32683",
+   "right": true,
+   "reason": "The source class refers specifically to the basement membrane of the glomerular capillary, which is synonymous with the Glomerular Basement Membrane (GBM) located within the glomerulus."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001676",
+   "choice": "http://human.owl#NCI_C32154",
+   "right": true,
+   "reason": "The source class 'loop of henle ascending limb' is exactly equivalent to 'Ascending Limb of the Henle s Loop' in the target ontology."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001696",
+   "choice": null,
+   "right": false,
+   "reason": "The source class refers specifically to the serosa of the urinary bladder, while candidate [1] refers to the serosal surface, which is a different anatomical concept (surface vs. tissue layer), and no other candidate matches the specific entity."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001709",
+   "choice": "http://human.owl#NCI_C32692",
+   "right": true,
+   "reason": "The source class 'ovary mature follicle' is synonymous with 'Graafian Follicle', which is explicitly listed with the synonym 'Mature Follicle'."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001711",
+   "choice": null,
+   "right": false,
+   "reason": "The source class refers specifically to the epithelium of the ovary, whereas candidate [1] is a general class for any germinal epithelium, and the other candidates are either broader or entirely different anatomical structures."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001729",
+   "choice": "http://human.owl#NCI_C33298",
+   "right": false,
+   "reason": "The source class 'uterus serosa' refers to the serous layer of the uterus, which is anatomically synonymous with the 'Perimetrium' (the outermost layer of the uterus)."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001862",
+   "choice": "http://human.owl#NCI_C33797",
+   "right": true,
+   "reason": "The source class 'trachea epithelium' and candidate [1] 'Tracheal Epithelium' refer to the same anatomical entity, with the difference being a simple adjective-to-noun form change."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001976",
+   "choice": "http://human.owl#NCI_C52859",
+   "right": true,
+   "reason": "The source class 'ilio-lumbar artery' and candidate [1] 'Iliolumbar Artery' refer to the same anatomical structure, with the difference being only hyphenation."
+  },
+  {
+   "source": "http://mouse.owl#MA_0001991",
+   "choice": "http://human.owl#NCI_C33597",
+   "right": true,
+   "reason": "The source class 'lienal artery' is a synonym for 'Splenic Artery', as 'lienal' is an anatomical synonym for 'splenic'."
+  },
+  {
+   "source": "http://mouse.owl#MA_0002011",
+   "choice": "http://human.owl#NCI_C33216",
+   "right": true,
+   "reason": "The source class 'ophthalmic artery' is exactly matched by 'Opthalmic Artery' (ignoring spelling differences), as both refer to the same anatomical structure."
+  },
+  {
+   "source": "http://mouse.owl#MA_0002026",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'profunda brachii artery' refers to a specific artery, whereas the candidates are either specific branches (Superior/Inferior), the parent artery (Brachial Artery), or a different artery (Innominate Artery)."
+  },
+  {
+   "source": "http://mouse.owl#MA_0002269",
+   "choice": "http://human.owl#NCI_C32200",
+   "right": true,
+   "reason": "The source class 'biceps brachii' is specifically identified by its full name, and candidate [1] 'Biceps' includes 'Biceps Brachii Muscle' as a synonym, making them equivalent."
+  },
+  {
+   "source": "http://mouse.owl#MA_0002279",
+   "choice": "http://human.owl#NCI_C32401",
+   "right": true,
+   "reason": "The source class 'constrictor muscle of pharynx inferior' is synonymous with 'Cricopharyngeus Muscle', which is the anatomical name for the inferior pharyngeal constrictor."
+  },
+  {
+   "source": "http://mouse.owl#MA_0002317",
+   "choice": "http://human.owl#NCI_C53161",
+   "right": true,
+   "reason": "The source class 'hyoglossus' and candidate [1] 'Hyoglossus Muscle' refer to the same anatomical entity, with the candidate simply adding the redundant descriptor 'Muscle'."
+  },
+  {
+   "source": "http://mouse.owl#MA_0002321",
+   "choice": "http://human.owl#NCI_C32764",
+   "right": true,
+   "reason": "The source class 'iliopsoas' refers to the muscle formed by the iliacus and psoas major, which is exactly represented by 'Iliopsoas Muscle' in the target ontology."
+  },
+  {
+   "source": "http://mouse.owl#MA_0002324",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'intercostales' (intercostal muscle) is a general term for the group of muscles, whereas the candidates are either specific subtypes (internal/external) or different structures (fascia/iliocostal)."
+  },
+  {
+   "source": "http://mouse.owl#MA_0002343",
+   "choice": "http://human.owl#NCI_C13074",
+   "right": true,
+   "reason": "The source class 'masseter' and candidate [1] 'Masseter Muscle' refer to the same anatomical entity, with 'Masseter Muscle' being the full name and 'Masticatory Muscle' being a synonym group."
+  },
+  {
+   "source": "http://mouse.owl#MA_0002347",
+   "choice": "http://human.owl#NCI_C33191",
+   "right": true,
+   "reason": "The source class 'obturator externus' refers to a specific muscle, which is exactly represented by 'Obturator Externus Muscle' in the target ontology."
+  },
+  {
+   "source": "http://mouse.owl#MA_0002399",
+   "choice": "http://human.owl#NCI_C33812",
+   "right": true,
+   "reason": "The source class 'triceps brachii' refers to a specific muscle, and 'Triceps' is a common synonym/shorthand for the same entity in anatomical contexts, whereas the other options are different muscles."
+  },
+  {
+   "source": "http://mouse.owl#MA_0002425",
+   "choice": "http://human.owl#NCI_C53076",
+   "right": true,
+   "reason": "The source class 'tibialis muscle' is a general term, while the candidates are either specific muscles (caudalis/cranialis), related anatomical structures (nerve/artery), or a synonym that lacks the specific anatomical context provided in the source, but since 'Tibialis' is listed with the synonym 'Tibialis Muscle', it is the only candidate representing the same entity."
+  },
+  {
+   "source": "http://mouse.owl#MA_0002431",
+   "choice": "http://human.owl#NCI_C12378",
+   "right": true,
+   "reason": "The source class 'digestive system' is explicitly listed as a synonym for the target class 'Gastrointestinal System', and both represent the same organ system."
+  },
+  {
+   "source": "http://mouse.owl#MA_0002452",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'eye sebaceous gland' refers to a specific type of sebaceous gland located in the eye area, whereas candidate [1] is specifically the gland of the eyelash (Gland of Zeis), which is a narrower subtype, and candidate [2] is a much broader concept."
+  },
+  {
+   "source": "http://mouse.owl#MA_0002484",
+   "choice": "http://human.owl#NCI_C12668",
+   "right": true,
+   "reason": "The source class 'eye anterior segment' and candidate [1] 'Anterior Eye Segment' refer to the same anatomical entity, differing only in word order."
+  },
+  {
+   "source": "http://mouse.owl#MA_0002491",
+   "choice": "http://human.owl#NCI_C12336",
+   "right": true,
+   "reason": "The source class 'urinary bladder neck' and candidate [1] 'Bladder Neck' refer to the same anatomical structure, as 'urinary' is a redundant qualifier given the context of the bladder."
+  },
+  {
+   "source": "http://mouse.owl#MA_0002505",
+   "choice": "http://human.owl#NCI_C13401",
+   "right": true,
+   "reason": "The source class 'mammary gland fluid/secretion' is exactly represented by 'Breast Fluid or Secretion' in the target ontology, as evidenced by the identical synonyms provided."
+  },
+  {
+   "source": "http://mouse.owl#MA_0002511",
+   "choice": "http://human.owl#NCI_C52556",
+   "right": true,
+   "reason": "The source class 'ovary follicle fluid' and candidate [1] 'Ovarian Follicle Fluid' refer to the same biological substance, with only minor differences in word order and terminology."
+  },
+  {
+   "source": "http://mouse.owl#MA_0002516",
+   "choice": "http://human.owl#NCI_C13270",
+   "right": true,
+   "reason": "The source class 'pancreas secretion' is a general term, whereas candidate [2] and [3] are specific subtypes (exocrine and endocrine), and candidate [1] is the only one that matches the general concept without adding a specific functional qualifier."
+  },
+  {
+   "source": "http://mouse.owl#MA_0002521",
+   "choice": "http://human.owl#NCI_C13713",
+   "right": true,
+   "reason": "The source class 'male reproductive system fluid/secretion' is exactly equivalent to 'Male Genital System Fluid or Secretion' as 'Genital System' and 'Reproductive System' are used synonymously in this context, and the synonyms confirm the identity."
+  },
+  {
+   "source": "http://mouse.owl#MA_0002559",
+   "choice": "http://human.owl#NCI_C12258",
+   "right": true,
+   "reason": "The source class 'stomach body' (gastric corpus) refers to the specific anatomical region of the stomach, which is exactly represented by 'Body of Stomach'."
+  },
+  {
+   "source": "http://mouse.owl#MA_0002585",
+   "choice": null,
+   "right": false,
+   "reason": "The source class 'efferent arteriole' is a specific type of renal vessel, while the candidates are either too broad (Arteriole), too specific (Arteriole Endothelium), or refer to different anatomical structures (Lymph Node Efferent Vessel, Renal Afferent Vessel, or a broader Renal Efferent Vessel)."
+  },
+  {
+   "source": "http://mouse.owl#MA_0002666",
+   "choice": "http://human.owl#NCI_C38670",
+   "right": true,
+   "reason": "The source class specifies the 'left' hepatic duct, and only candidate [1] matches both the anatomical part (hilar portion) and the specific side (left)."
+  },
+  {
+   "source": "http://mouse.owl#MA_0002669",
+   "choice": "http://human.owl#NCI_C32255",
+   "right": true,
+   "reason": "The source class 'intralobular bile duct' is synonymous with 'Canal of Hering', and the candidate [1] matches this name and its structural context (part of Hepatic Lobule)."
+  },
+  {
+   "source": "http://mouse.owl#MA_0002673",
+   "choice": "http://human.owl#NCI_C38515",
+   "right": true,
+   "reason": "The source class 'thymus lymphoid tissue' and candidate [1] 'Thymic Lymphoid Tissue' refer to the same anatomical entity, with the difference being purely linguistic (adjective vs. noun form)."
+  },
+  {
+   "source": "http://mouse.owl#MA_0002685",
+   "choice": "http://human.owl#NCI_C32663",
+   "right": true,
+   "reason": "The source class 'stomach submucosa' is specifically the submucosa of the stomach, which is synonymous with 'Gastric Submucosa'."
+  },
+  {
+   "source": "http://mouse.owl#MA_0002686",
+   "choice": "http://human.owl#NCI_C33568",
+   "right": true,
+   "reason": "The source class 'small intestine mucosa' is exactly equivalent to 'Small Intestinal Mucosa' in the target ontology, as both refer to the same anatomical layer."
+  }
+ ]
+}

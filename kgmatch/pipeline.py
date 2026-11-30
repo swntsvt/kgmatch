@@ -49,8 +49,11 @@ PRESETS = {
         "source": ANATOMY / "source.rdf",
         "target": ANATOMY / "target.rdf",
         "reference": ANATOMY / "reference.rdf",
+        # Chosen on validation Hits@1 after Phase 2 (step 2): BioLORD 0.950, bge-large 0.927.
+        # The first runs used bge-large.
+        "embedding_model": "FremyCompany/BioLORD-2023",
     },
-    # Bio-ML 2022, supervised setting: reference.rdf is the 70% test split and
+    # Bio-ML 2022, semi-supervised setting: reference.rdf is the 70% test split and
     # input.rdf the 30% training split, used here only as the validation split.
     "ncit-doid": {
         "source": BIOML / "ncit-doid" / "source.rdf",
@@ -761,9 +764,9 @@ def parse_args(argv=None) -> argparse.Namespace:
     p.add_argument("--string-rules", choices=STRING_RULES, default="generic",
                    help="anchor string rules (kgmatch.anchors); 'curated' adds the first runs' vertebra "
                         "rewrite, UK-to-US spelling list and 'nos' stopword")
-    p.add_argument("--ignore-rule", choices=sorted(IGNORE_RULES), default="fixed",
+    p.add_argument("--ignore-rule", choices=sorted(IGNORE_RULES), default="neutral",
                    help="wording of the prompts' 'ignore differences of ...' line (phase3_llm.IGNORE_RULES)")
-    p.add_argument("--demos", choices=("none", "own"), default="none",
+    p.add_argument("--demos", choices=("none", "own"), default="own",
                    help="solved examples in the close-call prompt: none, or three of the pair's own "
                         "validation close calls (pick_demos)")
     p.add_argument("--source-name", help="overrides --prompt-text")

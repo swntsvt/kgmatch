@@ -32,8 +32,11 @@ Accuracy is the share of reference source classes whose single predicted
 target is correct.
 
 These runs used the first runs' hand-written per-dataset text and string rules,
-which are now `--prompt-text curated --string-rules curated`. Runs with the generic
-text are pending (the paper plan in [results/ontology_audit/audit.md](results/ontology_audit/audit.md)).
+which are now `--prompt-text curated --string-rules curated`, and bge-large for Anatomy.
+The generic defaults were chosen on validation in step 2
+([results/ontology_step2/step2_results.md](results/ontology_step2/step2_results.md)); they
+have not been run on the test splits yet (the paper plan in
+[results/ontology_audit/audit.md](results/ontology_audit/audit.md)).
 
 On Anatomy and NCIt-DOID each phase improves on the one before. On neoplasms
 it does not:
@@ -370,7 +373,8 @@ imprecise tiers fell either side of it.
   scores only:
   - which anchor tiers to use
   - the encoder (`ncit-doid`: BioLORD 0.944 vs bge-large 0.938 validation
-    Hits@1; `neoplas`: 0.950 vs 0.918)
+    Hits@1; `neoplas`: 0.950 vs 0.918; `anatomy`: 0.950 vs 0.927, checked in step 2;
+    the first Anatomy runs used bge-large)
   - the fusion weight (best Hits@1)
   - the auto-accept region (largest coverage at ≥ 0.99 precision)
   - the auto-reject cut (loses ≤ 1% of recoverable sources)
@@ -406,8 +410,24 @@ imprecise tiers fell either side of it.
   - no tiebreak rules;
   - a system prompt without the word "biomedical".
 
-  Which one the paper uses is chosen on validation (step 2 of the plan in
-  `results/ontology_audit/audit.md`).
+- **Choices made on validation (step 2, 2026-11-30).** The rules were committed before any
+  answer was seen (`results/ontology_step2/step2_rules.md`). Each variant answered the
+  same validation close calls whose source has a reference target: 492 on NCIt-DOID and
+  425 on neoplasms, which decided, and 113 on Anatomy, a check only. Pooled accuracy:
+
+  | Choice | Options (pooled accuracy) | Chosen |
+  |---|---|---|
+  | `--prompt-text` | placeholder 0.850, names 0.859, generic 0.854; curated 0.853 for reference | `placeholder`: within 1 point of the best |
+  | `--ignore-rule` | `fixed` 0.850 (species, spelling, word order, abbreviation, Latin vs English), `neutral` 0.851 (spelling, word order, abbreviation) | `neutral` |
+  | `--demos` | none 0.851, `own` 0.862 (three of the task's own validation close calls) | `own`: more than 1 point better |
+
+  The hand-written text was no better than the placeholder. The examples' gain is split:
+  - neoplasms gains 5.0 points;
+  - NCIt-DOID loses 2.2;
+  - the Anatomy check loses 5.3.
+
+  It comes mostly from fewer "none" answers, which these questions cannot penalise (see
+  `results/ontology_step2/step2_results.md`).
 - **Baselines** share the anchors and resolve 1:1 conflicts with the greedy
   filter (most confident claimant wins) when the filter is on, so the Phase 3
   rows are compared with the strongest matchers that use no LLM.
@@ -767,10 +787,16 @@ ollama serve
 ollama pull gemma4:26b
 ```
 
-Run a preset. By default the prompts use the generic placeholder text and generic
-string rules (see the evaluation protocol). The stored `results/<preset>/` runs used the
-hand-written text: add `--prompt-text curated --string-rules curated` to reproduce them
-from the cache. `anatomy` reads `../kgsemembed/data/d2_anatomy/`; `ncit-doid`
+Run a preset. The defaults are the step 2 choices (see the evaluation protocol):
+- placeholder prompt text;
+- generic string rules;
+- the neutral "ignore" line;
+- three of the pair's own solved examples;
+- BioLORD-2023 for every preset.
+
+The stored `results/<preset>/` runs used the hand-written text. To reproduce them from
+the cache, add `--prompt-text curated --string-rules curated --ignore-rule fixed --demos
+none`, plus `--embedding-model BAAI/bge-large-en-v1.5` for `anatomy`. `anatomy` reads `../kgsemembed/data/d2_anatomy/`; `ncit-doid`
 and `neoplas` read `$KGMATCH_DATA_ROOT/oaei.webdatacommons.org/bio-ml-equiv-supervised/2022/`
 (`ncit-doid/`, `snomed.neoplas-ncit.neoplas/`; default root `~/oaei_track_cache`,
 the same layout as `kgcandgen`'s data root).

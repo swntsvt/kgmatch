@@ -1,0 +1,12 @@
+{
+ "source": {
+  "name": "SNOMED CT",
+  "description": "Clinical terms, diseases, and medical findings",
+  "topic": "clinical terminology"
+ },
+ "target": {
+  "name": "NCI Thesaurus",
+  "description": "Clinical terminology for diseases, neoplasms, and anatomical findings",
+  "topic": "medical terminology"
+ }
+}

@@ -1,0 +1,154 @@
+{
+ "rules": "step2_rules.md",
+ "D4": {
+  "ncit-doid": {
+   "hits_at_1": {
+    "BAAI/bge-large-en-v1.5": 0.9379061371841155,
+    "FremyCompany/BioLORD-2023": 0.9436823104693141
+   },
+   "chosen": "FremyCompany/BioLORD-2023"
+  },
+  "neoplas": {
+   "hits_at_1": {
+    "BAAI/bge-large-en-v1.5": 0.9178794178794178,
+    "FremyCompany/BioLORD-2023": 0.9501039501039501
+   },
+   "chosen": "FremyCompany/BioLORD-2023"
+  },
+  "anatomy": {
+   "hits_at_1": {
+    "BAAI/bge-large-en-v1.5": 0.9273927392739274,
+    "FremyCompany/BioLORD-2023": 0.9504950495049505
+   },
+   "chosen": "FremyCompany/BioLORD-2023"
+  }
+ },
+ "questions": {
+  "ncit-doid": {
+   "n": 492,
+   "demos": [
+    "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C34907",
+    "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C40101",
+    "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4682"
+   ]
+  },
+  "neoplas": {
+   "n": 425,
+   "demos": [
+    "http://snomed.info/id/255021005",
+    "http://snomed.info/id/404039004",
+    "http://snomed.info/id/416769008"
+   ]
+  },
+  "anatomy": {
+   "n": 113,
+   "demos": [
+    "http://mouse.owl#MA_0000899",
+    "http://mouse.owl#MA_0000919",
+    "http://mouse.owl#MA_0001424"
+   ]
+  }
+ },
+ "variants": {
+  "placeholder|fixed|no examples": {
+   "ncit-doid": 0.8638211382113821,
+   "neoplas": 0.8329411764705882,
+   "anatomy": 0.8495575221238938,
+   "pooled": 0.8495092693565977
+  },
+  "names|fixed|no examples": {
+   "ncit-doid": 0.8638211382113821,
+   "neoplas": 0.8541176470588235,
+   "anatomy": 0.8672566371681416,
+   "pooled": 0.8593238822246456
+  },
+  "generic|fixed|no examples": {
+   "ncit-doid": 0.8658536585365854,
+   "neoplas": 0.84,
+   "anatomy": 0.9026548672566371,
+   "pooled": 0.8538713195201745
+  },
+  "curated|fixed|no examples": {
+   "ncit-doid": 0.8414634146341463,
+   "neoplas": 0.8658823529411764,
+   "anatomy": 0.8938053097345132,
+   "pooled": 0.8527808069792803
+  },
+  "placeholder|neutral|no examples": {
+   "ncit-doid": 0.8617886178861789,
+   "neoplas": 0.8376470588235294,
+   "anatomy": 0.8495575221238938,
+   "pooled": 0.8505997818974919
+  },
+  "placeholder|neutral|own examples": {
+   "ncit-doid": 0.8394308943089431,
+   "neoplas": 0.8870588235294118,
+   "anatomy": 0.7964601769911505,
+   "pooled": 0.861504907306434
+  }
+ },
+ "D1": {
+  "chosen": "placeholder",
+  "vs_curated": {
+   "diff": 0.0032715376226826187,
+   "ci": [
+    -0.013113413304252997,
+    0.021810250817884406
+   ]
+  },
+  "pairs": {
+   "names -> placeholder": {
+    "diff": -0.009814612868047967,
+    "ci": [
+     -0.026172300981461286,
+     0.0054525627044711015
+    ]
+   },
+   "generic -> placeholder": {
+    "diff": -0.004362050163576825,
+    "ci": [
+     -0.021810250817884406,
+     0.010905125408942203
+    ]
+   },
+   "generic -> names": {
+    "diff": 0.005452562704471142,
+    "ci": [
+     -0.0076608505997818955,
+     0.019629225736095966
+    ]
+   }
+  },
+  "curated_more_than_3_points_better": false
+ },
+ "D2": {
+  "chosen": "neutral",
+  "neutral_minus_fixed": {
+   "diff": 0.0010905125408942062,
+   "ci": [
+    -0.010905125408942203,
+    0.014176663031624863
+   ]
+  }
+ },
+ "D3": {
+  "chosen": "own",
+  "own_minus_none": {
+   "diff": 0.010905125408942173,
+   "ci": [
+    -0.008724100327153763,
+    0.029443838604143947
+   ]
+  }
+ },
+ "chosen": {
+  "--prompt-text": "placeholder",
+  "--ignore-rule": "neutral",
+  "--demos": "own",
+  "--embedding-model": {
+   "ncit-doid": "FremyCompany/BioLORD-2023",
+   "neoplas": "FremyCompany/BioLORD-2023",
+   "anatomy": "FremyCompany/BioLORD-2023"
+  }
+ }
+}

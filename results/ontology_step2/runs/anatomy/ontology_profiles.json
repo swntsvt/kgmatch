@@ -1,0 +1,12 @@
+{
+ "source": {
+  "name": "Mouse Anatomy Ontology",
+  "description": "Anatomy and physiological structures of the mouse",
+  "topic": "mouse anatomy"
+ },
+ "target": {
+  "name": "Human Anatomy Ontology",
+  "description": "Detailed anatomical structures, cells, and physiological systems of humans",
+  "topic": "human anatomy"
+ }
+}

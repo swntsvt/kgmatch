@@ -1,0 +1,12 @@
+{
+ "source": {
+  "name": "NCI Thesaurus",
+  "description": "Comprehensive collection of biomedical concepts and clinical terminology",
+  "topic": "biomedical terminology"
+ },
+ "target": {
+  "name": "Disease Ontology",
+  "description": "A hierarchical classification of human diseases and disorders",
+  "topic": "human diseases"
+ }
+}

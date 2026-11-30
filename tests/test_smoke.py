@@ -115,7 +115,7 @@ def test_name_from_iris():
 def test_prompt_text_styles_carry_no_dataset_words(tmp_path):
     import pytest
     from kgmatch.onto_text import CURATED, GENERIC_QUALIFIERS, prompt_text
-    from kgmatch.pipeline import parse_args, set_prompt_text
+    from kgmatch.pipeline import PRESETS, parse_args, set_prompt_text
     S = {"http://mouse.owl#MA_1": Entity("http://mouse.owl#MA_1", "eye", parents=["head"])}
     T = {"http://human.owl#NCI_C1": Entity("http://human.owl#NCI_C1", "Eye")}
     words = ("mouse", "anatomy", "disease", "oncology", "cancer", "neoplasm", "snomed", "thesaurus", "biomedical")
@@ -135,6 +135,9 @@ def test_prompt_text_styles_carry_no_dataset_words(tmp_path):
     # the CLI: placeholder text and generic string rules by default; curated rebuilds the first runs' text
     args = parse_args(["--preset", "ncit-doid", "--no-llm", "--out", str(tmp_path)])
     assert (args.prompt_text, args.string_rules, args.tiebreak_rules) == ("placeholder", "generic", None)
+    # step 2's choices (results/ontology_step2): neutral wording, own solved examples, BioLORD everywhere
+    assert (args.ignore_rule, args.demos) == ("neutral", "own")
+    assert {p["embedding_model"] for p in PRESETS.values()} == {"FremyCompany/BioLORD-2023"}
     set_prompt_text(args, S, T, tmp_path, tmp_path)
     assert (args.source_name, args.domain, args.biomedical) == ("the source ontology", None, False)
     args = parse_args(["--preset", "ncit-doid", "--prompt-text", "curated", "--domain", "x", "--out", str(tmp_path)])
