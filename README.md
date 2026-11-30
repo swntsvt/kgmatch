@@ -37,9 +37,27 @@ The generic defaults were chosen on validation in step 2
 ([results/ontology_step2/step2_results.md](results/ontology_step2/step2_results.md)) and
 frozen for the paper in [configs/ontology_paper.json](configs/ontology_paper.json) (tag
 `ontology-paper-v1`; the paper plan is in
-[results/ontology_audit/audit.md](results/ontology_audit/audit.md)). The Bio-ML runs with
-them were started on 2026-11-30 by `scripts/run_ontology_paper.sh` and write to
-`results/ontology_paper/`; Anatomy follows for the appendix.
+[results/ontology_audit/audit.md](results/ontology_audit/audit.md)).
+
+**Frozen runs for the paper (2026-11-30).** The generic settings were run by
+`scripts/run_ontology_paper.sh`, with results in `results/ontology_paper/` and the
+write-up in
+[results/ontology_paper/step3_results.md](results/ontology_paper/step3_results.md).
+Phase 1 + 2 + 3 on the test splits, with 95% bootstrap intervals and the difference from
+the hand-written runs above:
+
+| Task | Metric | Frozen (generic) | Frozen − first |
+|---|---|---:|---:|
+| NCIt-DOID | F1 | 0.925 (0.918–0.932) | −0.003 |
+| | accuracy | 0.903 (0.893–0.914) | −0.006 |
+| | benchmark F1 | 0.920 (0.913–0.927) | −0.004 |
+| Neoplasms | F1 | 0.779 (0.767–0.791) | −0.004 |
+| | accuracy | 0.902 (0.890–0.914) | +0.024 |
+| | benchmark F1 | 0.754 (0.741–0.767) | −0.009 |
+
+The generic text loses at most 0.6 points on NCIt-DOID. On neoplasms the solved examples
+make the LLM answer "none" less often. That helps on reference sources and adds false
+positives on the classes the reference leaves unmapped. Anatomy follows for the appendix.
 
 On Anatomy and NCIt-DOID each phase improves on the one before. On neoplasms
 it does not:
@@ -244,6 +262,8 @@ are scored, and the 30% training mappings count as neither right nor wrong):
 |---|---|---:|---:|---:|
 | **kgmatch** | 2022 | 0.952 | 0.898 | **0.924** |
 | kgmatch, ref. sources only | 2022 | 0.996 | 0.898 | 0.944 |
+| kgmatch, frozen generic settings (paper) | 2022 | 0.951 | 0.891 | 0.920 |
+| kgmatch, frozen generic, ref. sources only | 2022 | 0.996 | 0.891 | 0.941 |
 | Matcha-DL (best in 2022) | 2022 | 0.955 | 0.801 | 0.871 |
 | BERTMap | 2022 | 0.823 | 0.887 | 0.854 |
 | AMD | 2022 | 0.858 | 0.770 | 0.811 |
@@ -273,8 +293,9 @@ How to read this table:
   metrics are not comparable.
 
 In short, kgmatch scores above every official OAEI Bio-ML entry on NCIt-DOID
-(2022 and 2024). It is below MILA's paper result, and level with it when only
-reference sources are scored (0.944 vs 0.947).
+(2022 and 2024), with the hand-written text and with the frozen generic settings (0.920).
+It is below MILA's paper result, and level with it when only reference sources are scored
+(0.944 hand-written and 0.941 generic, against 0.947).
 
 **SNOMED CT → NCIt neoplasms** (Bio-ML, semi-supervised setting):
 
@@ -283,6 +304,8 @@ reference sources are scored (0.944 vs 0.947).
 | **kgmatch, Phase 1 only** | 2022 | 0.853 | 0.781 | **0.815** |
 | kgmatch, Phase 1 + 2 + 3 | 2022 | 0.728 | 0.801 | 0.763 |
 | kgmatch, Phase 1 + 2 + 3, ref. sources only | 2022 | 0.974 | 0.801 | 0.879 |
+| kgmatch, frozen generic settings (paper) | 2022 | 0.696 | 0.824 | 0.754 |
+| kgmatch, frozen generic, ref. sources only | 2022 | 0.976 | 0.824 | 0.893 |
 | Matcha-DL (best in 2022) | 2022 | 0.956 | 0.615 | 0.748 |
 | BERTMap-Lite | 2022 | 0.775 | 0.713 | 0.743 |
 | BERTMap | 2022 | 0.575 | 0.784 | 0.664 |
@@ -292,9 +315,13 @@ reference sources are scored (0.944 vs 0.947).
 | LogMapBio | 2024 | 0.675 | 0.793 | 0.729 |
 | MILA, Llama-3.1-70B (paper) | 2024 data | 0.926 | 0.863 | 0.893 |
 
-Every kgmatch variant beats the official entries. The best kgmatch result
-under the benchmark protocol is Phase 1 alone, and the full pipeline is 0.014
-behind MILA when only reference sources are scored. In the unsupervised
+**How kgmatch compares:**
+- **Hand-written runs:** every variant beats the official entries.
+- **Frozen generic run (0.754):** level with Matcha-DL (0.748), inside its 95% interval
+  (0.741–0.767).
+- **Best kgmatch result under the benchmark protocol:** Phase 1 alone.
+- **Reference sources only:** the hand-written full pipeline is 0.014 behind MILA, and the
+  frozen generic run equals MILA (0.893). In the unsupervised
 setting, the best published F1s on the 2024 data are MILA 0.903, GenOM 0.774
 and LogMapBio 0.771.
 
