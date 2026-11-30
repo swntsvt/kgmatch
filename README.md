@@ -67,6 +67,26 @@ separates the two changes:
 - **The text and "ignore" line.** Replacing the hand-written text costs at most 0.6
   points on either task.
 
+**Error analysis of the frozen runs** ([results/ontology_paper/step4_errors.md](results/ontology_paper/step4_errors.md)):
+- **Where the test misses come from:**
+
+  | Cause | NCIt-DOID: share of misses | Neoplasms: share of misses |
+  |---|---:|---:|
+  | The LLM (mostly "none" with a reference target shown) | 58% | 32% |
+  | Several reference targets per class; kgmatch predicts one | 14% | 58% |
+  | Before the LLM (no candidate, rejected, anchors) | 18% | 10% |
+  | The 1:1 step | 10% | – |
+
+- **Almost all false positives (89% and 92%) are predictions for classes the reference
+  leaves unmapped.** In seeded samples of 30, one reader (Claude) judged 18 of them on
+  neoplasms and 24 on NCIt-DOID to be real equivalences.
+  - On that basis neoplasms precision is about 0.89 (0.86–0.93), not the measured 0.76.
+  - The full pipeline is 0.976 precise on the classes the reference maps.
+  - These verdicts need checking by a person.
+- **21 of 30 sampled "none" answers are over-strict.** The LLM refuses a target that
+  carries the source's name as a synonym but adds a qualifier the term implies ("Fibrous
+  hamartoma" against "Fibrous Hamartoma of Infancy").
+
 On Anatomy and NCIt-DOID each phase improves on the one before. On neoplasms
 it does not:
 - Phase 3 gives the best accuracy and recall but the lowest F1.

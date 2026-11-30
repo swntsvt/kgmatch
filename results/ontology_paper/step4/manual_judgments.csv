@@ -1,0 +1,121 @@
+id,task,cause,source,predicted,reference,verdict,note
+outside_neoplas-01,neoplas,outside_llm,Primary adenocarcinoma of oropharynx,Oropharyngeal Carcinoma,,target broader,carcinoma is broader than adenocarcinoma
+outside_neoplas-02,neoplas,outside_llm,Renal cell carcinoma of kidney except renal pelvis,Malignant Kidney Neoplasm Except Pelvis,,target broader,malignant neoplasm is broader than renal cell carcinoma
+outside_neoplas-03,neoplas,outside_llm,Giant cell glioblastoma of central nervous system,Giant Cell Glioblastoma,,equivalent,glioblastoma is a CNS tumour
+outside_neoplas-04,neoplas,outside_llm,Anaplastic large T-cell systemic malignant lymphoma,Systemic Anaplastic Large Cell Lymphoma,,equivalent,ALCL is a T-cell lymphoma
+outside_neoplas-05,neoplas,outside_llm,Low-grade neuroendocrine neoplasm of corpus uteri,Uterine Corpus Carcinoid Tumor,,target narrower,the target is grade 1 only; low grade covers G1 and G2
+outside_neoplas-06,neoplas,outside_llm,Embryonal neoplasm with multilayered rosettes with C19MC-altered,"Embryonal Tumor with Multilayered Rosettes, C19MC-Altered",,equivalent,
+outside_neoplas-07,neoplas,outside_llm,Primary mucinous cystadenocarcinoma of lung,Lung Colloid Adenocarcinoma,,equivalent,the target's synonym is Lung Mucinous Cystadenocarcinoma
+outside_neoplas-08,neoplas,outside_llm,Fibrosarcoma of connective tissue,Soft Tissue Fibrosarcoma,,equivalent,connective tissue and soft tissue used alike
+outside_neoplas-09,neoplas,outside_llm,Primary squamous cell carcinoma of lip,Lip Squamous Cell Carcinoma,,equivalent,SNOMED's 'primary' qualifier; NCIt's lip SCC is primary
+outside_neoplas-10,neoplas,outside_llm,Follicular non-Hodgkin's lymphoma diffuse follicle center sub-type grade 1,Grade 1 Diffuse Follicular Lymphoma,,equivalent,
+outside_neoplas-11,neoplas,outside_llm,Carcinoma in situ of ureter,Stage 0is Ureter Cancer AJCC v7,,unclear,the target is an AJCC v7 stage class whose synonym equals the source
+outside_neoplas-12,neoplas,outside_llm,Primary malignant neoplasm of spermatic cord,Malignant Spermatic Cord Neoplasm,,target broader,NCIt's malignant neoplasm covers primary and metastatic
+outside_neoplas-13,neoplas,outside_llm,Squamous cell carcinoma of exocrine pancreas,Pancreatic Squamous Cell Carcinoma,,equivalent,pancreatic SCC is exocrine
+outside_neoplas-14,neoplas,outside_llm,Sebaceous epithelioma,Sebaceoma,,equivalent,the target's synonym equals the source
+outside_neoplas-15,neoplas,outside_llm,Primary Kaposi's sarcoma of oral cavity,Oral Cavity Kaposi Sarcoma,,equivalent,
+outside_neoplas-16,neoplas,outside_llm,Mucinous eccrine carcinoma of skin,Primary Cutaneous Mucinous Carcinoma,,equivalent,
+outside_neoplas-17,neoplas,outside_llm,Primary adenocarcinoma of anus,Anal Adenocarcinoma,,equivalent,SNOMED's 'primary' qualifier
+outside_neoplas-18,neoplas,outside_llm,Secondary malignant neoplasm of myocardium,Malignant Myocardial Neoplasm,,target broader,secondary (metastatic) against any malignant neoplasm
+outside_neoplas-19,neoplas,outside_llm,Minimal deviation malignant melanoma,Minimal Deviation Melanoma,,equivalent,
+outside_neoplas-20,neoplas,outside_llm,High grade flat intraepithelial neoplasia of gallbladder,Gallbladder Flat Biliary Intraepithelial Neoplasia,,target broader,high grade only against BilIN of any grade
+outside_neoplas-21,neoplas,outside_llm,Secondary malignant neoplasm of adrenal medulla,Malignant Adrenal Medulla Neoplasm,,target broader,secondary (metastatic) against any malignant neoplasm
+outside_neoplas-22,neoplas,outside_llm,Epithelioid leiomyoma of uterus,Uterine Corpus Epithelioid Leiomyoma,,target narrower,uterine corpus is part of the uterus; near-equivalent
+outside_neoplas-23,neoplas,outside_llm,Non-Hodgkin's lymphoma of nasopharynx,Nasopharyngeal Non-Hodgkin Lymphoma,,equivalent,
+outside_neoplas-24,neoplas,outside_llm,Malignant tumor of labial mucosa,Malignant Buccal Mucosa Neoplasm,,wrong,labial (lip) mucosa is not buccal (cheek) mucosa
+outside_neoplas-25,neoplas,outside_llm,Intraductal micropapillary carcinoma,Breast Micropapillary Ductal Carcinoma In Situ,,equivalent,the target's synonym equals the source
+outside_neoplas-26,neoplas,outside_llm,Myeloid or lymphoid neoplasm with fibroblast growth factor receptor 1 abnormality,Myeloid/Lymphoid Neoplasms with FGFR1 Rearrangement,,equivalent,
+outside_neoplas-27,neoplas,outside_llm,Familial malignant melanoma of skin,Hereditary Melanoma,,equivalent,the target's synonym is Familial Cutaneous Melanoma
+outside_neoplas-28,neoplas,outside_llm,Benign neoplasm of cerebral meninges,Benign Neoplasm of the Meninges,,target broader,cerebral meninges against all meninges
+outside_neoplas-29,neoplas,outside_llm,Malignant tumor of fundus of stomach,Gastric Fundus Carcinoma,,target narrower,carcinoma is narrower than malignant tumour
+outside_neoplas-30,neoplas,outside_llm,Squamous cell papilloma of oral cavity,Oral Squamous Cell Papilloma,,equivalent,
+outside_ncit-01,ncit-doid,outside_llm,Benign Soft Tissue Neoplasm,connective tissue benign neoplasm,,equivalent,DOID synonym soft tissue benign neoplasm
+outside_ncit-02,ncit-doid,outside_llm,Extrahepatic Bile Duct Neoplasm,biliary tract neoplasm,,equivalent,DOID synonym extrahepatic bile duct neoplasm (its label is broader)
+outside_ncit-03,ncit-doid,outside_llm,Generalized Arterial Calcification of Infancy 1,arterial calcification of infancy,,target broader,GACI type 1 against GACI in general
+outside_ncit-04,ncit-doid,outside_llm,Vulvar Neoplasm,vulva cancer,,equivalent,DOID synonym vulvar neoplasm (its label says cancer)
+outside_ncit-05,ncit-doid,outside_anchor,Astrocytoma,astrocytoma,,equivalent,
+outside_ncit-06,ncit-doid,outside_llm,Extrahepatic Bile Duct Squamous Cell Carcinoma,squamous cell bile duct carcinoma,,equivalent,
+outside_ncit-07,ncit-doid,outside_llm,Ectopic ACTH Secretion Syndrome,ectopic Cushing syndrome,,equivalent,DOID synonym Cushing syndrome due to ectopic ACTH secretion
+outside_ncit-08,ncit-doid,outside_anchor,Cribriform Carcinoma,cribriform carcinoma,,target narrower,DOID places it under breast carcinoma; NCIt's is any site
+outside_ncit-09,ncit-doid,outside_anchor,Parietal Lobe Neoplasm,parietal lobe neoplasm,,equivalent,
+outside_ncit-10,ncit-doid,outside_llm,Ovarian Seromucinous Carcinoma,ovary mixed epithelial carcinoma,,equivalent,NCIt synonym Mixed Epithelial Carcinoma of Ovary
+outside_ncit-11,ncit-doid,outside_llm,TSH-Producing Pituitary Gland Adenoma,TSH producing pituitary tumor,,equivalent,"tumor against adenoma, under DOID's functioning pituitary adenoma"
+outside_ncit-12,ncit-doid,outside_llm,T Acute Lymphoblastic Leukemia,acute T cell leukemia,,equivalent,NCIt synonym Acute T Cell Leukemia
+outside_ncit-13,ncit-doid,outside_llm,Prolactin-Producing Pituitary Gland Carcinoma,prolactin producing pituitary tumor,,equivalent,DOID synonym equals the source
+outside_ncit-14,ncit-doid,outside_llm,Infective Arthritis,septic arthritis,,equivalent,
+outside_ncit-15,ncit-doid,outside_llm,Schistosoma Mansoni Infection,intestinal schistosomiasis,,equivalent,DOID synonym Schistosoma mansoni infectious disease
+outside_ncit-16,ncit-doid,outside_llm,Mucolipidosis Type IV,gangliosidosis,,unclear,DOID's gangliosidosis carries the synonym mucolipidosis type IV
+outside_ncit-17,ncit-doid,outside_anchor,Factor V Deficiency,factor V deficiency,,equivalent,
+outside_ncit-18,ncit-doid,outside_anchor,Sleep Disorder,sleep disorder,,equivalent,
+outside_ncit-19,ncit-doid,outside_llm,ACTH-Producing Pituitary Gland Adenoma,ACTH-secreting pituitary adenoma,,equivalent,
+outside_ncit-20,ncit-doid,outside_anchor,Sensorineural Hearing Loss,sensorineural hearing loss,,equivalent,
+outside_ncit-21,ncit-doid,outside_anchor,Lymphangioleiomyomatosis,lymphangioleiomyomatosis,,equivalent,
+outside_ncit-22,ncit-doid,outside_llm,Encephalocele,parietal foramina,,wrong,encephalocele is not parietal foramina; a shared 'cranium bifidum' synonym
+outside_ncit-23,ncit-doid,outside_anchor,Simpson-Golabi-Behmel Syndrome,Simpson-Golabi-Behmel syndrome,,equivalent,
+outside_ncit-24,ncit-doid,outside_llm,Inner Ear Neoplasm,inner ear cancer,,target narrower,cancer (malignant) against any neoplasm
+outside_ncit-25,ncit-doid,outside_anchor,Temporal Lobe Neoplasm,temporal lobe neoplasm,,equivalent,
+outside_ncit-26,ncit-doid,outside_llm,Growth Hormone-Producing Pituitary Gland Neoplasm,hormone producing pituitary cancer,,equivalent,DOID synonym growth hormone producing pituitary tumor
+outside_ncit-27,ncit-doid,outside_llm,Oral Cavity Carcinoma,oral cavity cancer,,target broader,cancer against carcinoma
+outside_ncit-28,ncit-doid,outside_llm,Benign Cecum Neoplasm,cecal benign neoplasm,,equivalent,
+outside_ncit-29,ncit-doid,outside_llm,Desmoplastic Melanoma,malignant spindle cell melanoma,,equivalent,DOID synonym desmoplastic melanoma
+outside_ncit-30,ncit-doid,outside_llm,Fallopian Tube Neoplasm,fallopian tube cancer,,equivalent,DOID synonym fallopian tube neoplasm
+wrong-01,neoplas,llm_other,MYH-associated polyposis,MUTYH-Associated Polyposis,Familial Adenomatous Polyposis,reference doubtful,MUTYH-associated polyposis is not familial adenomatous polyposis
+wrong-02,neoplas,anchor_wrong,"Granulosa cell tumor, adult type",Adult Type Granulosa Cell Tumor,Granulosa Cell Tumor,both defensible,SNOMED lists 'Granulosa cell tumor' as a synonym; kgmatch took the adult type
+wrong-03,ncit-doid,anchor_wrong,Type II Achondrogenesis,achondrogenesis type II,"acromesomelic dysplasia, Grebe type",reference doubtful,achondrogenesis type II is not Grebe acromesomelic dysplasia
+wrong-04,neoplas,llm_other,"Acute leukemia, morphology, including blast cell OR undifferentiated leukemia",Acute Undifferentiated Leukemia,Acute Leukemia,kgmatch wrong,the reference's Acute Leukemia fits the source's synonym
+wrong-05,neoplas,anchor_wrong,Interdigitating dendritic cell sarcoma,Interdigitating Dendritic Cell Sarcoma,Reticulosarcoma,reference doubtful,kgmatch's target has the same name; reticulosarcoma is another entity
+wrong-06,neoplas,llm_other,"Papillary carcinoma, follicular variant",Follicular Variant Thyroid Gland Papillary Carcinoma,Thyroid Gland Papillary and Follicular Carcinoma,both defensible,the source's synonyms cover both the variant and the combined class
+wrong-07,neoplas,anchor_wrong,Malignant teratoma,Malignant Teratoma,Immature Teratoma,both defensible,malignant teratoma and immature teratoma share an ICD-O code
+wrong-08,neoplas,llm_other,Precursor T-cell lymphoblastic leukemia,T Lymphoblastic Leukemia/Lymphoma,Pre T-ALL | Mature T-ALL | T Acute Lymphoblastic Leukemia,kgmatch wrong,picked the combined leukemia/lymphoma class over T-ALL
+wrong-09,neoplas,anchor_wrong,Metastatic neuroblastoma,Metastatic Neuroblastoma,Stage 4 Neuroblastoma,both defensible,metastatic against stage 4 neuroblastoma; kgmatch's has the same name
+wrong-10,neoplas,llm_other,Lymphomatous meningitis,Meningeal Lymphoma,Metastatic Malignant Neoplasm in the Leptomeninges,reference doubtful,kgmatch's target has the synonym Lymphomatous Meningitis
+wrong-11,neoplas,llm_other,Carcinoma in situ of vulva,Stage 0 Vulvar Cancer AJCC v7,Stage 0 Vulvar Cancer AJCC v6 | Vulvar Intraepithelial Neoplasia,both defensible,AJCC v7 against v6 stage 0 class
+wrong-12,neoplas,accept_wrong,Neoplasm of pineal gland,Pineal Region Neoplasm,Pineal Parenchymal Cell Neoplasm,kgmatch wrong,the reference target has the synonym Neoplasm of Pineal Gland
+wrong-13,neoplas,llm_shortlist,Malignant lymphoma - mixed small and large cell,Diffuse Mixed Cell Lymphoma,Lymphosarcoma | Lymphoma,reference doubtful,kgmatch's mixed-cell lymphoma fits better than lymphosarcoma or lymphoma
+wrong-14,neoplas,llm_other,"Myofibroblastic tumor, peribronchial",Lung Inflammatory Myofibroblastic Tumor,Congenital Peribronchial Myofibroblastic Tumor,both defensible,both targets carry a synonym equal to a source name
+wrong-15,neoplas,llm_other,"Ossifying fibroma, calcified structure",Ossifying Fibroma,Cemento-Ossifying Fibroma,both defensible,"the source's synonym is Ossifying fibroma, kgmatch's target"
+wrong-16,neoplas,llm_shortlist,Null cell pituitary adenoma,Null Cell Pituitary Gland Adenoma,Non-Functioning Pituitary Gland Neoplasm | Non-Functioning Pituitary Gland Adenoma,reference doubtful,kgmatch's target is the null cell adenoma; the reference is broader
+wrong-17,neoplas,anchor_wrong,Mantle cell lymphoma,Mantle Cell Lymphoma,Multifocal Lymphomatous Polyposis,reference doubtful,the reference follows an odd SNOMED synonym (lymphomatous polyposis)
+wrong-18,ncit-doid,llm_other,Epidemic Louse-Borne Typhus,typhus,epidemic typhus,kgmatch wrong,epidemic typhus is the specific class; DOID's typhus carries its synonym
+wrong-19,neoplas,llm_other,Neoplasm of endocrine pancreas,Pancreatic Neuroendocrine Tumor,Pancreatic Neuroendocrine Neoplasm,kgmatch wrong,NCIt's neuroendocrine tumor is a subset of neuroendocrine neoplasm
+wrong-20,neoplas,llm_shortlist,Secondary malignant neoplasm of ovary,Metastatic Malignant Neoplasm in the Ovary,Krukenberg Tumor,reference doubtful,kgmatch's metastatic class matches the label; Krukenberg is a subtype
+wrong-21,ncit-doid,llm_other,Ovarian Serous Surface Papillary Adenocarcinoma,papillary serous adenocarcinoma,ovary papillary carcinoma,both defensible,each target drops a different part of the source
+wrong-22,neoplas,llm_other,Cervical intraepithelial neoplasia grade 1,Cervical Squamous Intraepithelial Neoplasia 1,Low Grade Cervical Intraepithelial Neoplasia,reference doubtful,kgmatch's CIN 1 is the exact class; the reference is low-grade CIN
+wrong-23,neoplas,llm_other,Neoplastic disease of uncertain behavior,"Neoplasm, Uncertain Whether Benign or Malignant",Neoplasm of Uncertain Malignant Potential,both defensible,uncertain behaviour against uncertain malignant potential
+wrong-24,neoplas,llm_other,Atypical mole syndrome,Familial Atypical Mole Melanoma Syndrome,Dysplastic Nevus Syndrome,kgmatch wrong,the reference target has the synonym Atypical Mole Syndrome
+wrong-25,neoplas,accept_wrong,Amelanotic malignant melanoma of skin,Amelanotic Melanoma,Amelanotic Cutaneous Melanoma,kgmatch wrong,auto-accepted the broader amelanotic melanoma over the cutaneous one
+wrong-26,ncit-doid,llm_other,Cervical Carcinoma,cervical cancer,cervix carcinoma,kgmatch wrong,cervix carcinoma is the exact class; cervical cancer is broader
+wrong-27,neoplas,llm_shortlist,High grade endometrial stromal sarcoma,Uterine Corpus High Grade Endometrial Stromal Sarcoma,Uterine Corpus Undifferentiated Sarcoma,reference doubtful,kgmatch's high-grade ESS is the same name; undifferentiated sarcoma differs
+wrong-28,neoplas,llm_shortlist,Islet cell neoplasm,Pancreatic Neuroendocrine Tumor,Pancreatic Neuroendocrine Neoplasm,kgmatch wrong,islet cell neoplasm is the broader neuroendocrine neoplasm
+wrong-29,ncit-doid,llm_other,Sex Cord-Stromal Tumor,sex cord-stromal neoplasm,sex cord-gonadal stromal tumor,both defensible,DOID has two near-identical sex cord-stromal classes
+wrong-30,neoplas,llm_shortlist,"Basal cell carcinoma, nodular",Skin Nodular Basal Cell Carcinoma,Skin Micronodular Basal Cell Carcinoma,reference doubtful,nodular is not micronodular basal cell carcinoma
+none-01,neoplas,llm_none,Malignant tumor of Islets of Langerhans,,Pancreatic Neuroendocrine Carcinoma,LLM too strict,the target's synonyms include Islet Cell Cancer
+none-02,neoplas,llm_none,Eccrine mixed tumor of skin,,Benign Mixed Tumor of the Skin,both defensible,the target covers eccrine and apocrine mixed tumours
+none-03,ncit-doid,llm_none,Infectious Disorder,,disease by infectious agent,LLM too strict,DOID synonym infectious disease
+none-04,ncit-doid,llm_none,Functioning Pituitary Gland Neoplasm,,hormone producing pituitary cancer,both defensible,DOID's label says cancer; NCIt's class is any functioning neoplasm
+none-05,neoplas,llm_none,Transient abnormal myelopoiesis,,Transient Abnormal Myelopoiesis Associated with Down Syndrome,LLM too strict,the target's synonym equals the source; TAM occurs with Down syndrome
+none-06,neoplas,llm_none,Dermoid tumor,,Dermoid Cyst,LLM too strict,the target's synonym is Dermoid
+none-07,neoplas,llm_none,Fibrous hamartoma,,Fibrous Hamartoma of Infancy,LLM too strict,the target's synonym is Fibrous Hamartoma
+none-08,ncit-doid,llm_none,Hepatobiliary Neoplasm,,hepatobiliary benign neoplasm,reference doubtful,the reference target is the benign subset
+none-09,neoplas,llm_none,Anogenital verrucous carcinoma of Buschke-Löwenstein,,Giant Condyloma,LLM too strict,the target's synonym is Buschke-Lowenstein Tumor
+none-10,neoplas,llm_none,"Alpha heavy chain disease, enteric form",,Alpha Heavy Chain Disease,both defensible,the target's synonym IPSID is the enteric form
+none-11,ncit-doid,llm_none,Ethmoid Sinus Primary Ectopic Meningioma,,ethmoid sinus ectopic meningioma,LLM too strict,an ectopic meningioma is primary
+none-12,neoplas,llm_none,Philadelphia chromosome negative chronic myelogenous leukemia,,"Philadelphia Chromosome Negative, BCR-ABL1 Positive Chronic Myelogenous Leukemia",both defensible,the target adds BCR-ABL1 positive; its synonym is Ph Negative CML
+none-13,ncit-doid,llm_none,Malignant Pineal Region Neoplasm,,pineal gland cancer,LLM too strict,DOID synonym tumor of the pineal region
+none-14,ncit-doid,llm_none,Cerebrovascular Ischemia,,brain ischemia,LLM too strict,near-identical terms
+none-15,ncit-doid,llm_none,Acrocephalosyndactyly,,acrocephalosyndactylia,LLM too strict,a spelling variant
+none-16,ncit-doid,llm_none,Pituitary Gland Acidophil Adenoma,,acidophil adenoma,LLM too strict,the source's synonym is Acidophil Adenoma
+none-17,neoplas,llm_none,Lethal midline granuloma,,Nasal Cavity and Paranasal Sinus Lethal Midline Granuloma,LLM too strict,lethal midline granuloma is by definition sinonasal
+none-18,ncit-doid,llm_none,Uterine Polyp,,polyp of corpus uteri,both defensible,uterine polyp against polyp of the corpus
+none-19,ncit-doid,llm_none,Refractory Malignant Testicular Germ Cell Tumor,,testis refractory cancer,LLM too strict,the source's synonym is Refractory Testicular Cancer
+none-20,ncit-doid,llm_none,Basilar Artery Syndrome,,basilar artery insufficiency,both defensible,syndrome against insufficiency
+none-21,ncit-doid,llm_none,Pituitary Gland Basophil Adenoma,,basophil adenoma,LLM too strict,the source's synonym is Basophilic Adenoma
+none-22,ncit-doid,llm_none,"Chronic Kidney Disease, Stage 5",,end stage renal failure,LLM too strict,ESRD and end stage renal failure
+none-23,neoplas,llm_none,Monodermal teratoma,,Ovarian Monodermal Teratoma,LLM too strict,the target's synonym equals the source
+none-24,neoplas,llm_none,Monomorphic adenoma,,Salivary Gland Monomorphic Adenoma,LLM too strict,monomorphic adenoma is a salivary gland term
+none-25,ncit-doid,llm_none,Intestinal Disaccharidase Deficiency and Disaccharide Malabsorption,,intestinal disaccharidase deficiency,both defensible,the source adds malabsorption
+none-26,neoplas,llm_none,Benign fibroadenoma,,Breast Fibroadenoma,LLM too strict,the target's synonym is Fibroadenoma
+none-27,neoplas,llm_none,Water-clear cell adenoma,,Parathyroid Gland Water-Clear Cell Adenoma,LLM too strict,the target's synonym equals the source
+none-28,ncit-doid,llm_none,Sexual and Gender Identity Disorders,,sexual disorder,reference doubtful,sexual disorder does not cover gender identity disorders
+none-29,ncit-doid,llm_none,Malignant External Ear Neoplasm,,external ear cancer,LLM too strict,external ear cancer
+none-30,neoplas,llm_none,Transient abnormal myelopoiesis,,Transient Abnormal Myelopoiesis Associated with Down Syndrome,LLM too strict,the target's synonym equals the source (a second SNOMED class)

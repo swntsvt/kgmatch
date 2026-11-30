@@ -1,0 +1,52 @@
+{
+ "ncit-doid": {
+  "predicted": 3038,
+  "for_mapped_classes": 2943,
+  "for_unmapped_classes": 95,
+  "unmapped_share": 0.031270572745227126,
+  "precision_measured": 0.9647794601711652,
+  "precision_on_mapped": 0.9959225280326198,
+  "sample": {
+   "n": 30,
+   "equivalent": 24,
+   "rate": 0.8,
+   "ci": [
+    0.6269395261897257,
+    0.9049502189759876
+   ],
+   "broader_or_narrower": 4
+  },
+  "precision_estimated": {
+   "value": 0.9897959183673469,
+   "ci": [
+    0.9843842182317393,
+    0.9930777718244631
+   ]
+  }
+ },
+ "neoplas": {
+  "predicted": 2943,
+  "for_mapped_classes": 2300,
+  "for_unmapped_classes": 643,
+  "unmapped_share": 0.21848453958545702,
+  "precision_measured": 0.7628270472307169,
+  "precision_on_mapped": 0.9760869565217392,
+  "sample": {
+   "n": 30,
+   "equivalent": 18,
+   "rate": 0.6,
+   "ci": [
+    0.42320052498273836,
+    0.754096056739166
+   ],
+   "broader_or_narrower": 10
+  },
+  "precision_estimated": {
+   "value": 0.8939177709819912,
+   "ci": [
+    0.8552898190838942,
+    0.9275853769905823
+   ]
+  }
+ }
+}

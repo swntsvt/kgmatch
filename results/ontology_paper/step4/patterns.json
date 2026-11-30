@@ -1,0 +1,220 @@
+{
+ "ncit-doid": {
+  "outside_anchor": {
+   "n": 34,
+   "pattern": {
+    "same name": 31,
+    "partial overlap": 2,
+    "extra words": 1
+   },
+   "hierarchy": {},
+   "target_claimed": 8
+  },
+  "one_to_one": {
+   "n": 36,
+   "pattern": {
+    "same name": 12,
+    "partial overlap": 11,
+    "extra words": 13
+   },
+   "hierarchy": {},
+   "target_claimed": 0
+  },
+  "llm_none": {
+   "n": 171,
+   "pattern": {
+    "partial overlap": 69,
+    "extra words": 54,
+    "same name": 39,
+    "no shared word": 9
+   },
+   "hierarchy": {},
+   "target_claimed": 0
+  },
+  "outside_llm": {
+   "n": 60,
+   "pattern": {
+    "same name": 37,
+    "partial overlap": 16,
+    "extra words": 7
+   },
+   "hierarchy": {},
+   "target_claimed": 18
+  },
+  "rejected": {
+   "n": 38,
+   "pattern": {
+    "partial overlap": 22,
+    "extra words": 6,
+    "same name": 2,
+    "no shared word": 8
+   },
+   "hierarchy": {},
+   "target_claimed": 0
+  },
+  "llm_shortlist": {
+   "n": 25,
+   "pattern": {
+    "partial overlap": 12,
+    "no shared word": 13
+   },
+   "hierarchy": {},
+   "target_claimed": 0
+  },
+  "no_candidate": {
+   "n": 25,
+   "pattern": {
+    "no shared word": 16,
+    "partial overlap": 9
+   },
+   "hierarchy": {},
+   "target_claimed": 0
+  },
+  "llm_other": {
+   "n": 16,
+   "pattern": {
+    "same name": 8,
+    "partial overlap": 4,
+    "extra words": 4
+   },
+   "hierarchy": {
+    "broader": 6,
+    "narrower": 2,
+    "not related": 1
+   },
+   "target_claimed": 0
+  },
+  "anchor_wrong": {
+   "n": 3,
+   "pattern": {
+    "same name": 3
+   },
+   "hierarchy": {
+    "broader": 1,
+    "not related": 2
+   },
+   "target_claimed": 0
+  },
+  "outside_accept": {
+   "n": 1,
+   "pattern": {
+    "same name": 1
+   },
+   "hierarchy": {},
+   "target_claimed": 1
+  }
+ },
+ "neoplas": {
+  "outside_llm": {
+   "n": 628,
+   "pattern": {
+    "extra words": 344,
+    "partial overlap": 185,
+    "same name": 97,
+    "no shared word": 2
+   },
+   "hierarchy": {},
+   "target_claimed": 199
+  },
+  "llm_none": {
+   "n": 127,
+   "pattern": {
+    "extra words": 42,
+    "same name": 71,
+    "partial overlap": 11,
+    "no shared word": 3
+   },
+   "hierarchy": {},
+   "target_claimed": 0
+  },
+  "anchor_wrong": {
+   "n": 13,
+   "pattern": {
+    "same name": 12,
+    "partial overlap": 1
+   },
+   "hierarchy": {
+    "not related": 9,
+    "broader": 3,
+    "narrower": 1
+   },
+   "target_claimed": 0
+  },
+  "rejected": {
+   "n": 30,
+   "pattern": {
+    "extra words": 13,
+    "partial overlap": 17
+   },
+   "hierarchy": {},
+   "target_claimed": 0
+  },
+  "llm_shortlist": {
+   "n": 31,
+   "pattern": {
+    "extra words": 13,
+    "partial overlap": 15,
+    "no shared word": 1,
+    "same name": 2
+   },
+   "hierarchy": {
+    "not related": 10,
+    "broader": 1
+   },
+   "target_claimed": 0
+  },
+  "llm_other": {
+   "n": 27,
+   "pattern": {
+    "partial overlap": 5,
+    "extra words": 10,
+    "same name": 12
+   },
+   "hierarchy": {
+    "not related": 25,
+    "broader": 2
+   },
+   "target_claimed": 0
+  },
+  "no_candidate": {
+   "n": 11,
+   "pattern": {
+    "partial overlap": 10,
+    "no shared word": 1
+   },
+   "hierarchy": {},
+   "target_claimed": 0
+  },
+  "accept_wrong": {
+   "n": 4,
+   "pattern": {
+    "extra words": 1,
+    "same name": 2,
+    "partial overlap": 1
+   },
+   "hierarchy": {
+    "not related": 3,
+    "broader": 1
+   },
+   "target_claimed": 0
+  },
+  "outside_anchor": {
+   "n": 13,
+   "pattern": {
+    "extra words": 4,
+    "same name": 4,
+    "partial overlap": 5
+   },
+   "hierarchy": {},
+   "target_claimed": 5
+  },
+  "outside_accept": {
+   "n": 2,
+   "pattern": {
+    "same name": 2
+   },
+   "hierarchy": {},
+   "target_claimed": 0
+  }
+ }
+}
