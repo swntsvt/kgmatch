@@ -573,6 +573,8 @@ Wiki pages, F1 on each pair's test split:
   reference questions).
 - **The "anchor check off" column was computed after the runs** from the saved answers. It
   is not part of the frozen method.
+- **Reporting decision:** the paper reports these frozen runs as they are, with the split
+  run as the headline. The post-hoc figures appear only as labelled ablations.
 
 ### First run (hand-written prompt text, 2026-11-29)
 

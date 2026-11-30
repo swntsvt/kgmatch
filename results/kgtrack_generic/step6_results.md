@@ -83,3 +83,12 @@ under 10% of anchors would change" would give Marvel off and the others on:
 
 This rule was found by looking at test results, so it can only be reported as post hoc or
 tested on new data. The anchor check's value is small either way (+0.003 in the split run).
+
+## Reporting decision (2026-11-30)
+
+The paper reports the frozen runs as they are:
+- **The split run is the headline** (0.911).
+- **The held-out run is reported at 0.862,** with the anchor-gate failure above as error
+  analysis.
+- **The "anchor check off" figure and the re-point-share rule appear only as post-hoc
+  ablations,** clearly labelled. The method is not revised and rerun on the same test data.
