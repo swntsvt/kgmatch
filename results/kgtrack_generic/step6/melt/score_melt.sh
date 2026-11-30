@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # Score the frozen runs (and the first run) with MELT 3.3's evaluator, offline: MELT and its
-# dependencies are read from the local Maven cache (~/.m2), nothing is downloaded. The alignments
-# are scored from XML-escaped copies (escape_alignments.py; kgmatch writes "&" unescaped).
+# dependencies are read from the local Maven cache (~/.m2), nothing is downloaded.
 #   results/kgtrack_generic/step6/melt/score_melt.sh   -> melt_scores.csv next to this script
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -13,11 +12,8 @@ CP=$(for a in de/uni-mannheim/informatik/dws/melt/{matching-eval,matching-data,m
        com/googlecode/cqengine/cqengine com/googlecode/concurrent-trees/concurrent-trees \
        org/slf4j/slf4j-api org/slf4j/slf4j-simple org/apache/commons/{commons-text,commons-csv,commons-lang3}; do jar "$a"; done | paste -sd: -)
 BUILD="$HERE/build"; mkdir -p "$BUILD"
-PY="${KGMATCH_PYTHON:-$KGM/../kgcandgen/venv/bin/python}"
-"$PY" "$HERE/escape_alignments.py" "$BUILD/alignments" split="$KGM/results/kgtrack_generic" \
-  held-out="$KGM/results/kgtrack_generic/other-pairs" first-run="$KGM/results/kgtrack"
 javac -d "$BUILD" -cp "$CP" "$HERE/ScoreKgTrack.java"
 java -cp "$BUILD:$CP" ScoreKgTrack "$REFS" \
-  split="$BUILD/alignments/split" held-out="$BUILD/alignments/held-out" \
-  first-run="$BUILD/alignments/first-run" > "$HERE/melt_scores.csv"
+  split="$KGM/results/kgtrack_generic" held-out="$KGM/results/kgtrack_generic/other-pairs" \
+  first-run="$KGM/results/kgtrack" > "$HERE/melt_scores.csv"
 echo "wrote $HERE/melt_scores.csv"

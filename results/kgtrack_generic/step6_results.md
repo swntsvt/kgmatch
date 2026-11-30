@@ -122,8 +122,16 @@ Notes:
 - **Classes are a little worse with the names text than with the hand-written text.**
   Across the two Star Trek pairs' 27 reference classes, 2 fewer are right and 2 more are
   wrong.
-- **Bug found:** kgmatch's `write_alignment` (`ontology.py`) puts URIs into `rdf:resource`
-  attributes unescaped. The Marvel and memoryalpha-memorybeta files therefore are not
-  well-formed XML: 7–12 page titles contain "&". Our own scores are unaffected, because
-  they come from memory, not from the files. The scorer reads copies escaped by
-  `step6/melt/escape_alignments.py`. A fix in kgmatch is pending approval.
+- **Bug found and fixed (2026-11-30, user approved):** kgmatch's `write_alignment`
+  (`ontology.py`) put URIs into `rdf:resource` attributes unescaped. The Marvel and
+  memoryalpha-memorybeta files therefore were not well-formed XML: 7–12 page titles
+  contain "&".
+  - **The fix:** the writer now XML-escapes URIs, and a new test checks the round trip.
+  - **The saved files:** `step6/rewrite_alignments.py` rewrote the six affected files in
+    place: those two pairs in the split, held-out and first runs. It changed nothing else,
+    and the ontology-track files needed no change.
+  - **The scores:** the rewritten files are byte-identical to the escaped copies MELT first
+    scored, and MELT now reads them directly. Our own scores were never affected, because
+    they come from memory, not from the files.
+  - **The frozen tag:** the fix is serialisation only and changes no match or score, so
+    `kgtrack-paper-v1` still identifies the method.

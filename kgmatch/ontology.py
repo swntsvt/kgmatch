@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 import xml.etree.ElementTree as ET
+from xml.sax.saxutils import escape
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -176,11 +177,15 @@ def load_reference(path: str | Path) -> dict[str, set[str]]:
 
 
 def write_alignment(pairs: list[tuple[str, str, float]], path: str | Path) -> None:
-    """Write ``(source, target, confidence)`` triples as an OAEI alignment RDF file."""
+    """Write ``(source, target, confidence)`` triples as an OAEI alignment RDF file.
+
+    URIs are XML-escaped: page titles such as "Blood_&_Honor" keep a literal "&" in their URI.
+    """
+    quote = {'"': "&quot;"}
     cells = "\n".join(
         "<map>\n\t<Cell>\n"
-        f'\t\t<entity1 rdf:resource="{s}"/>\n'
-        f'\t\t<entity2 rdf:resource="{t}"/>\n'
+        f'\t\t<entity1 rdf:resource="{escape(s, quote)}"/>\n'
+        f'\t\t<entity2 rdf:resource="{escape(t, quote)}"/>\n'
         f'\t\t<measure rdf:datatype="xsd:float">{score:.4f}</measure>\n'
         "\t\t<relation>=</relation>\n"
         "\t</Cell>\n</map>"

@@ -577,9 +577,9 @@ Wiki pages, F1 on each pair's test split:
   run as the headline. The post-hoc figures appear only as labelled ablations.
 - **Official scoring:** MELT 3.3's evaluator gives exactly these F1 scores, to six decimals,
   for every pair and kind in all three runs.
-  - **Known bug:** `alignment.rdf` writes URIs unescaped, so the Marvel and
-    memoryalpha-memorybeta files are not well-formed XML ("&" in 7–12 page titles). The
-    scorer reads escaped copies.
+  - **Fixed bug:** `write_alignment` used to write URIs unescaped, which made the Marvel
+    and memoryalpha-memorybeta files malformed XML ("&" in 7–12 page titles). It now
+    escapes them (2026-11-30), and the saved files were rewritten to match.
 
 ### First run (hand-written prompt text, 2026-11-29)
 

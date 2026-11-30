@@ -2,7 +2,7 @@
 
 from kgmatch import evaluation as ev
 from kgmatch.anchors import anchor_candidates, canonical, combine
-from kgmatch.ontology import Entity, load_ontology, load_reference, normalise
+from kgmatch.ontology import Entity, load_ontology, load_reference, normalise, write_alignment
 from kgmatch.phase1_candidates import generate_candidates
 from kgmatch.phase2_embeddings import Scored, fuse, verbalise
 from kgmatch.phase3_llm import SYSTEM_PROMPT, Tiebreak, _parse, build_prompt, build_tiebreak_prompt
@@ -49,6 +49,18 @@ def test_load_reference(tmp_path):
     path = tmp_path / "ref.rdf"
     path.write_text(ALIGNMENT)
     assert load_reference(path) == {"http://ex.org/a#Eye": {"http://ex.org/b#E"}}
+
+
+def test_write_alignment_escapes_uris(tmp_path):
+    """URIs with XML special characters round-trip and the file stays well-formed XML."""
+    import xml.dom.minidom
+    src = "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Blood_&_Honor"
+    odd = 'http://ex.org/b#A<B>"C"'
+    path = tmp_path / "alignment.rdf"
+    write_alignment([(src, odd, 1.0), ("http://ex.org/a#Eye", "http://ex.org/b#E", 0.5)], path)
+    xml.dom.minidom.parse(str(path))
+    assert load_reference(path) == {src: {odd}, "http://ex.org/a#Eye": {"http://ex.org/b#E"}}
+    assert "Blood_&amp;_Honor" in path.read_text()
 
 
 def test_normalise():
