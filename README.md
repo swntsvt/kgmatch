@@ -31,6 +31,10 @@ Three datasets are wired in as presets:
 Accuracy is the share of reference source classes whose single predicted
 target is correct.
 
+These runs used the first runs' hand-written per-dataset text and string rules,
+which are now `--prompt-text curated --string-rules curated`. Runs with the generic
+text are pending (the paper plan in [results/ontology_audit/audit.md](results/ontology_audit/audit.md)).
+
 On Anatomy and NCIt-DOID each phase improves on the one before. On neoplasms
 it does not:
 - Phase 3 gives the best accuracy and recall but the lowest F1.
@@ -338,7 +342,7 @@ filter applies at all is tuned per dataset (see below); on neoplasms it is off.
 | Tier | Rule |
 |---|---|
 | exact label | normalised labels equal; the target is the only one with that label |
-| label variant | labels equal after dropping stopwords and possessives, singularising, UK→US spelling, roman→arabic numerals, sorting tokens, and "cervical vertebra 4" → "C4 vertebra"; unique on both sides |
+| label variant | labels equal after dropping stopwords and possessives, singularising, roman→arabic numerals and sorting tokens. With `--string-rules curated` (the first runs) also UK→US spelling (28 hand-collected words), "nos" as a stopword, and "cervical vertebra 4" → "C4 vertebra"; unique on both sides |
 | exact synonym | a label or *exact* synonym equal (oboInOwl `hasExactSynonym`, SKOS labels, NCIt `P90`/`P108`, FMA `synonym`); unique on both sides |
 | synonym variant | the same after the variant rules; unique on both sides |
 
@@ -387,6 +391,23 @@ imprecise tiers fell either side of it.
     pairs from 14 right and 7 wrong to 15 and 5. The greedy filter gets 13 and 11.
 
   The LLM never sees gold data.
+- **Prompt text (2026-11-30).** The hand-written per-dataset text above is now
+  `--prompt-text curated`, kept for ablation; it rebuilds the stored runs byte for byte. The
+  hand-written string rules are `--string-rules curated`. The generic options are:
+
+  | `--prompt-text` | Ontology names | Domain in the system prompt |
+  |---|---|---|
+  | `placeholder` (default) | "the source ontology" / "the target ontology" | none |
+  | `names` | read from the class IRIs (`MA`, `NCI`, `Thesaurus`, `DOID`, `snomed`) | none |
+  | `generic` | the LLM's name and description of each ontology, from 40 sampled classes (`ontology_profiles.json`) | the LLM's topic |
+
+  All three also use:
+  - one fixed list of qualifier examples, the same for every dataset;
+  - no tiebreak rules;
+  - a system prompt without the word "biomedical".
+
+  Which one the paper uses is chosen on validation (step 2 of the plan in
+  `results/ontology_audit/audit.md`).
 - **Baselines** share the anchors and resolve 1:1 conflicts with the greedy
   filter (most confident claimant wins) when the filter is on, so the Phase 3
   rows are compared with the strongest matchers that use no LLM.
@@ -746,7 +767,10 @@ ollama serve
 ollama pull gemma4:26b
 ```
 
-Run a preset. `anatomy` reads `../kgsemembed/data/d2_anatomy/`; `ncit-doid`
+Run a preset. By default the prompts use the generic placeholder text and generic
+string rules (see the evaluation protocol). The stored `results/<preset>/` runs used the
+hand-written text: add `--prompt-text curated --string-rules curated` to reproduce them
+from the cache. `anatomy` reads `../kgsemembed/data/d2_anatomy/`; `ncit-doid`
 and `neoplas` read `$KGMATCH_DATA_ROOT/oaei.webdatacommons.org/bio-ml-equiv-supervised/2022/`
 (`ncit-doid/`, `snomed.neoplas-ncit.neoplas/`; default root `~/oaei_track_cache`,
 the same layout as `kgcandgen`'s data root).
@@ -778,7 +802,8 @@ venv/bin/python -m kgmatch --source a.owl --target b.owl --reference ref.rdf --v
 
 Useful options: `--k1` / `--k2` (candidate and shortlist sizes), `--embedding-model`,
 `--llm-model` (any local Ollama model), `--anchor-precision`, `--target-precision`,
-`--qualifiers`, `--llm-rule` and `--tiebreak-rule` (prompt wording), `--no-tiebreak`
+`--prompt-text`, `--string-rules`, and `--source-name`, `--target-name`, `--domain`,
+`--qualifiers`, `--llm-rule` and `--tiebreak-rule` (prompt wording, overriding `--prompt-text`), `--no-tiebreak`
 (greedy 1:1 filter instead of the LLM), `--seed`. Embeddings and LLM
 answers are cached under `.cache/`, so a re-run with the same settings takes about
 a minute. Tests: `venv/bin/python -m pytest tests -q`.
@@ -799,7 +824,8 @@ a minute. Tests: `venv/bin/python -m pytest tests -q`.
 | File | Role |
 |---|---|
 | `kgmatch/ontology.py` | OWL loading (labels, exact and related synonyms, is-a, part-of), OAEI alignment read/write |
-| `kgmatch/anchors.py` | the four anchor tiers and the variant normaliser |
+| `kgmatch/anchors.py` | the four anchor tiers and the variant normaliser (generic or curated string rules) |
+| `kgmatch/onto_text.py` | prompt text for the ontology pipeline: placeholder, IRI names, LLM-described, and the first runs' curated text |
 | `kgmatch/phase1_candidates.py` | char n-gram candidates |
 | `kgmatch/phase2_embeddings.py` | verbalisation, cached encoder, score fusion |
 | `kgmatch/phase3_llm.py` | close-call and tiebreak prompts, Ollama client with on-disk answer cache |

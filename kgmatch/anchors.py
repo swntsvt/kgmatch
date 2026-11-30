@@ -14,6 +14,13 @@ but 21-35% on the SNOMED pairs, and exact synonyms the reverse.
 Edit-distance anchors are deliberately absent: within 8% of the string length
 they were 10-77% precise on every dataset measured, because one character
 often matters (C4/C5, type 1/type 2, drug salts).
+
+``rules`` picks the string rules of :func:`canonical`:
+
+    curated  the first runs' rules: also rewrites "cervical vertebra 4" to "C4 vertebra"
+             (an Anatomy-only rule), maps 28 hand-collected UK spellings to US ones and
+             drops "nos" as a stopword. The default, so the frozen KG track is unchanged.
+    generic  without those three; the ontology pipeline's default (--string-rules)
 """
 
 from __future__ import annotations
@@ -24,6 +31,7 @@ from collections.abc import Callable
 from kgmatch.ontology import Entity, normalise
 
 TIERS = ("exact label", "label variant", "exact synonym", "synonym variant")
+STRING_RULES = ("curated", "generic")
 
 _SPELLING = {
     "grey": "gray", "tumour": "tumor", "tumours": "tumors", "oesophagus": "esophagus",
@@ -49,13 +57,18 @@ def _singular(token: str) -> str:
     return token
 
 
-def canonical(name: str) -> str:
+def canonical(name: str, rules: str = "curated") -> str:
     """Order- and inflection-free key: drops stopwords and possessives, singularises,
-    maps UK to US spelling and roman to arabic numerals, sorts the tokens."""
+    maps roman to arabic numerals, sorts the tokens. The ``curated`` rules also rewrite
+    vertebrae, map UK to US spelling and drop "nos" (see the module docstring)."""
     text = normalise(re.sub(r"'s\b", "", name))
-    text = _VERTEBRA.sub(lambda m: f"{m.group(1)[0]}{m.group(2)} vertebra", text)
-    tokens = [_ROMAN.get(t, _SPELLING.get(t, t)) for t in text.split()]
-    return " ".join(sorted(_singular(t) for t in tokens if t not in _STOPWORDS))
+    curated = rules == "curated"
+    if curated:
+        text = _VERTEBRA.sub(lambda m: f"{m.group(1)[0]}{m.group(2)} vertebra", text)
+    spelling = _SPELLING if curated else {}
+    stopwords = _STOPWORDS if curated else _STOPWORDS - {"nos"}
+    tokens = [_ROMAN.get(t, spelling.get(t, t)) for t in text.split()]
+    return " ".join(sorted(_singular(t) for t in tokens if t not in stopwords))
 
 
 def _match(sources: dict[str, Entity], targets: dict[str, Entity],
@@ -82,13 +95,16 @@ def _match(sources: dict[str, Entity], targets: dict[str, Entity],
     return matches
 
 
-def anchor_candidates(sources: dict[str, Entity], targets: dict[str, Entity]) -> dict[str, dict[str, str]]:
+def anchor_candidates(sources: dict[str, Entity], targets: dict[str, Entity],
+                      rules: str = "curated") -> dict[str, dict[str, str]]:
     """Every tier's matches, computed independently: ``{tier: {source: target}}``."""
+    def key(name):
+        return canonical(name, rules)
     return {
         "exact label": _match(sources, targets, lambda e: [e.label], normalise, mutual=False),
-        "label variant": _match(sources, targets, lambda e: [e.label], canonical, mutual=True),
+        "label variant": _match(sources, targets, lambda e: [e.label], key, mutual=True),
         "exact synonym": _match(sources, targets, lambda e: e.exact_names, normalise, mutual=True),
-        "synonym variant": _match(sources, targets, lambda e: e.exact_names, canonical, mutual=True),
+        "synonym variant": _match(sources, targets, lambda e: e.exact_names, key, mutual=True),
     }
 
 

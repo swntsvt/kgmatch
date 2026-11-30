@@ -27,7 +27,9 @@ from pathlib import Path
 import numpy as np
 
 from kgmatch import evaluation as ev
-from kgmatch.anchors import TIERS, anchor_candidates, combine
+from kgmatch.anchors import STRING_RULES, TIERS, anchor_candidates, combine
+from kgmatch.kg_llm import PROFILE_SCHEMA, OllamaClient, parse_profile
+from kgmatch.onto_text import PROFILE_SYSTEM, PROMPT_TEXT, name_from_iris, profile_prompt, prompt_text
 from kgmatch.ontology import load_ontology, load_reference, write_alignment
 from kgmatch.phase1_candidates import Candidates, generate_candidates
 from kgmatch.phase2_embeddings import DEFAULT_MODEL as EMBEDDING_MODEL
@@ -40,15 +42,13 @@ ANATOMY = PROJECT.parent / "kgsemembed" / "data" / "d2_anatomy"
 # Same layout as kgcandgen's data_root: <root>/oaei.webdatacommons.org/<track>/...
 DATA_ROOT = Path(os.environ.get("KGMATCH_DATA_ROOT", Path.home() / "oaei_track_cache"))
 BIOML = DATA_ROOT / "oaei.webdatacommons.org" / "bio-ml-equiv-supervised" / "2022"
+# Data paths and the validation-chosen encoder. The hand-written prompt text of the first
+# runs lives in onto_text.CURATED (--prompt-text curated).
 PRESETS = {
     "anatomy": {
         "source": ANATOMY / "source.rdf",
         "target": ANATOMY / "target.rdf",
         "reference": ANATOMY / "reference.rdf",
-        "source_name": "the Adult Mouse Anatomy ontology (MA)",
-        "target_name": "the NCI Thesaurus anatomy branch (human)",
-        "domain": "anatomy",
-        "qualifiers": "location, side, layer, number, tissue type",
     },
     # Bio-ML 2022, supervised setting: reference.rdf is the 70% test split and
     # input.rdf the 30% training split, used here only as the validation split.
@@ -57,27 +57,14 @@ PRESETS = {
         "target": BIOML / "ncit-doid" / "target.rdf",
         "reference": BIOML / "ncit-doid" / "reference.rdf",
         "validation_reference": BIOML / "ncit-doid" / "input.rdf",
-        "source_name": "the NCI Thesaurus (NCIt), disease branch",
-        "target_name": "the Human Disease Ontology (DOID)",
-        "domain": "human diseases",
-        "qualifiers": "subtype, stage, grade, location, age of onset, cause",
         # Chosen on validation Hits@1 after Phase 2: BioLORD 0.944, bge-large 0.938.
         "embedding_model": "FremyCompany/BioLORD-2023",
-        # Tiebreak prompt only; on the validation conflicts it took the LLM-judged
-        # pairs from 14 right / 7 wrong to 15 / 5 (greedy filter: 13 / 11).
-        "tiebreak_rules": ("Cancer means any malignant neoplasm; carcinoma, sarcoma, lymphoma "
-                           "and melanoma are narrower kinds of cancer.",),
     },
     "neoplas": {
         "source": BIOML / "snomed.neoplas-ncit.neoplas" / "source.rdf",
         "target": BIOML / "snomed.neoplas-ncit.neoplas" / "target.rdf",
         "reference": BIOML / "snomed.neoplas-ncit.neoplas" / "reference.rdf",
         "validation_reference": BIOML / "snomed.neoplas-ncit.neoplas" / "input.rdf",
-        "source_name": "SNOMED CT, neoplasm branch",
-        "target_name": "the NCI Thesaurus (NCIt), neoplasm branch",
-        "domain": "oncology",
-        "qualifiers": "benign, malignant or in situ behaviour, primary or metastatic, histology, "
-                      "location, side, age group",
         # Chosen on validation Hits@1 after Phase 2: BioLORD 0.950, bge-large 0.918.
         "embedding_model": "FremyCompany/BioLORD-2023",
     },
@@ -308,6 +295,31 @@ def route(source: str, cands: list[Scored], anchors: dict, th: Thresholds) -> st
 # --------------------------------------------------------------------------- pipeline
 
 
+def set_prompt_text(args: argparse.Namespace, sources, targets, cache_dir: Path, out_dir: Path) -> None:
+    """Fill the prompt text from --prompt-text (onto_text); text given on the command line wins.
+
+    The ``generic`` style asks the LLM to name each ontology from a sample of its classes; the
+    answers are cached and written to <out>/ontology_profiles.json. Without the LLM there is
+    no prompt, so ``generic`` records the placeholder text instead."""
+    style, profiles = args.prompt_text, None
+    if style == "generic" and args.no_llm:
+        style = "placeholder"
+    if style == "generic":
+        client = OllamaClient(args.llm_model, host=args.ollama_host, workers=args.llm_workers,
+                              cache_path=cache_dir / f"llm_onto_profiles_{args.llm_model.replace(':', '_')}.jsonl")
+        client.check()
+        profiles = {}
+        for side, entities in (("source", sources), ("target", targets)):
+            raw = client.ask(PROFILE_SYSTEM, profile_prompt(entities), PROFILE_SCHEMA)
+            profiles[side] = parse_profile(raw, name_from_iris(entities))
+        (out_dir / "ontology_profiles.json").write_text(json.dumps(profiles, indent=1))
+    text = prompt_text(style, None if args.custom else args.preset, sources, targets, profiles)
+    for key in ("source_name", "target_name", "domain", "qualifiers", "tiebreak_rules"):
+        if getattr(args, key) is None:
+            setattr(args, key, text[key])
+    args.biomedical = text["biomedical"]
+
+
 def run(args: argparse.Namespace) -> dict:
     out_dir, cache_dir = Path(args.out), Path(args.cache_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -331,11 +343,14 @@ def run(args: argparse.Namespace) -> dict:
     timings["load"] = time.perf_counter() - tick
     print(f"Loaded {len(sources)} source and {len(targets)} target classes, "
           f"{sum(map(len, gold.values()))} reference pairs; split {len(val)} val / {len(test)} test")
+    set_prompt_text(args, sources, targets, cache_dir, out_dir)
+    print(f"Prompt text ({args.prompt_text}): {args.source_name} → {args.target_name}; "
+          f"domain {args.domain!r}; qualifiers {args.qualifiers!r}; string rules {args.string_rules}")
 
     # Phase 1 --------------------------------------------------------------
     tick = time.perf_counter()
     phase1 = generate_candidates(sources, targets, top_k=args.k1)
-    tier_matches = anchor_candidates(sources, targets)
+    tier_matches = anchor_candidates(sources, targets, rules=args.string_rules)
     timings["phase1"] = time.perf_counter() - tick
 
     # Phase 2 --------------------------------------------------------------
@@ -364,7 +379,8 @@ def run(args: argparse.Namespace) -> dict:
                             cache_path=cache_dir / f"llm_{args.llm_model.replace(':', '_')}.jsonl",
                             source_name=args.source_name, target_name=args.target_name,
                             domain=args.domain, qualifiers=args.qualifiers,
-                            extra_rules=args.llm_rules, tiebreak_rules=args.tiebreak_rules)
+                            extra_rules=args.llm_rules, tiebreak_rules=args.tiebreak_rules,
+                            biomedical=args.biomedical)
         judge.check()
         jobs = [(sources[s], shortlist[s]) for s in sorted(sources) if routes[s] == "llm"]
         decisions = judge.decide_all(jobs, targets)
@@ -706,10 +722,17 @@ def parse_args(argv=None) -> argparse.Namespace:
     p.add_argument("--validation-reference",
                    help="separate reference used only for tuning (e.g. Bio-ML input.rdf); "
                         "without it a seeded --val-fraction of the source classes is held out")
-    p.add_argument("--source-name")
-    p.add_argument("--target-name")
-    p.add_argument("--domain", help="subject named in the LLM's system prompt")
-    p.add_argument("--qualifiers", help="examples of qualifiers that make a candidate broader or narrower")
+    p.add_argument("--prompt-text", choices=PROMPT_TEXT, default="placeholder",
+                   help="how the prompts name the ontologies, the domain and the qualifier examples "
+                        "(kgmatch.onto_text); 'curated' is the first runs' hand-written text, for ablation")
+    p.add_argument("--string-rules", choices=STRING_RULES, default="generic",
+                   help="anchor string rules (kgmatch.anchors); 'curated' adds the first runs' vertebra "
+                        "rewrite, UK-to-US spelling list and 'nos' stopword")
+    p.add_argument("--source-name", help="overrides --prompt-text")
+    p.add_argument("--target-name", help="overrides --prompt-text")
+    p.add_argument("--domain", help="subject named in the LLM's system prompt (overrides --prompt-text)")
+    p.add_argument("--qualifiers", help="examples of qualifiers that make a candidate broader or narrower "
+                                        "(overrides --prompt-text)")
     p.add_argument("--llm-rule", action="append", dest="llm_rules",
                    help="extra rule line for the LLM prompt (repeatable)")
     p.add_argument("--tiebreak-rule", action="append", dest="tiebreak_rules",
@@ -741,13 +764,10 @@ def parse_args(argv=None) -> argparse.Namespace:
         for key, value in PRESETS[args.preset].items():
             if getattr(args, key) is None:
                 setattr(args, key, tuple(value) if isinstance(value, tuple) else str(value))
+    args.custom = custom
     args.llm_rules = tuple(args.llm_rules or ())
-    args.tiebreak_rules = tuple(args.tiebreak_rules or ())
+    args.tiebreak_rules = tuple(args.tiebreak_rules) if args.tiebreak_rules else None  # None: from --prompt-text
     args.embedding_model = args.embedding_model or EMBEDDING_MODEL
-    args.source_name = args.source_name or "the source ontology"
-    args.target_name = args.target_name or "the target ontology"
-    args.domain = args.domain or "the subject of both ontologies"
-    args.qualifiers = args.qualifiers or "location, side, part, number, subtype"
     args.out = args.out or str(PROJECT / "results" / ("custom" if custom else args.preset))
     return args
 

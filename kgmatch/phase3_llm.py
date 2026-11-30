@@ -31,6 +31,17 @@ SYSTEM_PROMPT = (
     "broader, narrower, neighbouring or merely related concept is not a match."
 )
 
+
+
+def system_prompt(domain: str | None, biomedical: bool = True) -> str:
+    """The judge's system prompt. With a domain and ``biomedical`` it is exactly
+    ``SYSTEM_PROMPT.format(domain=domain)``, the first runs' text."""
+    field = "biomedical ontology alignment" if biomedical else "ontology alignment"
+    expert = f"an expert in {domain} and {field}" if domain else f"an expert in {field}"
+    return (f"You are {expert}. You decide whether classes from two ontologies denote the same entity. "
+            "Be strict: a broader, narrower, neighbouring or merely related concept is not a match.")
+
+
 ANSWER_SCHEMA = {
     "type": "object",
     "properties": {
@@ -124,13 +135,14 @@ class OllamaJudge:
                  cache_path: str | Path | None = None, workers: int = 4,
                  source_name: str = "the source ontology",
                  target_name: str = "the target ontology", timeout: float = 300,
-                 num_ctx: int = 4096, domain: str = "anatomy",
+                 num_ctx: int = 4096, domain: str | None = "anatomy",
                  qualifiers: str = "location, side, layer, number, tissue type",
-                 extra_rules: tuple[str, ...] = (), tiebreak_rules: tuple[str, ...] = ()) -> None:
+                 extra_rules: tuple[str, ...] = (), tiebreak_rules: tuple[str, ...] = (),
+                 biomedical: bool = True) -> None:
         self.model, self.host, self.workers, self.timeout = model, host.rstrip("/"), workers, timeout
         self.num_ctx, self.qualifiers, self.extra_rules = num_ctx, qualifiers, tuple(extra_rules)
         self.tiebreak_rules = tuple(tiebreak_rules)  # extra rules for the tiebreak prompt only
-        self.system_prompt = SYSTEM_PROMPT.format(domain=domain)
+        self.system_prompt = system_prompt(domain, biomedical)
         self.source_name, self.target_name = source_name, target_name
         self.cache_path = Path(cache_path) if cache_path else None
         self._cache: dict[str, str] = {}

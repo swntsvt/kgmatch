@@ -85,6 +85,64 @@ def test_canonical_variants():
     assert canonical("C4 vertebra") != canonical("C5 vertebra")
 
 
+def test_generic_string_rules_drop_the_hand_written_ones():
+    # curated (the default, used by the frozen KG track) keeps the first runs' rules
+    assert canonical("cervical vertebra 4", "generic") != canonical("C4 Vertebra", "generic")
+    assert canonical("Grey Matter", "generic") != canonical("gray matter", "generic")
+    assert canonical("Carcinoma NOS", "generic") == "carcinoma nos"  # "nos" is kept as a word
+    assert canonical("Carcinoma NOS") == "carcinoma"
+    # the generic, non-lexicon parts stay
+    assert canonical("Carcinoma of the Lung", "generic") == canonical("lung carcinomas", "generic")
+    assert canonical("Type II Diabetes Mellitus", "generic") == canonical("diabetes mellitus type 2", "generic")
+
+
+def test_system_prompt_matches_the_first_runs_and_has_a_generic_form():
+    from kgmatch.phase3_llm import system_prompt
+    assert system_prompt("anatomy") == SYSTEM_PROMPT.format(domain="anatomy")
+    generic = system_prompt(None, biomedical=False)
+    assert generic.startswith("You are an expert in ontology alignment.") and "biomedical" not in generic
+
+
+def test_name_from_iris():
+    from kgmatch.onto_text import name_from_iris
+    assert name_from_iris(["http://mouse.owl#MA_0000001", "http://mouse.owl#MA_0000002"]) == "MA"
+    assert name_from_iris(["http://human.owl#NCI_C12219"]) == "NCI"
+    assert name_from_iris(["http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C100051"]) == "Thesaurus"
+    assert name_from_iris(["http://purl.obolibrary.org/obo/DOID_0001816"]) == "DOID"
+    assert name_from_iris(["http://snomed.info/id/1003406009"]) == "snomed"
+
+
+def test_prompt_text_styles_carry_no_dataset_words(tmp_path):
+    import pytest
+    from kgmatch.onto_text import CURATED, GENERIC_QUALIFIERS, prompt_text
+    from kgmatch.pipeline import parse_args, set_prompt_text
+    S = {"http://mouse.owl#MA_1": Entity("http://mouse.owl#MA_1", "eye", parents=["head"])}
+    T = {"http://human.owl#NCI_C1": Entity("http://human.owl#NCI_C1", "Eye")}
+    words = ("mouse", "anatomy", "disease", "oncology", "cancer", "neoplasm", "snomed", "thesaurus", "biomedical")
+    profiles = {"source": {"name": "Gadget Catalogue", "description": "parts of gadgets", "topic": "gadgets"},
+                "target": {"name": "Widget List", "description": "", "topic": "gadgets"}}
+    for style in ("placeholder", "names", "generic"):
+        text = prompt_text(style, "anatomy", S, T, profiles)
+        assert text["qualifiers"] == GENERIC_QUALIFIERS and text["tiebreak_rules"] == () and not text["biomedical"]
+        flat = " ".join(str(v) for k, v in text.items() if k != "qualifiers").lower()
+        assert not any(w in flat for w in words), (style, flat)
+    assert prompt_text("names", None, S, T)["source_name"] == "the MA ontology"
+    g = prompt_text("generic", None, S, T, profiles)
+    assert g["source_name"] == "the Gadget Catalogue (parts of gadgets)" and g["domain"] == "gadgets"
+    assert prompt_text("curated", "ncit-doid", S, T) == {**CURATED["ncit-doid"], "biomedical": True}
+    with pytest.raises(ValueError):
+        prompt_text("curated", None, S, T)
+    # the CLI: placeholder text and generic string rules by default; curated rebuilds the first runs' text
+    args = parse_args(["--preset", "ncit-doid", "--no-llm", "--out", str(tmp_path)])
+    assert (args.prompt_text, args.string_rules, args.tiebreak_rules) == ("placeholder", "generic", None)
+    set_prompt_text(args, S, T, tmp_path, tmp_path)
+    assert (args.source_name, args.domain, args.biomedical) == ("the source ontology", None, False)
+    args = parse_args(["--preset", "ncit-doid", "--prompt-text", "curated", "--domain", "x", "--out", str(tmp_path)])
+    set_prompt_text(args, S, T, tmp_path, tmp_path)
+    assert args.domain == "x" and args.tiebreak_rules == CURATED["ncit-doid"]["tiebreak_rules"]
+    assert args.source_name == CURATED["ncit-doid"]["source_name"] and args.biomedical
+
+
 def test_anchor_tiers_and_combine():
     sources = {"s1": Entity("s1", "heart"), "s2": Entity("s2", "lung carcinomas"),
                "s3": Entity("s3", "liver", exact_synonyms=["hepar"]),
