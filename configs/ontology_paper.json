@@ -46,6 +46,14 @@
    "args": ["--preset", "anatomy", "--out", "results/ontology_paper/anatomy"],
    "role": "appendix (step 5 of the plan; not run by default)",
    "close_calls": {"all": 1345, "validation": 274, "test": 1071, "new_llm_calls": 1232, "cached_from_step2": 113}
+  },
+  "ncit-doid-no-demos": {
+   "args": ["--preset", "ncit-doid", "--demos", "none", "--out", "results/ontology_paper/ablation_no_demos/ncit-doid"],
+   "role": "labelled ablation, added after the frozen runs (2026-11-30): the frozen settings without solved examples; --demos none overrides common_args"
+  },
+  "neoplas-no-demos": {
+   "args": ["--preset", "neoplas", "--demos", "none", "--out", "results/ontology_paper/ablation_no_demos/neoplas"],
+   "role": "labelled ablation, added after the frozen runs (2026-11-30): the frozen settings without solved examples; --demos none overrides common_args"
   }
  },
  "decisions": [
