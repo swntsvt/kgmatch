@@ -34,9 +34,12 @@ target is correct.
 These runs used the first runs' hand-written per-dataset text and string rules,
 which are now `--prompt-text curated --string-rules curated`, and bge-large for Anatomy.
 The generic defaults were chosen on validation in step 2
-([results/ontology_step2/step2_results.md](results/ontology_step2/step2_results.md)); they
-have not been run on the test splits yet (the paper plan in
-[results/ontology_audit/audit.md](results/ontology_audit/audit.md)).
+([results/ontology_step2/step2_results.md](results/ontology_step2/step2_results.md)) and
+frozen for the paper in [configs/ontology_paper.json](configs/ontology_paper.json) (tag
+`ontology-paper-v1`; the paper plan is in
+[results/ontology_audit/audit.md](results/ontology_audit/audit.md)). The Bio-ML runs with
+them were started on 2026-11-30 by `scripts/run_ontology_paper.sh` and write to
+`results/ontology_paper/`; Anatomy follows for the appendix.
 
 On Anatomy and NCIt-DOID each phase improves on the one before. On neoplasms
 it does not:

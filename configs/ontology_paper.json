@@ -1,0 +1,60 @@
+{
+ "name": "ontology-paper",
+ "frozen_on": "2026-11-30",
+ "about": "Frozen settings for the journal paper's ontology runs: the two Bio-ML tasks (the second evaluation) and Anatomy (the appendix). scripts/run_ontology_paper.sh reads the arguments from this file. Every value below was chosen on validation (Bio-ML training mappings; Anatomy's 20% split) before the final runs.",
+ "results": "results/ontology_paper",
+ "default_runs": ["ncit-doid", "neoplas"],
+ "data": {
+  "bio-ml": "Bio-ML 2022, equivalence matching, semi-supervised setting: $KGMATCH_DATA_ROOT/oaei.webdatacommons.org/bio-ml-equiv-supervised/2022/ (default KGMATCH_DATA_ROOT: ~/oaei_track_cache)",
+  "bio-ml_split": "validation = the sources of the training mappings (input.rdf) plus the same share of the unmatched sources, seeded; test = the rest, scored against reference.rdf",
+  "anatomy": "OAEI Anatomy (MA - NCI anatomy): ../kgsemembed/data/d2_anatomy/; an unsupervised track, so its use of 20% of the reference for validation is marked in the appendix",
+  "anatomy_split": "20% of the source classes for validation, 80% for test, seeded",
+  "split_seed": 13
+ },
+ "models": {
+  "llm": "gemma4:26b (local build gemma4:26b-a4b-it-q4_K_M, Q4_K_M)",
+  "llm_digest": "5571076f3d70050487b26b341705799e0ab29b808164f90d20d4cf84f699d251",
+  "llm_server": "Ollama 0.40.16 with OLLAMA_NUM_PARALLEL=4 and OLLAMA_KEEP_ALIVE=-1",
+  "decoding": "structured output (JSON schema), temperature 0, seed 0, num_ctx 4096",
+  "embedding": "FremyCompany/BioLORD-2023 for every preset (kgmatch.pipeline.PRESETS)"
+ },
+ "fixed_in_code": {
+  "phase1_candidates_k1": 20,
+  "shortlist_k2": 5,
+  "anchor_tier_gate": "validation precision >= 0.97 on at least 10 validation matches, tiers judged in order",
+  "auto_accept": "largest region with validation precision >= 0.99 and at least 20 sources",
+  "auto_reject": "loses at most 1% of the recoverable validation sources",
+  "qualifier_examples": "location, side, part, number, subtype",
+  "solved_examples": "3 validation close calls with a reference target: answer 1, a lower answer, none (pick_demos, seed 13)",
+  "tiebreak": "an anchor keeps its target; otherwise the LLM picks among the claimants, dropping all when it answers none; 1:1 only when validation F1 is higher with it"
+ },
+ "common_args": ["--llm-model", "gemma4:26b", "--llm-workers", "4", "--seed", "13",
+                 "--prompt-text", "placeholder", "--string-rules", "generic", "--ignore-rule", "neutral",
+                 "--demos", "own", "--embedding-model", "FremyCompany/BioLORD-2023"],
+ "runs": {
+  "ncit-doid": {
+   "args": ["--preset", "ncit-doid", "--out", "results/ontology_paper/ncit-doid"],
+   "role": "second evaluation (Bio-ML NCIt -> DOID)",
+   "close_calls": {"all": 2843, "validation": 852, "test": 1991, "new_llm_calls": 2351, "cached_from_step2": 492}
+  },
+  "neoplas": {
+   "args": ["--preset", "neoplas", "--out", "results/ontology_paper/neoplas"],
+   "role": "second evaluation (Bio-ML SNOMED CT -> NCIt neoplasms)",
+   "close_calls": {"all": 4426, "validation": 1246, "test": 3180, "new_llm_calls": 3996, "cached_from_step2": 430}
+  },
+  "anatomy": {
+   "args": ["--preset", "anatomy", "--out", "results/ontology_paper/anatomy"],
+   "role": "appendix (step 5 of the plan; not run by default)",
+   "close_calls": {"all": 1345, "validation": 274, "test": 1071, "new_llm_calls": 1232, "cached_from_step2": 113}
+  }
+ },
+ "decisions": [
+  {"setting": "prompt text", "value": "placeholder: \"the source ontology\" / \"the target ontology\", no domain", "where": "step 2, D1", "evidence": "results/ontology_step2/step2_results.md"},
+  {"setting": "\"ignore\" line", "value": "neutral: spelling, word order and abbreviation", "where": "step 2, D2", "evidence": "results/ontology_step2/step2_results.md"},
+  {"setting": "solved examples", "value": "own: 3 of the pair's validation close calls; the gain is split across tasks and comes from fewer none answers", "where": "step 2, D3", "evidence": "results/ontology_step2/step2_results.md"},
+  {"setting": "encoder", "value": "BioLORD-2023 for every preset (best validation Hits@1)", "where": "step 2, D4", "evidence": "results/ontology_step2/step2_results.md"},
+  {"setting": "string rules", "value": "generic: no vertebra rewrite, no UK-to-US spelling list, no \"nos\" stopword", "where": "step 1", "evidence": "results/ontology_audit/audit.md"},
+  {"setting": "tiebreak rules", "value": "none (the NCIt -> DOID cancer rule is curated only)", "where": "step 1", "evidence": "results/ontology_audit/audit.md"},
+  {"setting": "anchor tiers, fusion weight, accept and reject cuts, 1:1 filter", "value": "chosen per task on validation by the pipeline (tune)", "where": "pipeline", "evidence": "README.md, evaluation protocol"}
+ ]
+}
