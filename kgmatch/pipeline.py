@@ -35,7 +35,7 @@ from kgmatch.phase1_candidates import Candidates, generate_candidates
 from kgmatch.phase2_embeddings import DEFAULT_MODEL as EMBEDDING_MODEL
 from kgmatch.phase2_embeddings import Encoder, Ranked, Scored, fuse, score_candidates
 from kgmatch.phase3_llm import DEFAULT_MODEL as LLM_MODEL
-from kgmatch.phase3_llm import Decision, OllamaJudge, Tiebreak
+from kgmatch.phase3_llm import IGNORE_RULES, Decision, OllamaJudge, Tiebreak
 
 PROJECT = Path(__file__).resolve().parents[1]
 ANATOMY = PROJECT.parent / "kgsemembed" / "data" / "d2_anatomy"
@@ -320,7 +320,27 @@ def set_prompt_text(args: argparse.Namespace, sources, targets, cache_dir: Path,
     args.biomedical = text["biomedical"]
 
 
-def run(args: argparse.Namespace) -> dict:
+def pick_demos(val, gold, routes, shortlist, sources, targets, seed: int) -> list[tuple]:
+    """Up to three solved examples from validation close calls whose source has a reference
+    target: one where the answer is candidate 1, one where it is a lower candidate, and one
+    where the reference target is not shortlisted (answer 0, none). Drawn with a seeded
+    generator, in that order; a kind with no case is skipped."""
+    groups: dict[str, list[tuple[str, int]]] = {"top": [], "lower": [], "none": []}
+    for s in sorted(val):
+        if routes.get(s) != "llm" or s not in gold:
+            continue
+        hit = next((i for i, c in enumerate(shortlist[s], 1) if c.target in gold[s]), 0)
+        groups["top" if hit == 1 else "lower" if hit else "none"].append((s, hit))
+    rng, out = random.Random(seed), []
+    for kind in ("top", "lower", "none"):
+        if groups[kind]:
+            s, hit = rng.choice(groups[kind])
+            out.append((sources[s], [targets[c.target] for c in shortlist[s]], hit))
+    return out
+
+
+def prepare(args: argparse.Namespace) -> dict:
+    """Everything before the LLM: load, split, prompt text, Phases 1-2, tuning and routing."""
     out_dir, cache_dir = Path(args.out), Path(args.cache_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     timings: dict[str, float] = {}
@@ -369,18 +389,30 @@ def run(args: argparse.Namespace) -> dict:
            for k, v in th.anchors.items()})
     print("Tuned on validation:", {k: round(v, 4) for k, v in asdict(th).items() if k != "anchors"})
     print("Routing:", {r: sum(v == r for v in routes.values()) for r in ROUTES})
+    return dict(out_dir=out_dir, cache_dir=cache_dir, timings=timings, sources=sources, targets=targets,
+                gold=gold, val=val, test=test, phase1=phase1, tier_matches=tier_matches, th=th,
+                anchors=anchors, ranked=ranked, shortlist=shortlist, routes=routes)
+
+
+def run(args: argparse.Namespace) -> dict:
+    st = prepare(args)
+    out_dir, cache_dir, timings = st["out_dir"], st["cache_dir"], st["timings"]
+    sources, targets, gold, val, test = st["sources"], st["targets"], st["gold"], st["val"], st["test"]
+    phase1, th, anchors, ranked = st["phase1"], st["th"], st["anchors"], st["ranked"]
+    shortlist, routes = st["shortlist"], st["routes"]
 
     # Phase 3 --------------------------------------------------------------
     tick = time.perf_counter()
     decisions: dict[str, Decision] = {}
     judge = None
+    demos = pick_demos(val, gold, routes, shortlist, sources, targets, args.seed) if args.demos == "own" else []
     if not args.no_llm:
         judge = OllamaJudge(args.llm_model, host=args.ollama_host, workers=args.llm_workers,
                             cache_path=cache_dir / f"llm_{args.llm_model.replace(':', '_')}.jsonl",
                             source_name=args.source_name, target_name=args.target_name,
                             domain=args.domain, qualifiers=args.qualifiers,
                             extra_rules=args.llm_rules, tiebreak_rules=args.tiebreak_rules,
-                            biomedical=args.biomedical)
+                            biomedical=args.biomedical, ignore=args.ignore_rule, demos=demos)
         judge.check()
         jobs = [(sources[s], shortlist[s]) for s in sorted(sources) if routes[s] == "llm"]
         decisions = judge.decide_all(jobs, targets)
@@ -451,6 +483,7 @@ def run(args: argparse.Namespace) -> dict:
         "phase2_hits_at_1": ev.recall_at_k({s: [c.target for c in cs] for s, cs in ranked.items()},
                                            gold, val_gold_sources, 1),
     }
+    metrics["demos"] = [d[0].uri for d in demos]
     metrics.update(thresholds=asdict(th), timings_seconds={k: round(v, 1) for k, v in timings.items()},
                    config={k: str(v) for k, v in vars(args).items()})
     print(f"Validation Hits@1: Phase 1 {metrics['validation']['phase1_hits_at_1']:.3f}, "
@@ -728,6 +761,11 @@ def parse_args(argv=None) -> argparse.Namespace:
     p.add_argument("--string-rules", choices=STRING_RULES, default="generic",
                    help="anchor string rules (kgmatch.anchors); 'curated' adds the first runs' vertebra "
                         "rewrite, UK-to-US spelling list and 'nos' stopword")
+    p.add_argument("--ignore-rule", choices=sorted(IGNORE_RULES), default="fixed",
+                   help="wording of the prompts' 'ignore differences of ...' line (phase3_llm.IGNORE_RULES)")
+    p.add_argument("--demos", choices=("none", "own"), default="none",
+                   help="solved examples in the close-call prompt: none, or three of the pair's own "
+                        "validation close calls (pick_demos)")
     p.add_argument("--source-name", help="overrides --prompt-text")
     p.add_argument("--target-name", help="overrides --prompt-text")
     p.add_argument("--domain", help="subject named in the LLM's system prompt (overrides --prompt-text)")

@@ -143,6 +143,26 @@ def test_prompt_text_styles_carry_no_dataset_words(tmp_path):
     assert args.source_name == CURATED["ncit-doid"]["source_name"] and args.biomedical
 
 
+def test_prompt_wording_and_solved_examples():
+    from kgmatch.phase2_embeddings import Scored
+    from kgmatch.pipeline import pick_demos
+    src, cands = Entity("s", "eye"), [Entity("t1", "Eye"), Entity("t2", "Ear")]
+    plain = build_prompt(src, cands, "A", "B")
+    assert plain.startswith("Source class from A:") and "species" in plain and "Solved" not in plain
+    assert "species" not in build_prompt(src, cands, "A", "B", ignore="neutral")
+    demo = build_prompt(src, cands, "A", "B", demos=[(Entity("d", "nose"), [Entity("n", "Nose")], 1)])
+    assert demo.startswith("Solved examples:") and 'Answer: {"choice": 1}' in demo
+    assert demo.endswith(plain.split("\n\nWhich candidate")[1]) and "Question:\nSource class from A:" in demo
+    # one demo of each kind, from validation close calls with a reference target
+    sl = lambda *ts: [Scored(t, 0, 0, 0.5) for t in ts]  # noqa: E731
+    shortlist = {"a": sl("x", "y"), "b": sl("y", "x"), "c": sl("y", "z"), "d": sl("x"), "e": sl("x")}
+    gold = {"a": {"x"}, "b": {"x"}, "c": {"x"}, "e": {"x"}}
+    routes = {"a": "llm", "b": "llm", "c": "llm", "d": "llm", "e": "anchor"}
+    ents = {k: Entity(k, k) for k in "abcdexyz"}
+    picked = pick_demos({"a", "b", "c", "d", "e"}, gold, routes, shortlist, ents, ents, 13)
+    assert [(d[0].uri, d[2]) for d in picked] == [("a", 1), ("b", 2), ("c", 0)]
+
+
 def test_anchor_tiers_and_combine():
     sources = {"s1": Entity("s1", "heart"), "s2": Entity("s2", "lung carcinomas"),
                "s3": Entity("s3", "liver", exact_synonyms=["hepar"]),

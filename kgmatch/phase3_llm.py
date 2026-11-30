@@ -71,16 +71,36 @@ def _describe(entity: Entity, max_items: int = 6) -> str:
     return "\n   ".join(lines)
 
 
+# The "ignore" line of both prompts (--ignore-rule). "fixed" is the first runs' wording, drafted
+# while revising the Anatomy prompt; "neutral" drops its species and Latin-naming clauses.
+IGNORE_RULES = {
+    "fixed": "Ignore differences of species, spelling (grey/gray), word order, abbreviation and "
+             "Latin versus English naming.",
+    "neutral": "Ignore differences of spelling, word order and abbreviation.",
+}
+
+
+def _question(source: Entity, candidates: list[Entity], source_name: str, target_name: str) -> str:
+    listed = "\n".join(f"[{i}] {_describe(c)}" for i, c in enumerate(candidates, 1))
+    return (f"Source class from {source_name}:\n   {_describe(source)}\n\n"
+            f"Candidate classes from {target_name}:\n{listed}")
+
+
 def build_prompt(source: Entity, candidates: list[Entity], source_name: str, target_name: str,
                  qualifiers: str = "location, side, layer, number, tissue type",
-                 extra_rules: tuple[str, ...] = ()) -> str:
-    listed = "\n".join(f"[{i}] {_describe(c)}" for i, c in enumerate(candidates, 1))
+                 extra_rules: tuple[str, ...] = (), ignore: str = "fixed",
+                 demos: list[tuple[Entity, list[Entity], int]] = ()) -> str:
+    """The close-call prompt. ``demos`` are solved examples (source, candidates, answer number,
+    0 for none) shown before the question; without them the prompt is the first runs' text."""
+    solved = ""
+    if demos:
+        solved = "Solved examples:\n\n" + "\n\n".join(
+            _question(s, cs, source_name, target_name) + f'\nAnswer: {{"choice": {answer}}}'
+            for s, cs, answer in demos) + "\n\nQuestion:\n"
     return (
-        f"Source class from {source_name}:\n   {_describe(source)}\n\n"
-        f"Candidate classes from {target_name}:\n{listed}\n\n"
+        solved + _question(source, candidates, source_name, target_name) + "\n\n"
         "Which candidate denotes exactly the same entity as the source class?\n"
-        "- Ignore differences of species, spelling (grey/gray), word order, "
-        "abbreviation and Latin versus English naming.\n"
+        f"- {IGNORE_RULES[ignore]}\n"
         "- A candidate is NOT a match when it is broader or narrower than the source, "
         f"e.g. when one side carries a qualifier ({qualifiers}) that the other lacks.\n"
         + "".join(f"- {rule}\n" for rule in extra_rules)
@@ -91,7 +111,7 @@ def build_prompt(source: Entity, candidates: list[Entity], source_name: str, tar
 
 def build_tiebreak_prompt(target: Entity, claimants: list[Entity], source_name: str,
                           target_name: str, qualifiers: str = "location, side, layer, number, tissue type",
-                          extra_rules: tuple[str, ...] = ()) -> str:
+                          extra_rules: tuple[str, ...] = (), ignore: str = "fixed") -> str:
     """Reverse direction: one target class, the source classes that all claim it."""
     listed = "\n".join(f"[{i}] {_describe(c)}" for i, c in enumerate(claimants, 1))
     return (
@@ -99,8 +119,7 @@ def build_tiebreak_prompt(target: Entity, claimants: list[Entity], source_name: 
         f"Each of these classes from {source_name} was matched to the target class, "
         f"but at most one of them can be its exact equivalent:\n{listed}\n\n"
         "Which candidate denotes exactly the same entity as the target class?\n"
-        "- Ignore differences of species, spelling (grey/gray), word order, "
-        "abbreviation and Latin versus English naming.\n"
+        f"- {IGNORE_RULES[ignore]}\n"
         "- A candidate is NOT a match when it is broader or narrower than the target class, "
         f"e.g. when one side carries a qualifier ({qualifiers}) that the other lacks.\n"
         + "".join(f"- {rule}\n" for rule in extra_rules)
@@ -138,10 +157,12 @@ class OllamaJudge:
                  num_ctx: int = 4096, domain: str | None = "anatomy",
                  qualifiers: str = "location, side, layer, number, tissue type",
                  extra_rules: tuple[str, ...] = (), tiebreak_rules: tuple[str, ...] = (),
-                 biomedical: bool = True) -> None:
+                 biomedical: bool = True, ignore: str = "fixed",
+                 demos: list[tuple[Entity, list[Entity], int]] = ()) -> None:
         self.model, self.host, self.workers, self.timeout = model, host.rstrip("/"), workers, timeout
         self.num_ctx, self.qualifiers, self.extra_rules = num_ctx, qualifiers, tuple(extra_rules)
         self.tiebreak_rules = tuple(tiebreak_rules)  # extra rules for the tiebreak prompt only
+        self.ignore, self.demos = ignore, list(demos)    # tiebreak prompts get no solved examples
         self.system_prompt = system_prompt(domain, biomedical)
         self.source_name, self.target_name = source_name, target_name
         self.cache_path = Path(cache_path) if cache_path else None
@@ -195,7 +216,8 @@ class OllamaJudge:
 
     def decide(self, source: Entity, shortlist: list[Scored], targets: dict[str, Entity]) -> Decision:
         prompt = build_prompt(source, [targets[c.target] for c in shortlist],
-                              self.source_name, self.target_name, self.qualifiers, self.extra_rules)
+                              self.source_name, self.target_name, self.qualifiers, self.extra_rules,
+                              self.ignore, self.demos)
         raw = self._ask(prompt)
         choice, reason = _parse(raw, len(shortlist))
         target = shortlist[choice - 1].target if choice else None
@@ -212,7 +234,7 @@ class OllamaJudge:
 
     def tiebreak(self, target: Entity, claimants: list[Entity]) -> Tiebreak:
         prompt = build_tiebreak_prompt(target, claimants, self.source_name, self.target_name,
-                                       self.qualifiers, self.extra_rules + self.tiebreak_rules)
+                                       self.qualifiers, self.extra_rules + self.tiebreak_rules, self.ignore)
         raw = self._ask(prompt)
         choice, reason = _parse(raw, len(claimants))
         return Tiebreak(target.uri, [c.uri for c in claimants],
