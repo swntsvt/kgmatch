@@ -59,6 +59,14 @@ The generic text loses at most 0.6 points on NCIt-DOID. On neoplasms the solved 
 make the LLM answer "none" less often. That helps on reference sources and adds false
 positives on the classes the reference leaves unmapped. Anatomy follows for the appendix.
 
+A labelled ablation without the solved examples
+([results/ontology_paper/ablation_no_demos/results.md](results/ontology_paper/ablation_no_demos/results.md))
+separates the two changes:
+- **The examples.** On neoplasms they account for the whole difference: accuracy +0.026,
+  benchmark F1 −0.008, F1 on reference sources +0.015. On NCIt-DOID they change nothing.
+- **The text and "ignore" line.** Replacing the hand-written text costs at most 0.6
+  points on either task.
+
 On Anatomy and NCIt-DOID each phase improves on the one before. On neoplasms
 it does not:
 - Phase 3 gives the best accuracy and recall but the lowest F1.

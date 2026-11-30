@@ -1,0 +1,326 @@
+{
+  "test": {
+    "ranking": {
+      "phase1": {
+        "recall_at_20": 0.9855161787365178,
+        "hits_at_1": 0.9226502311248074,
+        "mrr": 0.945277218437868
+      },
+      "phase2": {
+        "recall_at_5": 0.9833590138674885,
+        "hits_at_1": 0.9451463790446841,
+        "mrr": 0.9629176755447945
+      }
+    },
+    "matching": {
+      "phase1_only": {
+        "precision": 0.9496030376251294,
+        "recall": 0.8341419041843542,
+        "f1": 0.888135593220339,
+        "tp": 2751,
+        "predicted": 2897,
+        "reference": 3298,
+        "accuracy": 0.8477657935285053
+      },
+      "phase1_2": {
+        "precision": 0.9510395707578806,
+        "recall": 0.8599151000606429,
+        "f1": 0.9031847133757961,
+        "tp": 2836,
+        "predicted": 2982,
+        "reference": 3298,
+        "accuracy": 0.873959938366718
+      },
+      "phase1_2_3": {
+        "precision": 0.9663920922570016,
+        "recall": 0.8893268647665251,
+        "f1": 0.9262592768040423,
+        "tp": 2933,
+        "predicted": 3035,
+        "reference": 3298,
+        "accuracy": 0.9038520801232666
+      },
+      "phase1_2_3_greedy": {
+        "precision": 0.9650856389986825,
+        "recall": 0.8884172225591267,
+        "f1": 0.9251657720239974,
+        "tp": 2930,
+        "predicted": 3036,
+        "reference": 3298,
+        "accuracy": 0.9029275808936826
+      }
+    },
+    "routing": {
+      "anchor": 1991,
+      "accept": 46,
+      "llm": 1991,
+      "reject": 762
+    },
+    "llm_cases": {
+      "routed": 1991,
+      "routed_with_reference": 1180,
+      "phase1_2_right": 1561,
+      "phase1_2_3_right": 1690,
+      "llm_kept_top1": 1039,
+      "llm_changed_choice": 50,
+      "llm_said_none": 902
+    },
+    "tiebreak": {
+      "contested_targets": 116,
+      "kept_by_anchor": 54,
+      "judged_by_llm": 62,
+      "llm_kept_most_confident": 46,
+      "llm_picked_another": 11,
+      "llm_said_none": 5,
+      "reference_claimants": 47,
+      "greedy": {
+        "right": 21,
+        "wrong": 22
+      },
+      "tiebreak": {
+        "right": 24,
+        "wrong": 18
+      }
+    }
+  },
+  "all": {
+    "ranking": {
+      "phase1": {
+        "recall_at_20": 0.9848812095032398,
+        "hits_at_1": 0.9226781857451404,
+        "mrr": 0.9449841455794606
+      },
+      "phase2": {
+        "recall_at_5": 0.9827213822894169,
+        "hits_at_1": 0.9447084233261339,
+        "mrr": 0.9620665853225248
+      }
+    },
+    "matching": {
+      "phase1_only": {
+        "precision": 0.9529240475612716,
+        "recall": 0.8380281690140845,
+        "f1": 0.8917906210968547,
+        "tp": 3927,
+        "predicted": 4121,
+        "reference": 4686,
+        "accuracy": 0.8481641468682506
+      },
+      "phase1_2": {
+        "precision": 0.953187485297577,
+        "recall": 0.8647033717456253,
+        "f1": 0.9067919883629854,
+        "tp": 4052,
+        "predicted": 4251,
+        "reference": 4686,
+        "accuracy": 0.8751619870410368
+      },
+      "phase1_2_3": {
+        "precision": 0.9679428044280443,
+        "recall": 0.8956466069142125,
+        "f1": 0.9303923741964087,
+        "tp": 4197,
+        "predicted": 4336,
+        "reference": 4686,
+        "accuracy": 0.9064794816414686
+      },
+      "phase1_2_3_greedy": {
+        "precision": 0.9661446338093045,
+        "recall": 0.8952198036705079,
+        "f1": 0.9293309703145769,
+        "tp": 4195,
+        "predicted": 4342,
+        "reference": 4686,
+        "accuracy": 0.906047516198704
+      }
+    },
+    "routing": {
+      "anchor": 2834,
+      "accept": 73,
+      "llm": 2843,
+      "reject": 1085
+    },
+    "llm_cases": {
+      "routed": 2843,
+      "routed_with_reference": 1675,
+      "phase1_2_right": 2235,
+      "phase1_2_3_right": 2421,
+      "llm_kept_top1": 1499,
+      "llm_changed_choice": 65,
+      "llm_said_none": 1279
+    },
+    "tiebreak": {
+      "contested_targets": 123,
+      "kept_by_anchor": 57,
+      "judged_by_llm": 66,
+      "llm_kept_most_confident": 49,
+      "llm_picked_another": 11,
+      "llm_said_none": 6,
+      "reference_claimants": 66,
+      "greedy": {
+        "right": 32,
+        "wrong": 34
+      },
+      "tiebreak": {
+        "right": 34,
+        "wrong": 26
+      }
+    }
+  },
+  "benchmark": {
+    "protocol": "Bio-ML semi-supervised (training mappings ignored)",
+    "phase1_only": {
+      "all_predictions": {
+        "precision": 0.9339686861810755,
+        "recall": 0.8365853658536585,
+        "f1": 0.8825989064007719,
+        "tp": 2744,
+        "predicted": 2938,
+        "reference": 3280
+      },
+      "reference_sources_only": {
+        "precision": 0.9931234165761853,
+        "recall": 0.8365853658536585,
+        "f1": 0.9081581995697502,
+        "tp": 2744,
+        "predicted": 2763,
+        "reference": 3280
+      }
+    },
+    "phase1_2": {
+      "all_predictions": {
+        "precision": 0.9342800528401585,
+        "recall": 0.8625,
+        "f1": 0.8969562460367786,
+        "tp": 2829,
+        "predicted": 3028,
+        "reference": 3280
+      },
+      "reference_sources_only": {
+        "precision": 0.9915878023133544,
+        "recall": 0.8625,
+        "f1": 0.922550138594489,
+        "tp": 2829,
+        "predicted": 2853,
+        "reference": 3280
+      }
+    },
+    "phase1_2_3": {
+      "all_predictions": {
+        "precision": 0.9546344647519582,
+        "recall": 0.8917682926829268,
+        "f1": 0.9221311475409836,
+        "tp": 2925,
+        "predicted": 3064,
+        "reference": 3280
+      },
+      "reference_sources_only": {
+        "precision": 0.9959141981613892,
+        "recall": 0.8917682926829268,
+        "f1": 0.9409683126910084,
+        "tp": 2925,
+        "predicted": 2937,
+        "reference": 3280
+      }
+    },
+    "phase1_2_3_greedy": {
+      "all_predictions": {
+        "precision": 0.9521016617790812,
+        "recall": 0.8908536585365854,
+        "f1": 0.9204599149472359,
+        "tp": 2922,
+        "predicted": 3069,
+        "reference": 3280
+      },
+      "reference_sources_only": {
+        "precision": 0.9959100204498977,
+        "recall": 0.8908536585365854,
+        "f1": 0.9404570325072417,
+        "tp": 2922,
+        "predicted": 2934,
+        "reference": 3280
+      }
+    }
+  },
+  "validation": {
+    "sources": 2045,
+    "reference_sources": 1385,
+    "phase1_hits_at_1": 0.9227436823104693,
+    "phase2_hits_at_1": 0.9436823104693141
+  },
+  "demos": [],
+  "thresholds": {
+    "anchors": {
+      "exact label": {
+        "enabled": true,
+        "val_matches": 767,
+        "val_precision": 0.9895697522816167
+      },
+      "label variant": {
+        "enabled": true,
+        "val_matches": 76,
+        "val_precision": 1.0
+      },
+      "exact synonym": {
+        "enabled": false,
+        "val_matches": 353,
+        "val_precision": 0.8838526912181303
+      },
+      "synonym variant": {
+        "enabled": false,
+        "val_matches": 385,
+        "val_precision": 0.8857142857142857
+      }
+    },
+    "weight": 0.45,
+    "accept": 0.9905330002307893,
+    "margin": 0.1,
+    "reject": 0.742887669146061,
+    "phase1_only": 0.9787552356719971,
+    "phase2_only": 0.8786868840456009,
+    "one_to_one": true,
+    "val_f1_one_to_one": 0.9153180278509597,
+    "val_f1_many": 0.8932604735883424
+  },
+  "timings_seconds": {
+    "load": 6.5,
+    "phase1": 4.8,
+    "phase2": 0.6,
+    "phase3": 2852.3,
+    "tiebreak": 24.0
+  },
+  "config": {
+    "preset": "ncit-doid",
+    "source": "/Users/kiran/oaei_track_cache/oaei.webdatacommons.org/bio-ml-equiv-supervised/2022/ncit-doid/source.rdf",
+    "target": "/Users/kiran/oaei_track_cache/oaei.webdatacommons.org/bio-ml-equiv-supervised/2022/ncit-doid/target.rdf",
+    "reference": "/Users/kiran/oaei_track_cache/oaei.webdatacommons.org/bio-ml-equiv-supervised/2022/ncit-doid/reference.rdf",
+    "validation_reference": "/Users/kiran/oaei_track_cache/oaei.webdatacommons.org/bio-ml-equiv-supervised/2022/ncit-doid/input.rdf",
+    "prompt_text": "placeholder",
+    "string_rules": "generic",
+    "ignore_rule": "neutral",
+    "demos": "none",
+    "source_name": "the source ontology",
+    "target_name": "the target ontology",
+    "domain": "None",
+    "qualifiers": "location, side, part, number, subtype",
+    "llm_rules": "()",
+    "tiebreak_rules": "()",
+    "out": "results/ontology_paper/ablation_no_demos/ncit-doid",
+    "cache_dir": "/Users/kiran/Documents/workspace_python/kgmatch/.cache",
+    "k1": "20",
+    "k2": "5",
+    "embedding_model": "FremyCompany/BioLORD-2023",
+    "llm_model": "gemma4:26b",
+    "ollama_host": "http://localhost:11434",
+    "llm_workers": "4",
+    "no_llm": "False",
+    "no_tiebreak": "False",
+    "val_fraction": "0.2",
+    "seed": "13",
+    "target_precision": "0.99",
+    "anchor_precision": "0.97",
+    "reject_quantile": "0.01",
+    "custom": "False",
+    "biomedical": "False"
+  }
+}

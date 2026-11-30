@@ -125,8 +125,13 @@ On both tasks the text and the examples pull in opposite directions:
 - **Neoplasms:** the examples win, and they drive the fall in "none" answers, partly offset
   by the plainer text.
 
-A clean test of the examples alone on test would rerun the frozen config with `--demos
-none`. That would be a labelled ablation, about 2 hours for both tasks.
+**The ablation** (`ablation_no_demos/results.md`, labelled, run afterwards) reran the
+frozen settings with `--demos none`:
+- **On neoplasms the examples alone account for the change above:** +0.026 accuracy,
+  −0.008 benchmark F1 and +0.015 on reference sources.
+- **On NCIt → DOID they change nothing on test.**
+- **The text and "ignore" line move no test metric by more than 0.6 points** on either
+  task. Their roughly 2-point validation effects above did not hold on test.
 
 ## Open for the paper
 
