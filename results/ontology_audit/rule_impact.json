@@ -1,0 +1,101 @@
+{
+ "anatomy": {
+  "titles": {
+   "source": "(owl:Ontology http://mouse.owl has no title)",
+   "target": "(owl:Ontology http://human.owl has no title)"
+  },
+  "as is": {
+   "anchors": 2016
+  },
+  "no vertebra rule": {
+   "anchors lost": 56,
+   "lost and correct": 56,
+   "lost and judged": 56,
+   "anchors gained": 0,
+   "gained and correct": 0,
+   "gained and judged": 0
+  },
+  "no spelling list": {
+   "anchors lost": 6,
+   "lost and correct": 6,
+   "lost and judged": 6,
+   "anchors gained": 0,
+   "gained and correct": 0,
+   "gained and judged": 0
+  },
+  "no 'nos' stopword": {
+   "anchors lost": 0,
+   "lost and correct": 0,
+   "lost and judged": 0,
+   "anchors gained": 0,
+   "gained and correct": 0,
+   "gained and judged": 0
+  }
+ },
+ "ncit-doid": {
+  "titles": {
+   "source": "comment: NCI Thesaurus, a controlled vocabulary in support of NCI administrative and scientific activities. P",
+   "target": "comment: The Disease Ontology content is available via the Creative Commons Public Domain Dedication CC0 1.0 "
+  },
+  "as is": {
+   "anchors": 6807
+  },
+  "no vertebra rule": {
+   "anchors lost": 0,
+   "lost and correct": 0,
+   "lost and judged": 0,
+   "anchors gained": 0,
+   "gained and correct": 0,
+   "gained and judged": 0
+  },
+  "no spelling list": {
+   "anchors lost": 3,
+   "lost and correct": 2,
+   "lost and judged": 2,
+   "anchors gained": 0,
+   "gained and correct": 0,
+   "gained and judged": 0
+  },
+  "no 'nos' stopword": {
+   "anchors lost": 2,
+   "lost and correct": 1,
+   "lost and judged": 1,
+   "anchors gained": 1,
+   "gained and correct": 1,
+   "gained and judged": 1
+  }
+ },
+ "neoplas": {
+  "titles": {
+   "source": "(owl:Ontology http://snomed.info/sct/900000000000207008 has no title)",
+   "target": "comment: NCI Thesaurus, a controlled vocabulary in support of NCI administrative and scientific activities. P"
+  },
+  "as is": {
+   "anchors": 3359
+  },
+  "no vertebra rule": {
+   "anchors lost": 0,
+   "lost and correct": 0,
+   "lost and judged": 0,
+   "anchors gained": 0,
+   "gained and correct": 0,
+   "gained and judged": 0
+  },
+  "no spelling list": {
+   "anchors lost": 0,
+   "lost and correct": 0,
+   "lost and judged": 0,
+   "anchors gained": 0,
+   "gained and correct": 0,
+   "gained and judged": 0
+  },
+  "no 'nos' stopword": {
+   "anchors lost": 7,
+   "lost and correct": 4,
+   "lost and judged": 4,
+   "anchors gained": 6,
+   "gained and correct": 6,
+   "gained and judged": 6
+  }
+ }
+}
