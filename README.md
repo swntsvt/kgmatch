@@ -575,6 +575,11 @@ Wiki pages, F1 on each pair's test split:
   is not part of the frozen method.
 - **Reporting decision:** the paper reports these frozen runs as they are, with the split
   run as the headline. The post-hoc figures appear only as labelled ablations.
+- **Official scoring:** MELT 3.3's evaluator gives exactly these F1 scores, to six decimals,
+  for every pair and kind in all three runs.
+  - **Known bug:** `alignment.rdf` writes URIs unescaped, so the Marvel and
+    memoryalpha-memorybeta files are not well-formed XML ("&" in 7–12 page titles). The
+    scorer reads escaped copies.
 
 ### First run (hand-written prompt text, 2026-11-29)
 
@@ -615,8 +620,10 @@ Classes, properties and the whole alignment, over all sources (nothing here was 
 DogMa and TIM are the two best systems of
 [OAEI 2025](https://oaei.ontologymatching.org/2025/results/knowledgegraph/index.html),
 scored by the track over the whole reference and rounded to two decimals there, so
-differences under 0.01 are ties. kgmatch's scores come from its own implementation of
-the track's rule, not from the track's evaluator.
+differences under 0.01 are ties. kgmatch's own implementation of the track's rule gives
+exactly the scores of the track's evaluator. MELT 3.3, run offline in
+`results/kgtrack_generic/step6/melt/`, reproduces every pair's page, class, property and
+overall F1 to six decimals.
 
 - **Pages:** kgmatch ties DogMa on Marvel, swg and swtor and is 0.016–0.019 ahead on the
   two Star Trek pairs. TIM is 0.02 ahead on Marvel.

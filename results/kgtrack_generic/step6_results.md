@@ -92,3 +92,38 @@ The paper reports the frozen runs as they are:
   analysis.
 - **The "anchor check off" figure and the re-point-share rule appear only as post-hoc
   ablations,** clearly labelled. The method is not revised and rerun on the same test data.
+
+## Official scoring with MELT (2026-11-30)
+
+`step6/melt/score_melt.sh` scores every `alignment.rdf` of the split, held-out and first
+runs with MELT 3.3's own evaluator:
+- **How it scores:** `ConfusionMatrixMetric` with `PARTIAL_SOURCE_COMPLETE_TARGET_COMPLETE`,
+  the completeness MELT's `TrackRepository.Knowledgegraph.V4` declares.
+- **Offline:** MELT and its dependencies come from the local Maven cache, and nothing is
+  downloaded.
+- **Entity kinds:** pages, classes and properties are told apart by the URI's
+  `/resource/`, `/class/` or `/property/` segment.
+- **Outputs:** `step6/melt/melt_scores.csv` holds the raw scores; `compare.py` writes
+  `melt_vs_ours.json`.
+
+**Result: MELT's F1 equals kgmatch's own for every pair, kind and run** (largest difference
+0.000000). The figures above are the official ones, computed over the whole reference:
+
+| Run | Pages | Classes | Properties | Whole alignment |
+|---|---:|---:|---:|---:|
+| Split (20% labels) | 0.912 | 0.882 | 0.974 | 0.913 |
+| Held-out (no own labels) | 0.865 | 0.882 | 0.974 | 0.866 |
+| First run (hand-written text) | 0.909 | 0.916 | 0.975 | 0.910 |
+
+Notes:
+- **The split run's whole-reference figures include its 20% labelled pages.** Its test-split
+  figures above are the ones to report. The held-out figures use no labels from the matched
+  pair, so they are the fair comparison with DogMa (0.90) and TIM (0.88).
+- **Classes are a little worse with the names text than with the hand-written text.**
+  Across the two Star Trek pairs' 27 reference classes, 2 fewer are right and 2 more are
+  wrong.
+- **Bug found:** kgmatch's `write_alignment` (`ontology.py`) puts URIs into `rdf:resource`
+  attributes unescaped. The Marvel and memoryalpha-memorybeta files therefore are not
+  well-formed XML: 7–12 page titles contain "&". Our own scores are unaffected, because
+  they come from memory, not from the files. The scorer reads copies escaped by
+  `step6/melt/escape_alignments.py`. A fix in kgmatch is pending approval.

@@ -1,0 +1,536 @@
+{
+ "split": {
+  "marvelcinematicuniverse-marvel": {
+   "all": {
+    "melt": {
+     "precision": 0.872677,
+     "recall": 0.761104,
+     "f1": 0.813081
+    },
+    "ours_f1": 0.8130811157422251
+   },
+   "resource": {
+    "melt": {
+     "precision": 0.871528,
+     "recall": 0.759226,
+     "f1": 0.81151
+    },
+    "ours_f1": 0.8115098609763983
+   },
+   "class": {
+    "melt": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "ours_f1": 1.0
+   },
+   "property": {
+    "melt": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "ours_f1": 1.0
+   }
+  },
+  "memoryalpha-memorybeta": {
+   "all": {
+    "melt": {
+     "precision": 0.958091,
+     "recall": 0.932814,
+     "f1": 0.945283
+    },
+    "ours_f1": 0.9452833252151324
+   },
+   "resource": {
+    "melt": {
+     "precision": 0.958246,
+     "recall": 0.933297,
+     "f1": 0.945607
+    },
+    "ours_f1": 0.945607150643122
+   },
+   "class": {
+    "melt": {
+     "precision": 0.888889,
+     "recall": 0.571429,
+     "f1": 0.695652
+    },
+    "ours_f1": 0.6956521739130435
+   },
+   "property": {
+    "melt": {
+     "precision": 0.943396,
+     "recall": 0.943396,
+     "f1": 0.943396
+    },
+    "ours_f1": 0.9433962264150944
+   }
+  },
+  "memoryalpha-stexpanded": {
+   "all": {
+    "melt": {
+     "precision": 0.975917,
+     "recall": 0.956717,
+     "f1": 0.966222
+    },
+    "ours_f1": 0.9662219699120068
+   },
+   "resource": {
+    "melt": {
+     "precision": 0.977541,
+     "recall": 0.958841,
+     "f1": 0.968101
+    },
+    "ours_f1": 0.968100673105063
+   },
+   "class": {
+    "melt": {
+     "precision": 0.818182,
+     "recall": 0.692308,
+     "f1": 0.75
+    },
+    "ours_f1": 0.7500000000000001
+   },
+   "property": {
+    "melt": {
+     "precision": 0.95122,
+     "recall": 0.95122,
+     "f1": 0.95122
+    },
+    "ours_f1": 0.9512195121951219
+   }
+  },
+  "starwars-swg": {
+   "all": {
+    "melt": {
+     "precision": 0.928839,
+     "recall": 0.884924,
+     "f1": 0.90635
+    },
+    "ours_f1": 0.9063499314755596
+   },
+   "resource": {
+    "melt": {
+     "precision": 0.927133,
+     "recall": 0.882299,
+     "f1": 0.904161
+    },
+    "ours_f1": 0.9041608228143992
+   },
+   "class": {
+    "melt": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "ours_f1": 1.0
+   },
+   "property": {
+    "melt": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "ours_f1": 1.0
+   }
+  },
+  "starwars-swtor": {
+   "all": {
+    "melt": {
+     "precision": 0.94239,
+     "recall": 0.927222,
+     "f1": 0.934744
+    },
+    "ours_f1": 0.9347442680776014
+   },
+   "resource": {
+    "melt": {
+     "precision": 0.940165,
+     "recall": 0.925626,
+     "f1": 0.932839
+    },
+    "ours_f1": 0.9328385899814472
+   },
+   "class": {
+    "melt": {
+     "precision": 1.0,
+     "recall": 0.933333,
+     "f1": 0.965517
+    },
+    "ours_f1": 0.9655172413793104
+   },
+   "property": {
+    "melt": {
+     "precision": 0.981818,
+     "recall": 0.964286,
+     "f1": 0.972973
+    },
+    "ours_f1": 0.972972972972973
+   }
+  },
+  "mean": {
+   "all": 0.9131360000000001,
+   "resource": 0.9124435999999999,
+   "class": 0.8822338000000001,
+   "property": 0.9735178
+  }
+ },
+ "held-out": {
+  "marvelcinematicuniverse-marvel": {
+   "all": {
+    "melt": {
+     "precision": 0.69208,
+     "recall": 0.561224,
+     "f1": 0.619821
+    },
+    "ours_f1": 0.6198210142525687
+   },
+   "resource": {
+    "melt": {
+     "precision": 0.689088,
+     "recall": 0.557774,
+     "f1": 0.616516
+    },
+    "ours_f1": 0.6165162153126046
+   },
+   "class": {
+    "melt": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "ours_f1": 1.0
+   },
+   "property": {
+    "melt": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "ours_f1": 1.0
+   }
+  },
+  "memoryalpha-memorybeta": {
+   "all": {
+    "melt": {
+     "precision": 0.945696,
+     "recall": 0.92822,
+     "f1": 0.936877
+    },
+    "ours_f1": 0.9368767182362138
+   },
+   "resource": {
+    "melt": {
+     "precision": 0.945765,
+     "recall": 0.928671,
+     "f1": 0.93714
+    },
+    "ours_f1": 0.9371403756378243
+   },
+   "class": {
+    "melt": {
+     "precision": 0.888889,
+     "recall": 0.571429,
+     "f1": 0.695652
+    },
+    "ours_f1": 0.6956521739130435
+   },
+   "property": {
+    "melt": {
+     "precision": 0.943396,
+     "recall": 0.943396,
+     "f1": 0.943396
+    },
+    "ours_f1": 0.9433962264150944
+   }
+  },
+  "memoryalpha-stexpanded": {
+   "all": {
+    "melt": {
+     "precision": 0.969714,
+     "recall": 0.953907,
+     "f1": 0.961746
+    },
+    "ours_f1": 0.9617455369793143
+   },
+   "resource": {
+    "melt": {
+     "precision": 0.971143,
+     "recall": 0.955942,
+     "f1": 0.963482
+    },
+    "ours_f1": 0.9634823254455156
+   },
+   "class": {
+    "melt": {
+     "precision": 0.818182,
+     "recall": 0.692308,
+     "f1": 0.75
+    },
+    "ours_f1": 0.7500000000000001
+   },
+   "property": {
+    "melt": {
+     "precision": 0.95122,
+     "recall": 0.95122,
+     "f1": 0.95122
+    },
+    "ours_f1": 0.9512195121951219
+   }
+  },
+  "starwars-swg": {
+   "all": {
+    "melt": {
+     "precision": 0.932933,
+     "recall": 0.831401,
+     "f1": 0.879245
+    },
+    "ours_f1": 0.879245283018868
+   },
+   "resource": {
+    "melt": {
+     "precision": 0.931211,
+     "recall": 0.827555,
+     "f1": 0.876329
+    },
+    "ours_f1": 0.8763285024154589
+   },
+   "class": {
+    "melt": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "ours_f1": 1.0
+   },
+   "property": {
+    "melt": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "ours_f1": 1.0
+   }
+  },
+  "starwars-swtor": {
+   "all": {
+    "melt": {
+     "precision": 0.939502,
+     "recall": 0.923723,
+     "f1": 0.931546
+    },
+    "ours_f1": 0.931545518701482
+   },
+   "resource": {
+    "melt": {
+     "precision": 0.937126,
+     "recall": 0.921944,
+     "f1": 0.929473
+    },
+    "ours_f1": 0.9294729027468449
+   },
+   "class": {
+    "melt": {
+     "precision": 1.0,
+     "recall": 0.933333,
+     "f1": 0.965517
+    },
+    "ours_f1": 0.9655172413793104
+   },
+   "property": {
+    "melt": {
+     "precision": 0.981818,
+     "recall": 0.964286,
+     "f1": 0.972973
+    },
+    "ours_f1": 0.972972972972973
+   }
+  },
+  "mean": {
+   "all": 0.8658469999999999,
+   "resource": 0.864588,
+   "class": 0.8822338000000001,
+   "property": 0.9735178
+  }
+ },
+ "first-run": {
+  "marvelcinematicuniverse-marvel": {
+   "all": {
+    "melt": {
+     "precision": 0.864808,
+     "recall": 0.744898,
+     "f1": 0.800387
+    },
+    "ours_f1": 0.8003869719445342
+   },
+   "resource": {
+    "melt": {
+     "precision": 0.863572,
+     "recall": 0.742892,
+     "f1": 0.798699
+    },
+    "ours_f1": 0.7986991869918699
+   },
+   "class": {
+    "melt": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "ours_f1": 1.0
+   },
+   "property": {
+    "melt": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "ours_f1": 1.0
+   }
+  },
+  "memoryalpha-memorybeta": {
+   "all": {
+    "melt": {
+     "precision": 0.958159,
+     "recall": 0.931959,
+     "f1": 0.944878
+    },
+    "ours_f1": 0.9448776261641758
+   },
+   "resource": {
+    "melt": {
+     "precision": 0.958094,
+     "recall": 0.932222,
+     "f1": 0.944981
+    },
+    "ours_f1": 0.9449806423469109
+   },
+   "class": {
+    "melt": {
+     "precision": 1.0,
+     "recall": 0.714286,
+     "f1": 0.833333
+    },
+    "ours_f1": 0.8333333333333333
+   },
+   "property": {
+    "melt": {
+     "precision": 0.961538,
+     "recall": 0.943396,
+     "f1": 0.952381
+    },
+    "ours_f1": 0.9523809523809524
+   }
+  },
+  "memoryalpha-stexpanded": {
+   "all": {
+    "melt": {
+     "precision": 0.976998,
+     "recall": 0.955031,
+     "f1": 0.96589
+    },
+    "ours_f1": 0.9658897100625355
+   },
+   "resource": {
+    "melt": {
+     "precision": 0.978081,
+     "recall": 0.957101,
+     "f1": 0.967477
+    },
+    "ours_f1": 0.9674772927043657
+   },
+   "class": {
+    "melt": {
+     "precision": 0.9,
+     "recall": 0.692308,
+     "f1": 0.782609
+    },
+    "ours_f1": 0.7826086956521738
+   },
+   "property": {
+    "melt": {
+     "precision": 0.95122,
+     "recall": 0.95122,
+     "f1": 0.95122
+    },
+    "ours_f1": 0.9512195121951219
+   }
+  },
+  "starwars-swg": {
+   "all": {
+    "melt": {
+     "precision": 0.935176,
+     "recall": 0.875112,
+     "f1": 0.904147
+    },
+    "ours_f1": 0.9041474654377881
+   },
+   "resource": {
+    "melt": {
+     "precision": 0.933594,
+     "recall": 0.872263,
+     "f1": 0.901887
+    },
+    "ours_f1": 0.9018867924528302
+   },
+   "class": {
+    "melt": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "ours_f1": 1.0
+   },
+   "property": {
+    "melt": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "ours_f1": 1.0
+   }
+  },
+  "starwars-swtor": {
+   "all": {
+    "melt": {
+     "precision": 0.940967,
+     "recall": 0.925822,
+     "f1": 0.933333
+    },
+    "ours_f1": 0.9333333333333333
+   },
+   "resource": {
+    "melt": {
+     "precision": 0.938669,
+     "recall": 0.924153,
+     "f1": 0.931354
+    },
+    "ours_f1": 0.9313543599257884
+   },
+   "class": {
+    "melt": {
+     "precision": 1.0,
+     "recall": 0.933333,
+     "f1": 0.965517
+    },
+    "ours_f1": 0.9655172413793104
+   },
+   "property": {
+    "melt": {
+     "precision": 0.981818,
+     "recall": 0.964286,
+     "f1": 0.972973
+    },
+    "ours_f1": 0.972972972972973
+   }
+  },
+  "mean": {
+   "all": 0.909727,
+   "resource": 0.9088796,
+   "class": 0.9162918,
+   "property": 0.9753147999999999
+  }
+ }
+}

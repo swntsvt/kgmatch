@@ -15,3 +15,6 @@ predictions.csv
 llm_decisions.jsonl
 results/kgtrack_check/
 results/kgtrack_ablation/
+
+# MELT scorer build output (compiled classes, escaped alignment copies)
+results/kgtrack_generic/step6/melt/build/
