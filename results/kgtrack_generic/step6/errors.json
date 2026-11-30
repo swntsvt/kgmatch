@@ -1,0 +1,696 @@
+{
+ "split": {
+  "marvelcinematicuniverse-marvel": {
+   "tp": 1004,
+   "fp": 155,
+   "fn": 319,
+   "reference": 1323,
+   "f1": 0.8090249798549557,
+   "causes": {
+    "anchor: exact-label target is wrong": {
+     "fn": 95,
+     "fp": 95,
+     "f1_if_fixed": 0.8855761482675262,
+     "gain": 0.07655116841257048
+    },
+    "anchor: re-pointed by the anchor check to a wrong page": {
+     "fn": 0,
+     "fp": 0,
+     "f1_if_fixed": 0.8090249798549557,
+     "gain": 0.0
+    },
+    "auto-accept: wrong target": {
+     "fn": 6,
+     "fp": 6,
+     "f1_if_fixed": 0.8138597904915391,
+     "gain": 0.00483481063658342
+    },
+    "lost in the 1:1 step": {
+     "fn": 2,
+     "fp": 0,
+     "f1_if_fixed": 0.8099838969404187,
+     "gain": 0.0009589170854630291
+    },
+    "no candidate: reference page never generated": {
+     "fn": 65,
+     "fp": 0,
+     "f1_if_fixed": 0.8394189242245779,
+     "gain": 0.030393944369622172
+    },
+    "rejected: reference page was a candidate but scored below the cut": {
+     "fn": 42,
+     "fp": 0,
+     "f1_if_fixed": 0.8288431061806656,
+     "gain": 0.019818126325709895
+    },
+    "LLM shortlist: reference page not among the 5 shown": {
+     "fn": 52,
+     "fp": 9,
+     "f1_if_fixed": 0.8364356435643564,
+     "gain": 0.027410663709400707
+    },
+    "LLM: answered none": {
+     "fn": 31,
+     "fp": 0,
+     "f1_if_fixed": 0.823716673298846,
+     "gain": 0.014691693443890319
+    },
+    "LLM: picked another candidate": {
+     "fn": 26,
+     "fp": 26,
+     "f1_if_fixed": 0.8299758259468172,
+     "gain": 0.020950846091861486
+    },
+    "outside page mapped to a reference target": {
+     "fn": 0,
+     "fp": 19,
+     "f1_if_fixed": 0.8152659358505886,
+     "gain": 0.006240955995632902
+    }
+   }
+  },
+  "memoryalpha-memorybeta": {
+   "tp": 6952,
+   "fp": 296,
+   "fn": 484,
+   "reference": 7436,
+   "f1": 0.9468809588667938,
+   "causes": {
+    "anchor: exact-label target is wrong": {
+     "fn": 91,
+     "fp": 91,
+     "f1_if_fixed": 0.9592754017978752,
+     "gain": 0.012394442931081384
+    },
+    "anchor: re-pointed by the anchor check to a wrong page": {
+     "fn": 22,
+     "fp": 22,
+     "f1_if_fixed": 0.949877417597385,
+     "gain": 0.0029964587305911783
+    },
+    "auto-accept: wrong target": {
+     "fn": 5,
+     "fp": 5,
+     "f1_if_fixed": 0.9475619722146554,
+     "gain": 0.0006810133478616365
+    },
+    "lost in the 1:1 step": {
+     "fn": 9,
+     "fp": 0,
+     "f1_if_fixed": 0.9475260328047369,
+     "gain": 0.0006450739379431081
+    },
+    "no candidate: reference page never generated": {
+     "fn": 151,
+     "fp": 0,
+     "f1_if_fixed": 0.9576002696326256,
+     "gain": 0.010719310765831769
+    },
+    "rejected: reference page was a candidate but scored below the cut": {
+     "fn": 138,
+     "fp": 0,
+     "f1_if_fixed": 0.956686007286466,
+     "gain": 0.009805048419672224
+    },
+    "LLM shortlist: reference page not among the 5 shown": {
+     "fn": 13,
+     "fp": 3,
+     "f1_if_fixed": 0.9480059888389819,
+     "gain": 0.0011250299721881074
+    },
+    "LLM: answered none": {
+     "fn": 46,
+     "fp": 0,
+     "f1_if_fixed": 0.9501697216564833,
+     "gain": 0.003288762789689481
+    },
+    "LLM: picked another candidate": {
+     "fn": 9,
+     "fp": 9,
+     "f1_if_fixed": 0.9481067828929446,
+     "gain": 0.0012258240261507902
+    },
+    "outside page mapped to a reference target": {
+     "fn": 0,
+     "fp": 166,
+     "f1_if_fixed": 0.9577076732332278,
+     "gain": 0.01082671436643401
+    }
+   }
+  },
+  "memoryalpha-stexpanded": {
+   "tp": 1323,
+   "fp": 29,
+   "fn": 57,
+   "reference": 1380,
+   "f1": 0.9685212298682283,
+   "causes": {
+    "anchor: exact-label target is wrong": {
+     "fn": 2,
+     "fp": 2,
+     "f1_if_fixed": 0.9699853587115667,
+     "gain": 0.0014641288433383526
+    },
+    "anchor: re-pointed by the anchor check to a wrong page": {
+     "fn": 3,
+     "fp": 3,
+     "f1_if_fixed": 0.9707174231332356,
+     "gain": 0.002196193265007307
+    },
+    "auto-accept: wrong target": {
+     "fn": 0,
+     "fp": 0,
+     "f1_if_fixed": 0.9685212298682283,
+     "gain": 0.0
+    },
+    "lost in the 1:1 step": {
+     "fn": 5,
+     "fp": 0,
+     "f1_if_fixed": 0.9704055535257582,
+     "gain": 0.001884323657529885
+    },
+    "no candidate: reference page never generated": {
+     "fn": 20,
+     "fp": 0,
+     "f1_if_fixed": 0.976017441860465,
+     "gain": 0.007496211992236712
+    },
+    "rejected: reference page was a candidate but scored below the cut": {
+     "fn": 11,
+     "fp": 0,
+     "f1_if_fixed": 0.972657674079475,
+     "gain": 0.004136444211246704
+    },
+    "LLM shortlist: reference page not among the 5 shown": {
+     "fn": 1,
+     "fp": 1,
+     "f1_if_fixed": 0.9692532942898974,
+     "gain": 0.0007320644216690653
+    },
+    "LLM: answered none": {
+     "fn": 15,
+     "fp": 0,
+     "f1_if_fixed": 0.9741536221332362,
+     "gain": 0.005632392265007891
+    },
+    "LLM: picked another candidate": {
+     "fn": 0,
+     "fp": 0,
+     "f1_if_fixed": 0.9685212298682283,
+     "gain": 0.0
+    },
+    "outside page mapped to a reference target": {
+     "fn": 0,
+     "fp": 23,
+     "f1_if_fixed": 0.9767441860465116,
+     "gain": 0.00822295617828328
+    }
+   }
+  },
+  "starwars-swg": {
+   "tp": 770,
+   "fp": 67,
+   "fn": 107,
+   "reference": 877,
+   "f1": 0.8984830805134189,
+   "causes": {
+    "anchor: exact-label target is wrong": {
+     "fn": 40,
+     "fp": 40,
+     "f1_if_fixed": 0.9451575262543758,
+     "gain": 0.046674445740956916
+    },
+    "anchor: re-pointed by the anchor check to a wrong page": {
+     "fn": 0,
+     "fp": 0,
+     "f1_if_fixed": 0.8984830805134189,
+     "gain": 0.0
+    },
+    "auto-accept: wrong target": {
+     "fn": 1,
+     "fp": 1,
+     "f1_if_fixed": 0.8996499416569429,
+     "gain": 0.001166861143524045
+    },
+    "lost in the 1:1 step": {
+     "fn": 3,
+     "fp": 0,
+     "f1_if_fixed": 0.9004076878276063,
+     "gain": 0.001924607314187421
+    },
+    "no candidate: reference page never generated": {
+     "fn": 10,
+     "fp": 0,
+     "f1_if_fixed": 0.9048723897911832,
+     "gain": 0.006389309277764377
+    },
+    "rejected: reference page was a candidate but scored below the cut": {
+     "fn": 17,
+     "fp": 0,
+     "f1_if_fixed": 0.9093009820912766,
+     "gain": 0.01081790157785778
+    },
+    "LLM shortlist: reference page not among the 5 shown": {
+     "fn": 13,
+     "fp": 3,
+     "f1_if_fixed": 0.9083526682134571,
+     "gain": 0.009869587700038207
+    },
+    "LLM: answered none": {
+     "fn": 16,
+     "fp": 0,
+     "f1_if_fixed": 0.9086705202312139,
+     "gain": 0.01018743971779501
+    },
+    "LLM: picked another candidate": {
+     "fn": 7,
+     "fp": 7,
+     "f1_if_fixed": 0.9066511085180864,
+     "gain": 0.008168028004667538
+    },
+    "outside page mapped to a reference target": {
+     "fn": 0,
+     "fp": 16,
+     "f1_if_fixed": 0.9069493521790342,
+     "gain": 0.00846627166561531
+    }
+   }
+  },
+  "starwars-swtor": {
+   "tp": 1002,
+   "fp": 65,
+   "fn": 85,
+   "reference": 1087,
+   "f1": 0.9303621169916434,
+   "causes": {
+    "anchor: exact-label target is wrong": {
+     "fn": 47,
+     "fp": 47,
+     "f1_if_fixed": 0.9740018570102136,
+     "gain": 0.04363974001857018
+    },
+    "anchor: re-pointed by the anchor check to a wrong page": {
+     "fn": 0,
+     "fp": 0,
+     "f1_if_fixed": 0.9303621169916434,
+     "gain": 0.0
+    },
+    "auto-accept: wrong target": {
+     "fn": 2,
+     "fp": 2,
+     "f1_if_fixed": 0.9322191272051996,
+     "gain": 0.0018570102135562205
+    },
+    "lost in the 1:1 step": {
+     "fn": 1,
+     "fp": 0,
+     "f1_if_fixed": 0.9308584686774942,
+     "gain": 0.0004963516858508266
+    },
+    "no candidate: reference page never generated": {
+     "fn": 20,
+     "fp": 0,
+     "f1_if_fixed": 0.9402023919043239,
+     "gain": 0.009840274912680469
+    },
+    "rejected: reference page was a candidate but scored below the cut": {
+     "fn": 10,
+     "fp": 0,
+     "f1_if_fixed": 0.9353049907578558,
+     "gain": 0.004942873766212386
+    },
+    "LLM shortlist: reference page not among the 5 shown": {
+     "fn": 2,
+     "fp": 1,
+     "f1_if_fixed": 0.9317865429234338,
+     "gain": 0.001424425931790374
+    },
+    "LLM: answered none": {
+     "fn": 0,
+     "fp": 0,
+     "f1_if_fixed": 0.9303621169916434,
+     "gain": 0.0
+    },
+    "LLM: picked another candidate": {
+     "fn": 3,
+     "fp": 3,
+     "f1_if_fixed": 0.9331476323119777,
+     "gain": 0.002785515320334331
+    },
+    "outside page mapped to a reference target": {
+     "fn": 0,
+     "fp": 12,
+     "f1_if_fixed": 0.9355742296918769,
+     "gain": 0.005212112700233473
+    }
+   }
+  }
+ },
+ "held-out": {
+  "marvelcinematicuniverse-marvel": {
+   "tp": 741,
+   "fp": 340,
+   "fn": 582,
+   "reference": 1323,
+   "f1": 0.6164725457570716,
+   "causes": {
+    "anchor: exact-label target is wrong": {
+     "fn": 62,
+     "fp": 62,
+     "f1_if_fixed": 0.668053244592346,
+     "gain": 0.0515806988352745
+    },
+    "anchor: re-pointed by the anchor check to a wrong page": {
+     "fn": 202,
+     "fp": 202,
+     "f1_if_fixed": 0.7845257903494177,
+     "gain": 0.16805324459234616
+    },
+    "auto-accept: wrong target": {
+     "fn": 6,
+     "fp": 6,
+     "f1_if_fixed": 0.6214642262895175,
+     "gain": 0.004991680532445919
+    },
+    "lost in the 1:1 step": {
+     "fn": 1,
+     "fp": 0,
+     "f1_if_fixed": 0.617047817047817,
+     "gain": 0.000575271290745416
+    },
+    "no candidate: reference page never generated": {
+     "fn": 65,
+     "fp": 0,
+     "f1_if_fixed": 0.6528959092750101,
+     "gain": 0.03642336351793851
+    },
+    "rejected: reference page was a candidate but scored below the cut": {
+     "fn": 56,
+     "fp": 0,
+     "f1_if_fixed": 0.6479674796747967,
+     "gain": 0.031494933917725176
+    },
+    "LLM shortlist: reference page not among the 5 shown": {
+     "fn": 52,
+     "fp": 10,
+     "f1_if_fixed": 0.6484055600981192,
+     "gain": 0.03193301434104767
+    },
+    "LLM: answered none": {
+     "fn": 94,
+     "fp": 0,
+     "f1_if_fixed": 0.6685348278622897,
+     "gain": 0.05206228210521813
+    },
+    "LLM: picked another candidate": {
+     "fn": 44,
+     "fp": 42,
+     "f1_if_fixed": 0.6525353283458022,
+     "gain": 0.036062782588730635
+    },
+    "outside page mapped to a reference target": {
+     "fn": 0,
+     "fp": 18,
+     "f1_if_fixed": 0.6211232187761945,
+     "gain": 0.0046506730191229195
+    }
+   }
+  },
+  "memoryalpha-memorybeta": {
+   "tp": 6910,
+   "fp": 391,
+   "fn": 526,
+   "reference": 7436,
+   "f1": 0.9377756666892855,
+   "causes": {
+    "anchor: exact-label target is wrong": {
+     "fn": 191,
+     "fp": 191,
+     "f1_if_fixed": 0.9636968175340979,
+     "gain": 0.02592115084481239
+    },
+    "anchor: re-pointed by the anchor check to a wrong page": {
+     "fn": 0,
+     "fp": 0,
+     "f1_if_fixed": 0.9377756666892855,
+     "gain": 0.0
+    },
+    "auto-accept: wrong target": {
+     "fn": 11,
+     "fp": 11,
+     "f1_if_fixed": 0.939268507837416,
+     "gain": 0.0014928411481305304
+    },
+    "lost in the 1:1 step": {
+     "fn": 10,
+     "fp": 0,
+     "f1_if_fixed": 0.938495965281074,
+     "gain": 0.0007202985917885707
+    },
+    "no candidate: reference page never generated": {
+     "fn": 109,
+     "fp": 0,
+     "f1_if_fixed": 0.9455745655395392,
+     "gain": 0.007798898850253755
+    },
+    "rejected: reference page was a candidate but scored below the cut": {
+     "fn": 42,
+     "fp": 0,
+     "f1_if_fixed": 0.9407943703904189,
+     "gain": 0.0030187037011334406
+    },
+    "LLM shortlist: reference page not among the 5 shown": {
+     "fn": 56,
+     "fp": 6,
+     "f1_if_fixed": 0.9421789409616554,
+     "gain": 0.0044032742723699725
+    },
+    "LLM: answered none": {
+     "fn": 95,
+     "fp": 0,
+     "f1_if_fixed": 0.94457928802589,
+     "gain": 0.006803621336604504
+    },
+    "LLM: picked another candidate": {
+     "fn": 12,
+     "fp": 11,
+     "f1_if_fixed": 0.9393404803908264,
+     "gain": 0.0015648137015409347
+    },
+    "outside page mapped to a reference target": {
+     "fn": 0,
+     "fp": 172,
+     "f1_if_fixed": 0.9488499828355647,
+     "gain": 0.011074316146279184
+    }
+   }
+  },
+  "memoryalpha-stexpanded": {
+   "tp": 1319,
+   "fp": 39,
+   "fn": 61,
+   "reference": 1380,
+   "f1": 0.9634769905040176,
+   "causes": {
+    "anchor: exact-label target is wrong": {
+     "fn": 9,
+     "fp": 9,
+     "f1_if_fixed": 0.9700511322132944,
+     "gain": 0.006574141709276837
+    },
+    "anchor: re-pointed by the anchor check to a wrong page": {
+     "fn": 0,
+     "fp": 0,
+     "f1_if_fixed": 0.9634769905040176,
+     "gain": 0.0
+    },
+    "auto-accept: wrong target": {
+     "fn": 2,
+     "fp": 2,
+     "f1_if_fixed": 0.9649379108838568,
+     "gain": 0.0014609203798392478
+    },
+    "lost in the 1:1 step": {
+     "fn": 2,
+     "fp": 0,
+     "f1_if_fixed": 0.9642335766423358,
+     "gain": 0.0007565861383181938
+    },
+    "no candidate: reference page never generated": {
+     "fn": 9,
+     "fp": 0,
+     "f1_if_fixed": 0.9668729523116126,
+     "gain": 0.0033959618075950493
+    },
+    "rejected: reference page was a candidate but scored below the cut": {
+     "fn": 1,
+     "fp": 0,
+     "f1_if_fixed": 0.963855421686747,
+     "gain": 0.0003784311827293996
+    },
+    "LLM shortlist: reference page not among the 5 shown": {
+     "fn": 12,
+     "fp": 1,
+     "f1_if_fixed": 0.9683521280465625,
+     "gain": 0.004875137542544872
+    },
+    "LLM: answered none": {
+     "fn": 24,
+     "fp": 0,
+     "f1_if_fixed": 0.9724837074583635,
+     "gain": 0.009006716954345961
+    },
+    "LLM: picked another candidate": {
+     "fn": 2,
+     "fp": 2,
+     "f1_if_fixed": 0.9649379108838568,
+     "gain": 0.0014609203798392478
+    },
+    "outside page mapped to a reference target": {
+     "fn": 0,
+     "fp": 25,
+     "f1_if_fixed": 0.9723553262071507,
+     "gain": 0.008878335703133122
+    }
+   }
+  },
+  "starwars-swg": {
+   "tp": 720,
+   "fp": 59,
+   "fn": 157,
+   "reference": 877,
+   "f1": 0.8695652173913043,
+   "causes": {
+    "anchor: exact-label target is wrong": {
+     "fn": 40,
+     "fp": 40,
+     "f1_if_fixed": 0.9178743961352658,
+     "gain": 0.048309178743961456
+    },
+    "anchor: re-pointed by the anchor check to a wrong page": {
+     "fn": 0,
+     "fp": 0,
+     "f1_if_fixed": 0.8695652173913043,
+     "gain": 0.0
+    },
+    "auto-accept: wrong target": {
+     "fn": 2,
+     "fp": 2,
+     "f1_if_fixed": 0.8719806763285024,
+     "gain": 0.0024154589371980784
+    },
+    "lost in the 1:1 step": {
+     "fn": 2,
+     "fp": 0,
+     "f1_if_fixed": 0.870928829915561,
+     "gain": 0.0013636125242566521
+    },
+    "no candidate: reference page never generated": {
+     "fn": 15,
+     "fp": 0,
+     "f1_if_fixed": 0.8797127468581687,
+     "gain": 0.010147529466864369
+    },
+    "rejected: reference page was a candidate but scored below the cut": {
+     "fn": 70,
+     "fp": 0,
+     "f1_if_fixed": 0.9154113557358055,
+     "gain": 0.04584613834450113
+    },
+    "LLM shortlist: reference page not among the 5 shown": {
+     "fn": 7,
+     "fp": 2,
+     "f1_if_fixed": 0.8753762793497892,
+     "gain": 0.005811061958484909
+    },
+    "LLM: answered none": {
+     "fn": 13,
+     "fp": 0,
+     "f1_if_fixed": 0.878370281605752,
+     "gain": 0.008805064214447711
+    },
+    "LLM: picked another candidate": {
+     "fn": 8,
+     "fp": 8,
+     "f1_if_fixed": 0.8792270531400966,
+     "gain": 0.009661835748792313
+    },
+    "outside page mapped to a reference target": {
+     "fn": 0,
+     "fp": 7,
+     "f1_if_fixed": 0.8732565191024864,
+     "gain": 0.003691301711182038
+    }
+   }
+  },
+  "starwars-swtor": {
+   "tp": 994,
+   "fp": 69,
+   "fn": 93,
+   "reference": 1087,
+   "f1": 0.9246511627906976,
+   "causes": {
+    "anchor: exact-label target is wrong": {
+     "fn": 47,
+     "fp": 47,
+     "f1_if_fixed": 0.9683720930232559,
+     "gain": 0.0437209302325583
+    },
+    "anchor: re-pointed by the anchor check to a wrong page": {
+     "fn": 0,
+     "fp": 0,
+     "f1_if_fixed": 0.9246511627906976,
+     "gain": 0.0
+    },
+    "auto-accept: wrong target": {
+     "fn": 5,
+     "fp": 5,
+     "f1_if_fixed": 0.9293023255813954,
+     "gain": 0.0046511627906977715
+    },
+    "lost in the 1:1 step": {
+     "fn": 0,
+     "fp": 0,
+     "f1_if_fixed": 0.9246511627906976,
+     "gain": 0.0
+    },
+    "no candidate: reference page never generated": {
+     "fn": 18,
+     "fp": 0,
+     "f1_if_fixed": 0.9335793357933581,
+     "gain": 0.008928173002660467
+    },
+    "rejected: reference page was a candidate but scored below the cut": {
+     "fn": 12,
+     "fp": 0,
+     "f1_if_fixed": 0.9306197964847364,
+     "gain": 0.005968633694038772
+    },
+    "LLM shortlist: reference page not among the 5 shown": {
+     "fn": 4,
+     "fp": 1,
+     "f1_if_fixed": 0.927078495123084,
+     "gain": 0.002427332332386456
+    },
+    "LLM: answered none": {
+     "fn": 5,
+     "fp": 0,
+     "f1_if_fixed": 0.9271461716937356,
+     "gain": 0.0024950089030379985
+    },
+    "LLM: picked another candidate": {
+     "fn": 2,
+     "fp": 2,
+     "f1_if_fixed": 0.9265116279069767,
+     "gain": 0.0018604651162791308
+    },
+    "outside page mapped to a reference target": {
+     "fn": 0,
+     "fp": 14,
+     "f1_if_fixed": 0.9307116104868914,
+     "gain": 0.006060447696193849
+    }
+   }
+  }
+ }
+}

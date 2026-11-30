@@ -581,6 +581,31 @@ Wiki pages, F1 on each pair's test split:
     and memoryalpha-memorybeta files malformed XML ("&" in 7–12 page titles). It now
     escapes them (2026-11-30), and the saved files were rewritten to match.
 
+### Error analysis of the frozen runs (2026-11-30)
+
+Details are in [step6_errors.md](results/kgtrack_generic/step6_errors.md), and the scripts
+in `results/kgtrack_generic/step6/`. Everything is computed on the test split.
+
+- **Where the split run's misses come from:**
+
+  | Stage | Share of misses | F1 if fixed |
+  |---|---:|---:|
+  | Pages that never reach the LLM (no candidate, or rejected) | 46% | +0.023 |
+  | Exact-label anchors on the wrong page | 29% | +0.037 |
+  | The LLM | 22% | +0.022 |
+
+- **Recurring patterns:**
+  - a plain title that is a disambiguation or homonym page ("Utah" against "Utah (State)");
+  - wiki naming conventions (Marvel's "Marvel's <Series> Season N M" episodes, swg's
+    "/Legends" subpages);
+  - duplicate pages in the query wiki.
+- **One reader (Claude) checked 90 sampled errors:** about a half to two-thirds are real. The
+  rest follow a reference convention, hit a duplicate page, or have a doubtful reference
+  entry. These verdicts need checking by a person.
+- **The partial reference judges only about 60% of the predictions.** A sample of unjudged
+  ones is 0.57–0.73 precise, against 0.95 on the judged part. This holds for every system
+  scored on the track.
+
 ### First run (hand-written prompt text, 2026-11-29)
 
 This run used the hand-written per-dataset prompt text (now `--prompt-text curated`). Its

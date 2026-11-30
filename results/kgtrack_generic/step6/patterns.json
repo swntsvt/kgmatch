@@ -1,0 +1,555 @@
+{
+ "split | no candidate: reference page never generated": {
+  "no shared word": 96,
+  "other": 44,
+  "disambiguation page": 6,
+  "qualifier variant": 120
+ },
+ "split | rejected: reference page was a candidate but scored below the cut": {
+  "no shared word": 73,
+  "other": 119,
+  "disambiguation page": 7,
+  "qualifier variant": 18,
+  "spelling variant": 1
+ },
+ "split | LLM shortlist: reference page not among the 5 shown": {
+  "no shared word": 44,
+  "other": 22,
+  "disambiguation page": 6,
+  "qualifier variant": 7,
+  "subpage variant": 2
+ },
+ "split | anchor: exact-label target is wrong": {
+  "no shared word": 27,
+  "disambiguation page": 84,
+  "qualifier variant": 50,
+  "other": 76,
+  "subpage variant": 38
+ },
+ "split | LLM: answered none": {
+  "disambiguation page": 10,
+  "qualifier variant": 14,
+  "other": 59,
+  "no shared word": 24,
+  "spelling variant": 1
+ },
+ "split | outside page mapped to a reference target": {
+  "other": 110,
+  "disambiguation page": 5,
+  "subpage variant": 2,
+  "qualifier variant": 119
+ },
+ "split | LLM: picked another candidate": {
+  "qualifier variant": 4,
+  "disambiguation page": 14,
+  "other": 16,
+  "subpage variant": 7,
+  "no shared word": 4
+ },
+ "split | auto-accept: wrong target": {
+  "disambiguation page": 4,
+  "other": 7,
+  "no shared word": 2,
+  "subpage variant": 1
+ },
+ "split | lost in the 1:1 step": {
+  "no shared word": 3,
+  "other": 7,
+  "spelling variant": 5,
+  "qualifier variant": 5
+ },
+ "held-out | LLM shortlist: reference page not among the 5 shown": {
+  "no shared word": 47,
+  "other": 37,
+  "disambiguation page": 8,
+  "qualifier variant": 39
+ },
+ "held-out | LLM: answered none": {
+  "no shared word": 64,
+  "other": 86,
+  "qualifier variant": 52,
+  "disambiguation page": 27,
+  "spelling variant": 2
+ },
+ "held-out | no candidate: reference page never generated": {
+  "no shared word": 93,
+  "other": 32,
+  "disambiguation page": 3,
+  "qualifier variant": 88
+ },
+ "held-out | rejected: reference page was a candidate but scored below the cut": {
+  "no shared word": 71,
+  "other": 88,
+  "disambiguation page": 4,
+  "qualifier variant": 18
+ },
+ "held-out | anchor: exact-label target is wrong": {
+  "no shared word": 27,
+  "disambiguation page": 58,
+  "other": 82,
+  "qualifier variant": 144,
+  "subpage variant": 38
+ },
+ "held-out | anchor: re-pointed by the anchor check to a wrong page": {
+  "disambiguation page": 192,
+  "spelling variant": 1,
+  "other": 2,
+  "no shared word": 4,
+  "qualifier variant": 3
+ },
+ "held-out | outside page mapped to a reference target": {
+  "disambiguation page": 3,
+  "other": 103,
+  "qualifier variant": 128,
+  "subpage variant": 2
+ },
+ "held-out | LLM: picked another candidate": {
+  "disambiguation page": 35,
+  "other": 15,
+  "no shared word": 7,
+  "subpage variant": 7,
+  "qualifier variant": 4
+ },
+ "held-out | auto-accept: wrong target": {
+  "other": 12,
+  "disambiguation page": 3,
+  "no shared word": 5,
+  "qualifier variant": 3,
+  "subpage variant": 3
+ },
+ "held-out | lost in the 1:1 step": {
+  "other": 7,
+  "spelling variant": 4,
+  "no shared word": 1,
+  "qualifier variant": 3
+ },
+ "split | anchor: re-pointed by the anchor check to a wrong page": {
+  "qualifier variant": 19,
+  "other": 6
+ },
+ "per_pair": {
+  "split | marvelcinematicuniverse-marvel | no candidate: reference page never generated": {
+   "no shared word": 46,
+   "other": 11,
+   "disambiguation page": 6,
+   "qualifier variant": 2
+  },
+  "split | marvelcinematicuniverse-marvel | rejected: reference page was a candidate but scored below the cut": {
+   "no shared word": 18,
+   "other": 15,
+   "disambiguation page": 7,
+   "qualifier variant": 2
+  },
+  "split | marvelcinematicuniverse-marvel | LLM shortlist: reference page not among the 5 shown": {
+   "no shared word": 33,
+   "other": 13,
+   "disambiguation page": 6
+  },
+  "split | marvelcinematicuniverse-marvel | anchor: exact-label target is wrong": {
+   "no shared word": 5,
+   "disambiguation page": 84,
+   "qualifier variant": 1,
+   "other": 5
+  },
+  "split | marvelcinematicuniverse-marvel | LLM: answered none": {
+   "disambiguation page": 10,
+   "qualifier variant": 4,
+   "other": 14,
+   "no shared word": 3
+  },
+  "split | marvelcinematicuniverse-marvel | outside page mapped to a reference target": {
+   "other": 12,
+   "disambiguation page": 5,
+   "subpage variant": 2
+  },
+  "split | marvelcinematicuniverse-marvel | LLM: picked another candidate": {
+   "qualifier variant": 2,
+   "disambiguation page": 14,
+   "other": 9,
+   "subpage variant": 1
+  },
+  "split | marvelcinematicuniverse-marvel | auto-accept: wrong target": {
+   "disambiguation page": 4,
+   "other": 2
+  },
+  "split | marvelcinematicuniverse-marvel | lost in the 1:1 step": {
+   "no shared word": 1,
+   "other": 1
+  },
+  "held-out | marvelcinematicuniverse-marvel | LLM shortlist: reference page not among the 5 shown": {
+   "no shared word": 26,
+   "other": 17,
+   "disambiguation page": 8,
+   "qualifier variant": 1
+  },
+  "held-out | marvelcinematicuniverse-marvel | LLM: answered none": {
+   "no shared word": 29,
+   "other": 27,
+   "qualifier variant": 11,
+   "disambiguation page": 27
+  },
+  "held-out | marvelcinematicuniverse-marvel | no candidate: reference page never generated": {
+   "no shared word": 53,
+   "other": 8,
+   "disambiguation page": 3,
+   "qualifier variant": 1
+  },
+  "held-out | marvelcinematicuniverse-marvel | rejected: reference page was a candidate but scored below the cut": {
+   "no shared word": 43,
+   "other": 6,
+   "disambiguation page": 4,
+   "qualifier variant": 3
+  },
+  "held-out | marvelcinematicuniverse-marvel | anchor: exact-label target is wrong": {
+   "no shared word": 5,
+   "disambiguation page": 52,
+   "other": 5
+  },
+  "held-out | marvelcinematicuniverse-marvel | anchor: re-pointed by the anchor check to a wrong page": {
+   "disambiguation page": 192,
+   "spelling variant": 1,
+   "other": 2,
+   "no shared word": 4,
+   "qualifier variant": 3
+  },
+  "held-out | marvelcinematicuniverse-marvel | outside page mapped to a reference target": {
+   "disambiguation page": 3,
+   "other": 12,
+   "qualifier variant": 1,
+   "subpage variant": 2
+  },
+  "held-out | marvelcinematicuniverse-marvel | LLM: picked another candidate": {
+   "disambiguation page": 35,
+   "other": 7,
+   "no shared word": 1,
+   "subpage variant": 1
+  },
+  "held-out | marvelcinematicuniverse-marvel | auto-accept: wrong target": {
+   "other": 2,
+   "disambiguation page": 3,
+   "no shared word": 1
+  },
+  "held-out | marvelcinematicuniverse-marvel | lost in the 1:1 step": {
+   "other": 1
+  },
+  "split | memoryalpha-memorybeta | anchor: re-pointed by the anchor check to a wrong page": {
+   "qualifier variant": 16,
+   "other": 6
+  },
+  "split | memoryalpha-memorybeta | no candidate: reference page never generated": {
+   "no shared word": 22,
+   "other": 24,
+   "qualifier variant": 105
+  },
+  "split | memoryalpha-memorybeta | rejected: reference page was a candidate but scored below the cut": {
+   "other": 78,
+   "no shared word": 46,
+   "qualifier variant": 13,
+   "spelling variant": 1
+  },
+  "split | memoryalpha-memorybeta | outside page mapped to a reference target": {
+   "qualifier variant": 102,
+   "other": 64
+  },
+  "split | memoryalpha-memorybeta | anchor: exact-label target is wrong": {
+   "other": 63,
+   "qualifier variant": 13,
+   "no shared word": 15
+  },
+  "split | memoryalpha-memorybeta | LLM: answered none": {
+   "other": 28,
+   "no shared word": 13,
+   "spelling variant": 1,
+   "qualifier variant": 4
+  },
+  "split | memoryalpha-memorybeta | LLM shortlist: reference page not among the 5 shown": {
+   "no shared word": 4,
+   "other": 2,
+   "qualifier variant": 7
+  },
+  "split | memoryalpha-memorybeta | LLM: picked another candidate": {
+   "no shared word": 3,
+   "other": 4,
+   "qualifier variant": 2
+  },
+  "split | memoryalpha-memorybeta | lost in the 1:1 step": {
+   "spelling variant": 4,
+   "other": 3,
+   "no shared word": 1,
+   "qualifier variant": 1
+  },
+  "split | memoryalpha-memorybeta | auto-accept: wrong target": {
+   "other": 3,
+   "no shared word": 2
+  },
+  "held-out | memoryalpha-memorybeta | LLM shortlist: reference page not among the 5 shown": {
+   "no shared word": 14,
+   "qualifier variant": 32,
+   "other": 10
+  },
+  "held-out | memoryalpha-memorybeta | LLM: answered none": {
+   "other": 37,
+   "qualifier variant": 33,
+   "no shared word": 23,
+   "spelling variant": 2
+  },
+  "held-out | memoryalpha-memorybeta | outside page mapped to a reference target": {
+   "qualifier variant": 106,
+   "other": 66
+  },
+  "held-out | memoryalpha-memorybeta | no candidate: reference page never generated": {
+   "other": 18,
+   "qualifier variant": 80,
+   "no shared word": 11
+  },
+  "held-out | memoryalpha-memorybeta | anchor: exact-label target is wrong": {
+   "other": 69,
+   "qualifier variant": 107,
+   "no shared word": 15
+  },
+  "held-out | memoryalpha-memorybeta | rejected: reference page was a candidate but scored below the cut": {
+   "no shared word": 19,
+   "other": 21,
+   "qualifier variant": 2
+  },
+  "held-out | memoryalpha-memorybeta | auto-accept: wrong target": {
+   "no shared word": 3,
+   "other": 6,
+   "qualifier variant": 2
+  },
+  "held-out | memoryalpha-memorybeta | LLM: picked another candidate": {
+   "no shared word": 5,
+   "other": 6,
+   "qualifier variant": 1
+  },
+  "held-out | memoryalpha-memorybeta | lost in the 1:1 step": {
+   "spelling variant": 4,
+   "no shared word": 1,
+   "other": 4,
+   "qualifier variant": 1
+  },
+  "split | memoryalpha-stexpanded | outside page mapped to a reference target": {
+   "other": 13,
+   "qualifier variant": 10
+  },
+  "split | memoryalpha-stexpanded | no candidate: reference page never generated": {
+   "no shared word": 9,
+   "other": 4,
+   "qualifier variant": 7
+  },
+  "split | memoryalpha-stexpanded | rejected: reference page was a candidate but scored below the cut": {
+   "other": 5,
+   "no shared word": 4,
+   "qualifier variant": 2
+  },
+  "split | memoryalpha-stexpanded | anchor: re-pointed by the anchor check to a wrong page": {
+   "qualifier variant": 3
+  },
+  "split | memoryalpha-stexpanded | LLM: answered none": {
+   "qualifier variant": 4,
+   "no shared word": 5,
+   "other": 6
+  },
+  "split | memoryalpha-stexpanded | lost in the 1:1 step": {
+   "no shared word": 1,
+   "other": 1,
+   "qualifier variant": 3
+  },
+  "split | memoryalpha-stexpanded | anchor: exact-label target is wrong": {
+   "other": 1,
+   "qualifier variant": 1
+  },
+  "split | memoryalpha-stexpanded | LLM shortlist: reference page not among the 5 shown": {
+   "other": 1
+  },
+  "held-out | memoryalpha-stexpanded | no candidate: reference page never generated": {
+   "no shared word": 5,
+   "qualifier variant": 2,
+   "other": 2
+  },
+  "held-out | memoryalpha-stexpanded | LLM shortlist: reference page not among the 5 shown": {
+   "other": 3,
+   "no shared word": 4,
+   "qualifier variant": 5
+  },
+  "held-out | memoryalpha-stexpanded | outside page mapped to a reference target": {
+   "other": 10,
+   "qualifier variant": 15
+  },
+  "held-out | memoryalpha-stexpanded | lost in the 1:1 step": {
+   "other": 1,
+   "qualifier variant": 1
+  },
+  "held-out | memoryalpha-stexpanded | LLM: answered none": {
+   "no shared word": 9,
+   "other": 9,
+   "qualifier variant": 6
+  },
+  "held-out | memoryalpha-stexpanded | anchor: exact-label target is wrong": {
+   "disambiguation page": 6,
+   "qualifier variant": 2,
+   "other": 1
+  },
+  "held-out | memoryalpha-stexpanded | auto-accept: wrong target": {
+   "qualifier variant": 1,
+   "no shared word": 1
+  },
+  "held-out | memoryalpha-stexpanded | rejected: reference page was a candidate but scored below the cut": {
+   "other": 1
+  },
+  "held-out | memoryalpha-stexpanded | LLM: picked another candidate": {
+   "qualifier variant": 1,
+   "no shared word": 1
+  },
+  "split | starwars-swg | LLM: answered none": {
+   "other": 11,
+   "no shared word": 3,
+   "qualifier variant": 2
+  },
+  "split | starwars-swg | anchor: exact-label target is wrong": {
+   "subpage variant": 24,
+   "qualifier variant": 6,
+   "other": 6,
+   "no shared word": 4
+  },
+  "split | starwars-swg | outside page mapped to a reference target": {
+   "other": 14,
+   "qualifier variant": 2
+  },
+  "split | starwars-swg | LLM shortlist: reference page not among the 5 shown": {
+   "no shared word": 7,
+   "subpage variant": 2,
+   "other": 4
+  },
+  "split | starwars-swg | rejected: reference page was a candidate but scored below the cut": {
+   "other": 14,
+   "no shared word": 3
+  },
+  "split | starwars-swg | no candidate: reference page never generated": {
+   "no shared word": 9,
+   "other": 1
+  },
+  "split | starwars-swg | LLM: picked another candidate": {
+   "other": 2,
+   "no shared word": 1,
+   "subpage variant": 4
+  },
+  "split | starwars-swg | lost in the 1:1 step": {
+   "other": 2,
+   "qualifier variant": 1
+  },
+  "split | starwars-swg | auto-accept: wrong target": {
+   "other": 1
+  },
+  "held-out | starwars-swg | rejected: reference page was a candidate but scored below the cut": {
+   "other": 51,
+   "qualifier variant": 12,
+   "no shared word": 7
+  },
+  "held-out | starwars-swg | LLM: answered none": {
+   "other": 10,
+   "no shared word": 1,
+   "qualifier variant": 2
+  },
+  "held-out | starwars-swg | anchor: exact-label target is wrong": {
+   "subpage variant": 24,
+   "qualifier variant": 6,
+   "other": 6,
+   "no shared word": 4
+  },
+  "held-out | starwars-swg | LLM: picked another candidate": {
+   "other": 2,
+   "subpage variant": 5,
+   "qualifier variant": 1
+  },
+  "held-out | starwars-swg | outside page mapped to a reference target": {
+   "other": 6,
+   "qualifier variant": 1
+  },
+  "held-out | starwars-swg | no candidate: reference page never generated": {
+   "no shared word": 14,
+   "other": 1
+  },
+  "held-out | starwars-swg | auto-accept: wrong target": {
+   "subpage variant": 2
+  },
+  "held-out | starwars-swg | LLM shortlist: reference page not among the 5 shown": {
+   "other": 4,
+   "no shared word": 3
+  },
+  "held-out | starwars-swg | lost in the 1:1 step": {
+   "other": 1,
+   "qualifier variant": 1
+  },
+  "split | starwars-swtor | no candidate: reference page never generated": {
+   "no shared word": 10,
+   "other": 4,
+   "qualifier variant": 6
+  },
+  "split | starwars-swtor | rejected: reference page was a candidate but scored below the cut": {
+   "no shared word": 2,
+   "other": 7,
+   "qualifier variant": 1
+  },
+  "split | starwars-swtor | anchor: exact-label target is wrong": {
+   "subpage variant": 14,
+   "qualifier variant": 29,
+   "other": 1,
+   "no shared word": 3
+  },
+  "split | starwars-swtor | outside page mapped to a reference target": {
+   "other": 7,
+   "qualifier variant": 5
+  },
+  "split | starwars-swtor | LLM: picked another candidate": {
+   "subpage variant": 2,
+   "other": 1
+  },
+  "split | starwars-swtor | auto-accept: wrong target": {
+   "subpage variant": 1,
+   "other": 1
+  },
+  "split | starwars-swtor | lost in the 1:1 step": {
+   "spelling variant": 1
+  },
+  "split | starwars-swtor | LLM shortlist: reference page not among the 5 shown": {
+   "other": 2
+  },
+  "held-out | starwars-swtor | no candidate: reference page never generated": {
+   "no shared word": 10,
+   "qualifier variant": 5,
+   "other": 3
+  },
+  "held-out | starwars-swtor | rejected: reference page was a candidate but scored below the cut": {
+   "no shared word": 2,
+   "other": 9,
+   "qualifier variant": 1
+  },
+  "held-out | starwars-swtor | anchor: exact-label target is wrong": {
+   "subpage variant": 14,
+   "qualifier variant": 29,
+   "other": 1,
+   "no shared word": 3
+  },
+  "held-out | starwars-swtor | auto-accept: wrong target": {
+   "other": 4,
+   "subpage variant": 1
+  },
+  "held-out | starwars-swtor | outside page mapped to a reference target": {
+   "other": 9,
+   "qualifier variant": 5
+  },
+  "held-out | starwars-swtor | LLM: picked another candidate": {
+   "subpage variant": 1,
+   "qualifier variant": 1
+  },
+  "held-out | starwars-swtor | LLM shortlist: reference page not among the 5 shown": {
+   "other": 3,
+   "qualifier variant": 1
+  },
+  "held-out | starwars-swtor | LLM: answered none": {
+   "no shared word": 2,
+   "other": 3
+  }
+ }
+}

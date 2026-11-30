@@ -1,0 +1,150 @@
+{
+ "split": {
+  "marvelcinematicuniverse-marvel": {
+   "query pages": 13751,
+   "reference pages": 1323,
+   "predictions": 2439,
+   "judged": 1159,
+   "predictions by llm": 644,
+   "judged by llm": 204,
+   "predictions by anchor": 1545,
+   "judged by anchor": 848,
+   "predictions by accept": 250,
+   "judged by accept": 107
+  },
+  "memoryalpha-memorybeta": {
+   "query pages": 36663,
+   "reference pages": 7436,
+   "predictions": 10442,
+   "judged": 7248,
+   "predictions by accept": 1105,
+   "judged by accept": 755,
+   "predictions by anchor": 8683,
+   "judged by anchor": 6118,
+   "predictions by llm": 654,
+   "judged by llm": 375
+  },
+  "memoryalpha-stexpanded": {
+   "query pages": 10741,
+   "reference pages": 1380,
+   "predictions": 2398,
+   "judged": 1352,
+   "predictions by llm": 166,
+   "judged by llm": 66,
+   "predictions by anchor": 2080,
+   "judged by anchor": 1189,
+   "predictions by accept": 152,
+   "judged by accept": 97
+  },
+  "starwars-swg": {
+   "query pages": 7708,
+   "reference pages": 877,
+   "predictions": 1991,
+   "judged": 837,
+   "predictions by llm": 632,
+   "judged by llm": 169,
+   "predictions by anchor": 1264,
+   "judged by anchor": 618,
+   "predictions by accept": 95,
+   "judged by accept": 50
+  },
+  "starwars-swtor": {
+   "query pages": 3345,
+   "reference pages": 1087,
+   "predictions": 2077,
+   "judged": 1067,
+   "predictions by anchor": 1873,
+   "judged by anchor": 994,
+   "predictions by accept": 94,
+   "judged by accept": 34,
+   "predictions by llm": 110,
+   "judged by llm": 39
+  },
+  "all": {
+   "query pages": 72208,
+   "reference pages": 12103,
+   "predictions": 19347,
+   "judged": 11663,
+   "predictions by llm": 2206,
+   "judged by llm": 853,
+   "predictions by anchor": 15445,
+   "judged by anchor": 9767,
+   "predictions by accept": 1696,
+   "judged by accept": 1043
+  }
+ },
+ "held-out": {
+  "marvelcinematicuniverse-marvel": {
+   "query pages": 13751,
+   "reference pages": 1323,
+   "predictions": 2470,
+   "judged": 1081,
+   "predictions by llm": 713,
+   "judged by llm": 167,
+   "predictions by anchor": 1545,
+   "judged by anchor": 846,
+   "predictions by accept": 212,
+   "judged by accept": 68
+  },
+  "memoryalpha-memorybeta": {
+   "query pages": 36663,
+   "reference pages": 7436,
+   "predictions": 10841,
+   "judged": 7301,
+   "predictions by accept": 1085,
+   "judged by accept": 586,
+   "predictions by llm": 1074,
+   "judged by llm": 596,
+   "predictions by anchor": 8682,
+   "judged by anchor": 6119
+  },
+  "memoryalpha-stexpanded": {
+   "query pages": 10741,
+   "reference pages": 1380,
+   "predictions": 2449,
+   "judged": 1358,
+   "predictions by anchor": 2080,
+   "judged by anchor": 1190,
+   "predictions by llm": 186,
+   "judged by llm": 72,
+   "predictions by accept": 183,
+   "judged by accept": 96
+  },
+  "starwars-swg": {
+   "query pages": 7708,
+   "reference pages": 877,
+   "predictions": 1720,
+   "judged": 779,
+   "predictions by anchor": 1264,
+   "judged by anchor": 618,
+   "predictions by llm": 310,
+   "judged by llm": 105,
+   "predictions by accept": 146,
+   "judged by accept": 56
+  },
+  "starwars-swtor": {
+   "query pages": 3345,
+   "reference pages": 1087,
+   "predictions": 2103,
+   "judged": 1063,
+   "predictions by anchor": 1873,
+   "judged by anchor": 994,
+   "predictions by accept": 128,
+   "judged by accept": 47,
+   "predictions by llm": 102,
+   "judged by llm": 22
+  },
+  "all": {
+   "query pages": 72208,
+   "reference pages": 12103,
+   "predictions": 19583,
+   "judged": 11582,
+   "predictions by llm": 2385,
+   "judged by llm": 962,
+   "predictions by anchor": 15444,
+   "judged by anchor": 9767,
+   "predictions by accept": 1754,
+   "judged by accept": 853
+  }
+ }
+}
