@@ -14,6 +14,62 @@ The paper lives in `paper/`:
   files.
 - **Build:** `latexmk -pdf main.tex`.
 
+## Target journal (decided 2026-12-01)
+
+**The user's constraints:**
+- the paper must be **accepted by April 2027**, because the PhD depends on it;
+- **Scopus indexing is enough**;
+- the budget is at most 60k INR, and **free is preferred**.
+
+**Choices:**
+- **First choice: *International Journal of Information Technology*** (Springer, the official
+  journal of BVICAM, India).
+  - It is Scopus-indexed and hybrid, so the subscription route is free.
+  - Its median time from submission to first decision is 21 days.
+  - Submission: <https://www.editorialmanager.com/BJIT>.
+- **Fallback, formatted in advance: *SN Computer Science*** (Springer).
+  - It is Scopus-indexed and hybrid, so it is also free.
+  - Its median time to first decision is 41 days, though some authors report very slow cases.
+- **Not affordable:**
+  - *Semantic Web* (fee US$2,100 or more);
+  - *IJMSO* (open access only since August 2026, €1,700).
+- **Not chosen:** *TGDK* (Dagstuhl) has no fees, but its Scopus indexing is unconfirmed.
+
+**IJIT's rules** (read from its submission guidelines on 2026-12-01):
+- **Double-blind review.** The manuscript must be anonymised:
+  - no author names or affiliations;
+  - no self-identifying citations or links;
+  - a separate title page, with the acknowledgements on it.
+- **Abstract** of 150–250 words, and **4–6 keywords**.
+- **A "Statements and Declarations" section is required.** It covers funding, competing
+  interests, and data, material and code availability. Without it, the submission is
+  returned.
+- **Format:** Word or LaTeX, with Springer Nature's LaTeX template recommended. References
+  are numbered (`sn-basic.bst`), with full DOI links.
+- **Headings:** decimal, at most three levels. Online appendices are submitted as
+  "Online Resource" supplementary files.
+- **No splitting one study across several submissions ("salami-slicing").** So the work
+  goes out as **one paper**, not a KG-track paper and a Bio-ML paper.
+- **LLM use must be documented in the Methods section.**
+  - Copy-editing needs no declaration, but generated content does.
+  - Two things need declaring:
+    - the matcher's own LLM (Gemma), already described in §3;
+    - **the AI-assisted drafting of this manuscript** (Claude). The authors must review all
+      the text and take responsibility for it.
+  - The hand verdicts in §7 were also made by Claude. The paper must say so, together with
+    the person's check.
+- **No length limit is stated.** Keep the main text focused, and move the prompts and the
+  reproducibility details into Online Resources.
+
+**Timeline to acceptance by April 2027:**
+
+| When | What |
+|---|---|
+| by about 20 Dec 2026 | Bio-ML 2024 added; the draft complete in Springer's template; anonymised; declarations written; hand verdicts checked by a person; citations verified |
+| late Dec 2026 | submit to IJIT; optionally post an arXiv preprint |
+| mid/late Jan 2027 | first decision (median 21 days); if rejected, resubmit to SN Computer Science within a week |
+| Feb–Mar 2027 | one revision round, answered within days, then acceptance |
+
 ## Working title
 
 *Spending the LLM only where it matters: a routed three-phase matcher for knowledge graphs and
@@ -103,8 +159,9 @@ Each has its source URL, copied from the README's comparison section.
 
 ## Open decisions (the user's)
 
-1. **Target journal:** this sets the template, the length and the citation style. Until it
-   is chosen, the draft uses the plain `article` class with natbib.
+1. **Target journal: decided.** IJIT, with SN Computer Science as the fallback (see above).
+   The draft moves to Springer Nature's LaTeX template once its download is approved; until
+   then it uses the plain `article` class.
 2. **Which Bio-ML edition leads the comparison table:**
    - the plan recommends 2024, where the current systems report;
    - 2022 stays alongside;
