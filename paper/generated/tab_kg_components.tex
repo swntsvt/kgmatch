@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{KG track, component ablations without new LLM calls (split setting, test split, mean of five pairs, accept 99\%, budget 2\%). Floor: F1 without the LLM. Ceiling: F1 if every LLM answer were right. Calls: page questions and anchor checks.}
+\label{tab:kg-components}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Variant & Floor & Ceiling & LLM calls \\
+\midrule
+All components & 0.853 & 0.942 & 12,188 \\
+Without the pair scorer (route on fused score) & 0.832 & 0.927 & 30,896 \\
+Without link-based candidates & 0.864 & 0.928 & 8,557 \\
+Without dense scores & 0.855 & 0.936 & 16,084 \\
+Hub cut 250 in-links & 0.833 & 0.942 & 12,052 \\
+Hub cut 4,000 in-links & 0.840 & 0.940 & 11,165 \\
+\bottomrule
+\end{tabular}
+\end{table}

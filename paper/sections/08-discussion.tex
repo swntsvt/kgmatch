@@ -1,13 +1,50 @@
 \section{Discussion}
 \label{sec:discussion}
 
-\outline{To write. Planned points:}
+\paragraph{Where the LLM is worth calling.} A local 26B model, asked only about close calls,
+improves on the same pipeline without the LLM on every task except neoplasms under the benchmark
+protocol, at a cost of hours on one laptop. The error analysis shows where the remaining errors are. On the KG track they
+lie mostly before the LLM: in candidate generation, in the reject cut and in exact-label anchors
+on disambiguation pages. Cheap signals that the pipeline already computes, such as a target's
+``label (qualifier)'' siblings or its page type, could catch many of them. On Bio-ML the LLM's
+remaining errors are mainly over-strict refusals, which a rule that an implied qualifier does not
+narrow a term, or the target's synonyms passed as evidence, might reduce. Both are hypotheses for
+future work, not tested here, since the method stayed frozen.
+
+\paragraph{What labels buy.} With 20\% of each reference as labels the KG matcher learns its
+scorer, router, thresholds and solved examples, and it is competitive with the best systems that
+use none. Without the pair's own labels it loses \KgHeldMinusSplit{}, almost all of it through one
+pooled decision on one pair. Two lessons follow. Absolute score thresholds fit some pairs badly, because
+each pair's scores sit on a different scale; thresholds set from a pair's own unlabelled scores
+raise the best reachable F1, though at about twice the LLM calls. And any decision pooled
+over training pairs should be pooled over pairs, not over items, so that one unusual pair cannot
+decide it for all.
+
+\paragraph{Choosing settings on validation.} Committing decision rules before seeing any answer,
+and then freezing the configuration, kept every reported number honest: nothing was tuned on test.
+The ablation also shows the limits of validation. Effects of about two points on a few hundred
+questions did not hold on test, and only the large ones did; deciding on pooled questions with a
+margin, rather than per task, guards against chasing noise. Hand-written, dataset-specific prompt
+text did not help on the KG track or on Bio-ML, which makes the matcher easier to apply to a new
+pair. Anatomy is the exception: there the frozen settings, which also drop hand-written string
+rules, score below the hand-written run (Online Resource~1).
+
+\paragraph{Recommendations for evaluations with partial references.} When the reference covers
+only part of the source entities, a matcher that maps more of them is penalised for every correct
+mapping the reference lacks. We suggest reporting, alongside the official score, (i)~the score
+restricted to source entities in the reference, (ii)~the share of the output the reference can
+judge, and (iii)~a hand-checked sample of the unjudged output. Evaluators should also honour
+benchmark annotations such as Bio-ML's \texttt{use\_in\_alignment}, and check their scorer against
+the official one; ours agreed with MELT and DeepOnto on every count.
+
+\paragraph{Limitations.}
 \begin{itemize}[nosep]
-  \item \outline{When the LLM helps, and what it costs; where the cheap phases already suffice.}
-  \item \outline{Labels: what 20\% buys; what fails without them; label-free thresholds.}
-  \item \outline{Choosing on validation: only large effects transfer; pooled decisions with margins.}
-  \item \outline{Recommendations for benchmark users: report reference-sources-only alongside the
-        official score; honour use\_in\_alignment; hand-check unjudged output.}
-  \item \outline{Limitations: one LLM and one hardware setting; hand verdicts by few readers;
-        partial references; Anatomy's labelled use; post-hoc analyses only as ablations.}
+  \item One LLM, quantised, on one machine; other models may shift the balance between the phases.
+  \item The hand judgements cover small seeded samples (30 per group), so their intervals are
+        wide, and were first made by an AI assistant (Section~\ref{sec:protocol-ai}).
+  \item The KG results use 20\% of each reference; the label-free setting is weaker.
+  \item On Anatomy, an unsupervised track, we used 20\% of the reference for validation, so its
+        results are reported separately (Online Resource~1).
+  \item Analyses made after the runs are labelled as such and were not used to change the method.
+  \item \todo{Bio-ML 2024: add once scored.}
 \end{itemize}

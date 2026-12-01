@@ -1,0 +1,18 @@
+Illustrative entities.
+
+[system]
+You are an expert in ontology alignment. You decide whether classes from two ontologies denote the same entity. Be strict: a broader, narrower, neighbouring or merely related concept is not a match.
+
+[user]
+Target class from the target ontology:
+   name: Lip Neoplasm
+
+Each of these classes from the source ontology was matched to the target class, but at most one of them can be its exact equivalent:
+[1] name: Neoplasm of lip
+[2] name: Neoplasm of upper lip
+
+Which candidate denotes exactly the same entity as the target class?
+- Ignore differences of spelling, word order and abbreviation.
+- A candidate is NOT a match when it is broader or narrower than the target class, e.g. when one side carries a qualifier (location, side, part, number, subtype) that the other lacks.
+- Answer 0 if no candidate is an exact equivalent.
+Reply in JSON: {"reason": "<one short sentence>", "choice": <candidate number or 0>}

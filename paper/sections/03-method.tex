@@ -1,7 +1,7 @@
 \section{Method}
 \label{sec:method}
 
-\kgmatch{} decides each source entity in up to three phases (Figure~\todo{pipeline figure}).
+\kgmatch{} decides each source entity in up to three phases (Fig.~\ref{fig:pipeline}).
 Phase~1 finds string anchors and lexical candidates. Phase~2 re-ranks the candidates with dense
 embeddings and a router decides which sources are settled: accepted, rejected, or a
 \emph{close call}. Only close calls reach Phase~3, where a local LLM picks one of at most five
@@ -10,6 +10,33 @@ labelled validation split (Section~\ref{sec:protocol}); the LLM never sees refer
 except as the answers of three solved examples drawn from that split. The same skeleton serves
 ontologies and knowledge graphs; the knowledge-graph variant adds link-based candidates and a
 learned router (Section~\ref{sec:method-kg}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=4mm and 6mm, font=\footnotesize,
+  box/.style={draw, rounded corners, align=center, minimum height=9mm, text width=24mm},
+  outcome/.style={draw, dashed, rounded corners, align=center, minimum height=7mm, text width=20mm},
+  arr/.style={-{Latex[length=2mm]}}]
+\node[box] (p1) {Phase 1\\anchors; n-gram\\top-20 candidates};
+\node[box, right=of p1] (p2) {Phase 2\\dense re-ranking;\\shortlist of 5};
+\node[box, right=of p2] (r) {Router\\(thresholds or\\learned scorer)};
+\node[box, right=of r] (p3) {Phase 3\\local LLM: one\\candidate or none};
+\node[outcome, below=of p1] (a) {anchor accepted};
+\node[outcome, below=of r, xshift=-14mm] (acc) {auto-accept};
+\node[outcome, below=of r, xshift=14mm] (rej) {reject};
+\node[box, below=of p3] (c) {1:1 conflicts\\(anchors keep;\\LLM tiebreak)};
+\draw[arr] (p1) -- (p2);
+\draw[arr] (p2) -- (r);
+\draw[arr] (r) -- node[above]{close call} (p3);
+\draw[arr] (p1) -- (a);
+\draw[arr] (r) -- (acc);
+\draw[arr] (r) -- (rej);
+\draw[arr] (p3) -- (c);
+\end{tikzpicture}
+\caption{How \kgmatch{} decides a source entity. Only close calls reach the LLM; every threshold
+and the router are learned from the labelled validation split.}
+\label{fig:pipeline}
+\end{figure}
 
 \subsection{Phase 1: anchors and lexical candidates}
 \label{sec:method-p1}
@@ -34,12 +61,13 @@ SNOMED$\rightarrow$NCIt pharmacology), and synonym matches range from
 validation split reaches 0.97 over at least 10 matches, judged on the validation sources that
 the enabled earlier tiers leave. The string rules are generic: an earlier version carried
 hand-collected rules (a vertebra rewrite for Anatomy, a UK-to-US spelling list), which the
-frozen configuration drops (Section~\ref{sec:protocol-choices}).
-\todo{one sentence on why edit-distance anchors were rejected (10--77\% precise)}
+frozen configuration drops (Section~\ref{sec:protocol-choices}). There is no edit-distance tier:
+such anchors were not precise enough on any dataset we checked, because one character often
+matters (C4 against C5, type 1 against type 2).
 
 \paragraph{Candidates.} Every source gets its 20 nearest targets by TF-IDF cosine over character
 3--5-grams (word-bounded) of all labels and synonyms. This retriever was the best lexical method in
-our earlier comparison on Anatomy \todo{cite or drop}.
+our earlier comparison of candidate generators on Anatomy (under review).
 
 \subsection{Phase 2: dense re-ranking and routing}
 \label{sec:method-p2}

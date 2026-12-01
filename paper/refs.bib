@@ -1,8 +1,8 @@
-% References. Entries marked "VERIFY" have not yet been checked against the publisher's page:
-% authors, venue, year and pages must be confirmed before submission (see PLAN.md).
-% Entries without the mark were checked during this project (source given in a comment).
+% References, checked on 2026-12-01 against the sources named in each comment (publisher or
+% repository pages, arXiv, PubMed, DBLP). Fields that could not be confirmed are left out rather
+% than guessed. Mark any new entry "VERIFY" until it is checked (make_submission.py counts them).
 
-% checked: arXiv 2205.03447 and the ISWC 2022 proceedings listing (DOI below)
+% Springer DOI; arXiv 2205.03447
 @inproceedings{he2022bioml,
   author    = {He, Yuan and Chen, Jiaoyan and Dong, Hang and Jim{\'e}nez-Ruiz, Ernesto and Hadian, Ali and Horrocks, Ian},
   title     = {Machine Learning-Friendly Biomedical Datasets for Equivalence and Subsumption Ontology Matching},
@@ -15,7 +15,7 @@
   doi       = {10.1007/978-3-031-19433-7_33}
 }
 
-% checked: Zenodo record 13119437 (OAEI Bio-ML 2024, published 2024-07-28)
+% Zenodo record 13119437
 @misc{bioml2024data,
   title        = {{Bio-ML}: Machine Learning-Friendly Biomedical Datasets for Equivalence and Subsumption Ontology Matching (Version OAEI Bio-ML 2024)},
   howpublished = {Zenodo},
@@ -23,120 +23,160 @@
   doi          = {10.5281/zenodo.13119437}
 }
 
-% title checked: arXiv 2501.11441; authors VERIFY
-@misc{mila2025,
-  title         = {Ontology Matching with Large Language Models and Prioritized Depth-First Search},
-  author        = {VERIFY},
-  year          = {2025},
-  eprint        = {2501.11441},
-  archiveprefix = {arXiv},
-  note          = {VERIFY authors and venue}
+% arXiv 2501.11441; DBLP journals/inffus/TaboadaMAM25; Universidade de Santiago de Compostela repository
+@article{mila2025,
+  author  = {Taboada, Mar{\'i}a and Mart{\'i}nez, Diego and Arideh, Mohammed and Mosquera, Rosa},
+  title   = {Ontology Matching with Large Language Models and Prioritized Depth-First Search},
+  journal = {Information Fusion},
+  volume  = {123},
+  pages   = {103254},
+  year    = {2025}
 }
 
-% title checked: arXiv 2508.10703; authors and venue VERIFY
-@misc{genom2025,
-  title         = {{GenOM}: Ontology Matching with Description Generation and Large Language Model},
-  author        = {VERIFY},
-  year          = {2025},
-  eprint        = {2508.10703},
-  archiveprefix = {arXiv},
-  note          = {VERIFY authors and venue}
+% arXiv 2508.10703 (v3 states acceptance in World Wide Web, Springer, 2026)
+@article{genom2025,
+  author  = {Song, Yiping and Chen, Jiaoyan and Schmidt, Renate A.},
+  title   = {{GenOM}: Ontology Matching with Description Generation and Large Language Model},
+  journal = {World Wide Web},
+  year    = {2026},
+  note    = {Accepted; preprint arXiv:2508.10703}
 }
 
-% title checked: arXiv 2312.00326; authors and venue VERIFY
-@misc{agentom2023,
-  title         = {{Agent-OM}: Leveraging {LLM} Agents for Ontology Matching},
-  author        = {VERIFY},
-  year          = {2023},
-  eprint        = {2312.00326},
-  archiveprefix = {arXiv},
-  note          = {VERIFY authors and venue (PVLDB?)}
+% vldb.org PVLDB volume 18 page; arXiv 2312.00326
+@article{agentom2023,
+  author  = {Qiang, Zhangcheng and Wang, Weiqing and Taylor, Kerry},
+  title   = {{Agent-OM}: Leveraging {LLM} Agents for Ontology Matching},
+  journal = {Proceedings of the VLDB Endowment},
+  volume  = {18},
+  number  = {3},
+  pages   = {516--529},
+  year    = {2024},
+  doi     = {10.14778/3712221.3712222}
 }
 
-% arXiv 2404.10317; title, authors and venue VERIFY
+% arXiv 2404.10317 and DBLP (CoRR); no venue confirmed, so cited as a preprint
 @misc{llms4om2024,
+  author        = {Babaei Giglou, Hamed and D'Souza, Jennifer and Engel, Felix and Auer, S{\"o}ren},
   title         = {{LLMs4OM}: Matching Ontologies with Large Language Models},
-  author        = {VERIFY},
   year          = {2024},
   eprint        = {2404.10317},
-  archiveprefix = {arXiv},
-  note          = {VERIFY title, authors and venue}
+  archiveprefix = {arXiv}
 }
 
-% title checked: arXiv 2309.07172; authors and venue VERIFY
-@misc{he2023llmap,
-  title         = {Exploring Large Language Models for Ontology Alignment},
-  author        = {VERIFY},
-  year          = {2023},
-  eprint        = {2309.07172},
-  archiveprefix = {arXiv},
-  note          = {VERIFY authors and venue (ISWC 2023 posters?)}
+% arXiv 2309.07172; Oxford publication record (ISWC 2023 Posters and Demos)
+@inproceedings{he2023llmap,
+  author    = {He, Yuan and Chen, Jiaoyan and Dong, Hang and Horrocks, Ian},
+  title     = {Exploring Large Language Models for Ontology Alignment},
+  booktitle = {Proceedings of the ISWC 2023 Posters and Demos Track},
+  series    = {CEUR Workshop Proceedings},
+  year      = {2023},
+  note      = {arXiv:2309.07172}
 }
 
-@misc{deeponto,
-  title  = {{DeepOnto}: A Python Package for Ontology Engineering with Deep Learning},
-  author = {VERIFY},
-  year   = {VERIFY},
-  note   = {VERIFY all fields; software version used: deeponto 0.9.3 (PyPI)}
+% Oxford ORA and Exeter ORE records; Semantic Web journal page
+@article{deeponto,
+  author  = {He, Yuan and Chen, Jiaoyan and Dong, Hang and Horrocks, Ian and Allocca, Carlo and Kim, Taehun and Sapkota, Brahmananda},
+  title   = {{DeepOnto}: A {Python} Package for Ontology Engineering with Deep Learning},
+  journal = {Semantic Web},
+  volume  = {15},
+  number  = {5},
+  pages   = {1991--2004},
+  year    = {2024},
+  doi     = {10.3233/SW-243568}
 }
 
-@misc{melt,
-  title  = {{MELT} -- Matching {EvaLuation} Toolkit},
-  author = {VERIFY},
-  year   = {VERIFY},
-  note   = {VERIFY all fields; software version used: MELT 3.3}
+% Springer DOI; DBLP conf/i-semantics/HertlingPP19
+@inproceedings{melt,
+  author    = {Hertling, Sven and Portisch, Jan and Paulheim, Heiko},
+  title     = {{MELT} -- Matching {EvaLuation} Toolkit},
+  booktitle = {Semantic Systems. The Power of AI and Knowledge Graphs (SEMANTiCS 2019)},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {11702},
+  pages     = {231--245},
+  publisher = {Springer},
+  year      = {2019},
+  doi       = {10.1007/978-3-030-33220-4_17}
 }
 
-@misc{kgtrack,
-  title  = {The Knowledge Graph Track at {OAEI}},
-  author = {VERIFY},
-  year   = {VERIFY},
-  note   = {VERIFY full title, authors and venue}
+% Mannheim repository record; PMC 7250608; arXiv 2002.10283
+@inproceedings{kgtrack,
+  author    = {Hertling, Sven and Paulheim, Heiko},
+  title     = {The Knowledge Graph Track at {OAEI}: Gold Standards, Baselines, and the Golden Hammer Bias},
+  booktitle = {The Semantic Web -- ESWC 2020},
+  pages     = {343--359},
+  publisher = {Springer},
+  year      = {2020},
+  doi       = {10.1007/978-3-030-49461-2_20}
 }
 
-@misc{logmap,
-  title  = {{LogMap}: Logic-Based and Scalable Ontology Matching},
-  author = {VERIFY},
-  year   = {VERIFY},
-  note   = {VERIFY all fields}
+% Springer DOI; Oxford publication record
+@inproceedings{logmap,
+  author    = {Jim{\'e}nez-Ruiz, Ernesto and Cuenca Grau, Bernardo},
+  title     = {{LogMap}: Logic-Based and Scalable Ontology Matching},
+  booktitle = {The Semantic Web -- ISWC 2011},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {7031},
+  pages     = {273--288},
+  publisher = {Springer},
+  year      = {2011},
+  doi       = {10.1007/978-3-642-25073-6_18}
 }
 
-@misc{bertmap,
-  title  = {{BERTMap}: A {BERT}-Based Ontology Alignment System},
-  author = {VERIFY},
-  year   = {VERIFY},
-  note   = {VERIFY all fields}
+% AAAI OJS page
+@inproceedings{bertmap,
+  author    = {He, Yuan and Chen, Jiaoyan and Antonyrajah, Denvar and Horrocks, Ian},
+  title     = {{BERTMap}: A {BERT}-Based Ontology Alignment System},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume    = {36},
+  number    = {5},
+  pages     = {5684--5691},
+  year      = {2022},
+  doi       = {10.1609/aaai.v36i5.20510}
 }
 
-@misc{olala,
-  title  = {{OLaLa}: Ontology Matching with Large Language Models},
-  author = {VERIFY},
-  year   = {VERIFY},
-  note   = {VERIFY all fields}
+% Crossref / Mannheim repository record; arXiv 2311.03837
+@inproceedings{olala,
+  author    = {Hertling, Sven and Paulheim, Heiko},
+  title     = {{OLaLa}: Ontology Matching with Large Language Models},
+  booktitle = {Proceedings of the 12th Knowledge Capture Conference (K-CAP '23)},
+  pages     = {131--139},
+  publisher = {ACM},
+  year      = {2023},
+  doi       = {10.1145/3587259.3627571}
 }
 
-@misc{biolord,
-  title  = {{BioLORD-2023}: Semantic Textual Representations Fusing Large Language Models and Clinical Knowledge Graph Insights},
-  author = {VERIFY},
-  year   = {VERIFY},
-  note   = {VERIFY all fields; model used: FremyCompany/BioLORD-2023}
+% PubMed 38412333; PMC11339519
+@article{biolord,
+  author  = {Remy, Fran{\c{c}}ois and Demuynck, Kris and Demeester, Thomas},
+  title   = {{BioLORD-2023}: Semantic Textual Representations Fusing Large Language Models and Clinical Knowledge Graph Insights},
+  journal = {Journal of the American Medical Informatics Association},
+  volume  = {31},
+  number  = {9},
+  pages   = {1844--1855},
+  year    = {2024},
+  doi     = {10.1093/jamia/ocae029}
 }
 
-@misc{bge,
-  title  = {{C-Pack}: Packaged Resources to Advance General {Chinese} Embedding},
-  author = {VERIFY},
-  year   = {VERIFY},
-  note   = {VERIFY all fields; model used: BAAI/bge-large-en-v1.5}
+% arXiv 2309.07597 v5 (SIGIR 2024; ACM DOI)
+@inproceedings{bge,
+  author    = {Xiao, Shitao and Liu, Zheng and Zhang, Peitian and Muennighoff, Niklas and Lian, Defu and Nie, Jian-Yun},
+  title     = {{C-Pack}: Packed Resources For General {Chinese} Embeddings},
+  booktitle = {Proceedings of the 47th International ACM SIGIR Conference on Research and Development in Information Retrieval},
+  publisher = {ACM},
+  year      = {2024},
+  doi       = {10.1145/3626772.3657878}
 }
 
+% arXiv 2607.02770 (Gemma 4 Technical Report); Google model card
 @misc{gemma4,
-  title  = {Gemma 4 model card},
-  author = {VERIFY},
-  year   = {VERIFY},
-  note   = {VERIFY; model used: gemma4:26b (Ollama build gemma4:26b-a4b-it-q4\_K\_M, digest 5571076f)}
+  author        = {{Gemma Team}},
+  title         = {Gemma 4 Technical Report},
+  year          = {2026},
+  eprint        = {2607.02770},
+  archiveprefix = {arXiv}
 }
 
-% checked: URLs in README.md
+% URLs as in README.md
 @misc{oaei2025kg,
   title        = {{OAEI} 2025: Results of the Knowledge Graph Track},
   howpublished = {\url{https://oaei.ontologymatching.org/2025/results/knowledgegraph/index.html}},
@@ -164,5 +204,5 @@
 @misc{ollama,
   title        = {Ollama},
   howpublished = {\url{https://ollama.com}},
-  note         = {version 0.40.16}
+  note         = {Version 0.40.16}
 }

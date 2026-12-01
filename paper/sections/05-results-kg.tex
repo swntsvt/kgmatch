@@ -3,19 +3,41 @@
 
 \input{generated/tab_kg}
 
-\outline{Text to write. Points, all from Table~\ref{tab:kg} and results/kgtrack\_generic/step6\_results.md:}
-\begin{itemize}[nosep]
-  \item \outline{Split run (headline): \KgSplitMean{} \KgSplitMeanCI{}, against \KgSplitNoLlmMean{} without
-        the LLM; level with or ahead of DogMa and TIM on four pairs, behind TIM on Marvel by 0.01.
-        Caveat: DogMa and TIM use no labels.}
-  \item \outline{Cost: \KgSplitCalls{} LLM calls, \KgMinutesSplit{} minutes; held-out \KgHeldCalls{} calls.}
-  \item \outline{Held-out run: \KgHeldMean{} \KgHeldMeanCI{}, \KgHeldMinusSplit{} \KgHeldMinusSplitCI{}
-        against split; the loss is Marvel, analysed in Section~\ref{sec:errors}. The check-off column
-        (\KgHeldCheckOffMean{}) is post hoc.}
-  \item \outline{Generic vs hand-written prompt text: 0.911 vs 0.908 (first run).}
-  \item \outline{Component ablations from step 4 (replays, no new calls): pair scorer saves about 60\%
-        of calls; link-based candidates +0.05 on Marvel's ceiling; anchor check and 1:1 each +0.003;
-        label budget (10\%, 5\%). \todo{generate a table from step4/ablation\_summary.json}}
-  \item \outline{Classes and properties: whole-reference F1 0.882 and 0.974 (MELT).
-        \todo{generate}}
-\end{itemize}
+Table~\ref{tab:kg} gives the page-level F1 of both frozen runs on each pair's test split. With
+20\% of each reference as labels (the \emph{split} run), \kgmatch{} reaches a mean of
+\KgSplitMean{} \KgSplitMeanCI{}, against \KgSplitNoLlmMean{} for the same pipeline without the
+LLM. It is level with or ahead of the two best systems of OAEI 2025, DogMa and TIM, on every pair
+but Marvel, where TIM is slightly ahead. The comparison is not like-for-like in one respect: DogMa
+and TIM use no reference labels, whereas the split run learns its scorer, router and thresholds
+from 20\% of each reference. Classes and properties, which have too few reference pairs to tune
+anything, reach whole-reference F1 of \KgClassFscore{} and \KgPropertyFscore{}. MELT's evaluator
+reproduces every one of these figures exactly (Section~\ref{sec:protocol}).
+
+\paragraph{Cost.} The split run made \KgSplitCalls{} LLM calls, including classes, properties and
+anchor checks, and took \KgMinutesSplit{} minutes on one laptop. Most pages never reach the LLM:
+they are anchored, auto-accepted or rejected by the router.
+
+\paragraph{Generic prompt text.} The frozen prompts name each wiki only by its address and carry
+no dataset-specific text. An earlier run with hand-written descriptions of each wiki and franchise,
+look-alike examples and a rule about Marvel's episode titles scored \KgFirstRunMean{}, so the
+hand-written text bought nothing; on validation questions it was also the least accurate of the
+three texts compared (Section~\ref{sec:protocol-choices}).
+
+\paragraph{Without the pair's own labels.} The \emph{held-out} run learns everything from the
+other four pairs and scores \KgHeldMean{} \KgHeldMeanCI{}, a paired difference of
+\KgHeldMinusSplit{} \KgHeldMinusSplitCI{} from the split run. Almost all of the loss is on Marvel
+(Table~\ref{tab:kg}). Section~\ref{sec:errors} traces it to a single decision, the anchor-check
+gate. Computed after the runs from the saved answers, the held-out run would reach
+\KgHeldCheckOffMean{} with the anchor check off; this figure is not part of the frozen method and
+is reported only to locate the loss.
+
+\paragraph{Components.} Table~\ref{tab:kg-components} replays the routing without new LLM calls
+and reports, for each variant, the F1 without the LLM (floor), the F1 if every LLM answer were
+right (ceiling) and the number of calls. The pair scorer is what makes the approach affordable:
+it saves \KgScorerCallSaving\% of the calls that routing on the fused score alone would make, and
+raises the ceiling. Link-based candidates raise the ceiling further, mostly on Marvel, where many
+target pages share no word with their source, at the cost of more calls. Dense scores raise the ceiling and cut calls; the
+hub cut is robust from 250 to 4,000 in-links. Replays of the saved answers put the anchor check
+and the final 1:1 step at \KgAnchorCheckGain{} and \KgOneToOneGain{} each.
+
+\input{generated/tab_kg_components}

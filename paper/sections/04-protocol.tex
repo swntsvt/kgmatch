@@ -4,9 +4,11 @@
 \subsection{Datasets}
 \label{sec:protocol-data}
 
+\input{generated/tab_datasets}
+
 \paragraph{OAEI Knowledge Graph track.} The five DBkWik wiki pairs of the track's
-version~4~\cite{kgtrack}, read through the track's reference files:
-\todo{table of pairs with query pages and reference pages/classes/properties, generated}.
+version~4~\cite{kgtrack} (Table~\ref{tab:datasets}), read through the track's reference files;
+pages are queried from the wiki with fewer pages.
 The references are partial: a predicted pair is judged only when its source or its target
 appears in the reference, as MELT's evaluator does~\cite{melt}.
 
@@ -75,8 +77,9 @@ run unchanged (tag \texttt{ontology-paper-v1-bioml2024-r2}).
 \end{itemize}
 
 \subsection{Model and hardware}
-All runs used one Apple M4 Pro laptop \todo{memory, macOS version}, Ollama 0.40.16 and the same
-model build (digest \texttt{5571076f}). LLM answers are cached by prompt, so every run can be
+All runs used one Apple M4 Pro laptop with 64\,GB of memory, Ollama~0.40.16~\cite{ollama} with
+four parallel requests, and the same model build (digest \texttt{5571076f}); the model is the
+mixture-of-experts Gemma~4 26B-A4B~\cite{gemma4}. LLM answers are cached by prompt, so every run can be
 replayed exactly from its saved answers.
 
 \subsection{Use of AI tools}

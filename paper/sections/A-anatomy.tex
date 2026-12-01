@@ -1,10 +1,23 @@
 \section{OAEI Anatomy}
 \label{app:anatomy}
 
+OAEI Anatomy matches the Adult Mouse Anatomy to the anatomy part of the NCI Thesaurus, with a
+complete reference of 1,516 pairs. It is an unsupervised track, but \kgmatch{} uses 20\% of the
+source classes' reference pairs as its validation split, so its whole-reference score is not
+like-for-like with the systems in Table~\ref{tab:anatomy}; we report it here for completeness.
+
 \input{generated/tab_anatomy}
 
-\outline{Text to write, from results/ontology\_paper/step5\_anatomy.md: the frozen settings score
-\AnaFrozenOaei{} on the whole reference (first, hand-written run \AnaFirstOaei{}), with the highest
-precision listed (\AnaFrozenPrecision{}); below Matcha, above MILA. Causes: the label-variant tier
-fails its gate without the vertebra and spelling rules; BioLORD helps Phase 2; the examples cost
-\AnaExamplesOaei{} (without them \AnaNoExamplesOaei{}).}
+With the frozen generic settings, \kgmatch{} scores \AnaFrozenOaei{} on the whole reference, with
+the highest precision listed (\AnaFrozenPrecision{}). It is below the best OAEI system, Matcha,
+and above MILA's 70B result. The first run, with hand-written Anatomy text and two hand-written
+string rules (a vertebra rewrite and a UK-to-US spelling list), scored \AnaFirstOaei{}. Three
+changes explain the difference:
+\begin{itemize}[nosep]
+  \item without the hand-written string rules, the label-variant anchor tier finds too few
+        validation matches to pass its gate, so fewer classes are anchored;
+  \item the BioLORD encoder, chosen on validation, improves the Phase~2 ranking;
+  \item the LLM answers ``none'' more often. Without the solved examples the score is
+        \AnaNoExamplesOaei{}, a difference of \AnaExamplesOaei{}; a small Anatomy check made while
+        choosing the settings had predicted this direction.
+\end{itemize}

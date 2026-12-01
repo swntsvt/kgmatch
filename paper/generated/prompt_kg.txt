@@ -1,0 +1,39 @@
+Illustrative pages; one solved example shown (the runs use three).
+
+[system]
+You are an expert in knowledge graph matching. You decide whether pages from two wikis describe the same entity.
+
+[user]
+You match pages from two wikis: the Memory Alpha wiki and the Memory Beta wiki. For a Memory Alpha page, decide which candidate Memory Beta page describes exactly the same thing.
+- Pages about different things with the same or a similar name do not match (for example a work and its adaptation, a person and their family, a vehicle and its model, a place and an event).
+- A qualifier in parentheses names one specific sense, e.g. "Mercury (planet)"; a bare title may be another sense or a disambiguation page.
+- Ignore differences in spelling, word order and naming conventions between the two wikis.
+- Answer 0 if no candidate is the same thing.
+Reply in JSON: {"choice": <candidate number or 0>}
+
+Solved examples:
+
+Memory Alpha page:
+   name: Bound
+   type: episode
+   abstract: "Bound" was the fourteenth episode of the fourth season.
+Candidate Memory Beta pages:
+[1] name: Bound (episode)
+   type: Episode
+   abstract: Bound is an episode of Star Trek: Enterprise.
+[2] name: Bound
+   abstract: Bound may refer to:
+Answer: {"choice": 1}
+
+Question:
+Memory Alpha page:
+   name: Utah
+   type: state
+   abstract: Utah was a state of the United States of America.
+Candidate Memory Beta pages:
+[1] name: Utah
+   abstract: Utah may refer to:
+[2] name: Utah (State)
+   type: Location
+   abstract: Utah was a state in North America.
+Answer:

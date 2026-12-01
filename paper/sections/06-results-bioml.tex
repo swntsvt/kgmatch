@@ -2,28 +2,60 @@
 \label{sec:results-bioml}
 
 \input{generated/tab_bioml2022}
-\input{generated/tab_bioml_published}
 
-\outline{Text to write. Points, from results/ontology\_paper/step3\_results.md:}
-\begin{itemize}[nosep]
-  \item \outline{NCIt$\rightarrow$DOID: benchmark \BioNcitBench{}, above every official entry
-        (2022 and 2024); below MILA's 70B paper result; each phase adds.}
-  \item \outline{Neoplasms: \BioNeoBench{}, level with Matcha-DL; \BioNeoBenchRef{} on reference
-        sources, equal to MILA; but Phase 1 alone scores \BioNeoPhaseOneBench{} under the benchmark:
-        Section~\ref{sec:errors} explains why.}
-  \item \outline{Close calls sent to the LLM: \BioNcitCloseCalls{} and \BioNeoCloseCalls{}.}
-\end{itemize}
+Table~\ref{tab:bioml2022} reports the frozen runs on Bio-ML 2022 under our test protocol and under
+the official benchmark, and Table~\ref{tab:bioml-published} places the benchmark scores among
+published results. The LLM judged \BioNcitCloseCalls{} close calls on NCIt$\rightarrow$DOID and
+\BioNeoCloseCalls{} on neoplasms, over both splits.
+
+\paragraph{NCIt$\rightarrow$DOID.} Each phase improves on the one before, and the full pipeline
+scores \BioNcitBench{} under the benchmark, above every official entry of the 2022 and 2024
+editions. It is below the 70B-parameter MILA result reported in its paper~\cite{mila2025}. MILA's
+paper suggests that it matches only the source classes that appear in the reference; restricted to
+those classes, \kgmatch{} scores \BioNcitBenchRef{}.
+
+\paragraph{Neoplasms.} The full pipeline scores \BioNeoBench{}, level with the best 2022 entry,
+Matcha-DL, whose score lies inside our interval; restricted to reference sources it scores
+\BioNeoBenchRef{}, equal to MILA's paper result. Under the benchmark, however, Phase~1 alone
+scores \BioNeoPhaseOneBench{} and so ranks above the full pipeline. The LLM raises recall and
+accuracy, but most of the extra matches are for classes the reference leaves unmapped, which the
+benchmark counts as false positives; Section~\ref{sec:errors} examines how many of them are
+actually right.
+
+\input{generated/tab_bioml_published}
 
 \subsection{Bio-ML 2024}
 \label{sec:bioml2024}
-\todo{Runs start tonight (2026-12-01): ncit-doid-2024, neoplas-2024. Add the table from
-results/ontology\_paper/bioml2024/analysis.json (paired against 2022 on the same classes) and the
-DeepOnto check. Expected: NCIt$\rightarrow$DOID close to 2022; neoplasms without anchors (SNOMED
-semantic tags).}
+\todo{The runs ncit-doid-2024 and neoplas-2024 start on 2026-12-01. Add the table generated from
+results/ontology\_paper/bioml2024/analysis.json (paired against 2022 over the same classes), the
+DeepOnto check and the comparison with the 2024 entries. Expected from the dry run: NCIt$\rightarrow$DOID
+close to 2022; neoplasms without anchors, because the 2024 SNOMED labels carry the semantic tag.}
 
 \subsection{What the solved examples do}
+\label{sec:examples}
+
+The frozen prompts differ from our first, hand-written runs in two ways: the text (placeholder
+ontology names, the neutral ``ignore'' rule, generic string rules) and three solved examples. A
+labelled ablation, run after the frozen runs, removes only the examples
+(Table~\ref{tab:examples}).
+
+\begin{itemize}[nosep]
+  \item \emph{Text.} Replacing the hand-written text changes no Bio-ML test metric by more than
+        \TextEffectMaxPoints{} points.
+  \item \emph{Examples.} On neoplasms the examples account for the whole difference from the first
+        run: accuracy \NeoExamplesAcc{}, benchmark F1 \NeoExamplesBench{}, and benchmark F1 on
+        reference sources \NeoExamplesBenchRef{}. They make the LLM answer ``none'' less often,
+        which helps on mapped classes and adds benchmark false positives on unmapped ones. On
+        NCIt$\rightarrow$DOID they change nothing, and on Anatomy they change F1 by \AnaExamplesOaei{}
+        (Online Resource~1).
+  \item \emph{Validation versus test.} The settings were chosen on validation close calls
+        (Section~\ref{sec:protocol-choices}). Only the large effect transferred: the examples
+        gained \NeoExamplesCloseCallVal{} points of close-call accuracy on neoplasms validation
+        questions and \NeoExamplesCloseCallTest{} on test. The smaller per-task effects did not:
+        on NCIt$\rightarrow$DOID the examples moved validation accuracy by
+        \NcitExamplesCloseCallVal{} and test accuracy by \NcitExamplesCloseCallTest{}, and the
+        text by \NcitTextCloseCallVal{} and \NcitTextCloseCallTest{}. This supports deciding on
+        pooled questions with a margin rather than per task.
+\end{itemize}
+
 \input{generated/tab_examples}
-\outline{Points: on neoplasms the examples account for the whole change against the hand-written run
-(accuracy \NeoExamplesAcc{}, benchmark \NeoExamplesBench{}, reference sources \NeoExamplesBenchRef{});
-on NCIt$\rightarrow$DOID they change nothing; on Anatomy they cost \AnaExamplesOaei{}. Step 2's
-2-point per-task validation effects did not hold on test; the 4--5-point ones kept their sign.}

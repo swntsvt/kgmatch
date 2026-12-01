@@ -285,6 +285,181 @@ def anatomy():
     macro("AnaFrozenPrecision", f3(s["oaei_all"]["frozen"]["precision"]))
 
 
+def wilson(k, n, z=1.96):
+    p = k / n
+    centre, half = p + z * z / (2 * n), z * (p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5
+    return (centre - half) / (1 + z * z / n), (centre + half) / (1 + z * z / n)
+
+
+def kg_components():
+    """Component ablations (step 4, bounds without new LLM calls, accept 99%, budget 2%)."""
+    b = load(KG / "step4" / "bounds.json")
+    s = load(KG / "step4" / "ablation_summary.json")
+
+    def summary(per_pair):  # the file's own "mean" entry (floor and ceiling averaged, calls summed)
+        m = per_pair["mean"]
+        return m["floor"], m["ceiling"], m["calls"]
+
+    rows = []
+    variants = [("All components", summary(b["split accept 99.0% budget 2%"])),
+                ("Without the pair scorer (route on fused score)", summary(b["split without the pair scorer (fused score)"])),
+                ("Without link-based candidates", summary(b["split without link-based candidates"]))]
+    for key, name in (("without dense scores", "Without dense scores"), ("hub cut 250 in-links", "Hub cut 250 in-links"),
+                      ("hub cut 4,000 in-links", "Hub cut 4,000 in-links")):
+        v = s[key]
+        variants.append((name, (v["floor"], v["ceiling"], v["calls"])))
+    for name, (fl, ce, calls) in variants:
+        rows.append(" & ".join([name, f3(fl), f3(ce), f"{calls:,}"]))
+    table("tab_kg_components", "lrrr", r"Variant & Floor & Ceiling & LLM calls", rows,
+          "KG track, component ablations without new LLM calls (split setting, test split, mean of five "
+          "pairs, accept 99\\%, budget 2\\%). Floor: F1 without the LLM. Ceiling: F1 if every LLM answer "
+          "were right. Calls: page questions and anchor checks.",
+          "tab:kg-components")
+    base, noscorer = variants[0][1], variants[1][1]
+    macro("KgScorerCallSaving", f"{100 * (1 - base[2] / noscorer[2]):.0f}")
+    r = load(KG / "step4" / "replay_kgtrack.json")
+    mean_f1 = lambda d: sum(v["f1"] for k, v in d.items() if k != "schema" and isinstance(v, dict) and "f1" in v) / 5  # noqa: E731
+    macro("KgOneToOneGain", signed(mean_f1(r["as run"]) - mean_f1(r["no 1:1"])))
+    rr = load(KG / "step6" / "replay_runs.json")
+    macro("KgAnchorCheckGain", signed(-rr["split: anchor check off minus split: as run"]["diff"]))
+
+
+def errors_by_stage():
+    """Share of misses (FN) and false positives (FP) by stage: KG split run and both Bio-ML tasks."""
+    stages = ["Anchors and auto-accept", "Candidates and routing", "LLM", "1:1 step",
+              "Several reference targets", "Prediction outside the reference"]
+    kg_map = {"anchor: exact-label target is wrong": 0, "anchor: re-pointed by the anchor check to a wrong page": 0,
+              "auto-accept: wrong target": 0, "lost in the 1:1 step": 3,
+              "no candidate: reference page never generated": 1,
+              "rejected: reference page was a candidate but scored below the cut": 1,
+              "LLM shortlist: reference page not among the 5 shown": 2, "LLM: answered none": 2,
+              "LLM: picked another candidate": 2, "outside page mapped to a reference target": 5}
+    onto_map = {"anchor_wrong": 0, "accept_wrong": 0, "no_candidate": 1, "rejected": 1, "llm_shortlist": 2,
+                "llm_none": 2, "llm_other": 2, "one_to_one": 3, "several_targets": 4,
+                "outside_anchor": 5, "outside_accept": 5, "outside_llm": 5}
+    cols = {}
+    kg = load(KG / "step6" / "errors.json")["split"]
+    fn, fp = [0] * 6, [0] * 6
+    for pair in PAIRS:
+        for cause, v in kg[pair]["causes"].items():
+            fn[kg_map[cause]] += v["fn"]
+            fp[kg_map[cause]] += v["fp"]
+    cols["KG track (split)"] = (fn, fp)
+    onto = load(ONTO / "step4" / "errors.json")
+    for task in ("ncit-doid", "neoplas"):
+        fn, fp = [0] * 6, [0] * 6
+        for cause, v in onto[task]["causes"].items():
+            fn[onto_map[cause]] += v["fn"]
+            fp[onto_map[cause]] += v["fp"]
+        cols[TASK_NAME[task].replace(" neoplasms", "")] = (fn, fp)
+    pct = lambda x, tot: f"{100 * x / tot:.0f}\\%" if tot else "--"  # noqa: E731
+    rows = []
+    for i, st in enumerate(stages):
+        cells = [st]
+        for fn, fp in cols.values():
+            cells += [pct(fn[i], sum(fn)), pct(fp[i], sum(fp))]
+        rows.append(" & ".join(cells))
+    rows.append("MID")
+    rows.append(" & ".join(["Total (count)"] + [f"{sum(c[0]):,} & {sum(c[1]):,}" for c in cols.values()]))
+    header = (" & " + " & ".join(rf"\multicolumn{{2}}{{c}}{{{k}}}" for k in cols) + r" \\" + "\n"
+              + "Stage" + " & FN & FP" * len(cols))
+    table("tab_errors", "l" + "rr" * len(cols), header, rows,
+          "Where the errors come from, on the test splits of the frozen runs: the share of misses (FN) and "
+          "of false positives (FP) by the stage that caused them. Neoplasms is SNOMED$\\rightarrow$NCIt.",
+          "tab:errors")
+    neo = cols[TASK_NAME["neoplas"].replace(" neoplasms", "")]
+    macro("NeoSeveralTargetsFnShare", f"{100 * neo[0][4] / sum(neo[0]):.0f}")
+    kgc = cols["KG track (split)"]
+    macro("KgLlmFnShare", f"{100 * kgc[0][2] / sum(kgc[0]):.0f}")
+    macro("KgBeforeLlmFnShare", f"{100 * kgc[0][1] / sum(kgc[0]):.0f}")
+    macro("KgAnchorFnShare", f"{100 * kgc[0][0] / sum(kgc[0]):.0f}")
+
+
+def kg_coverage_and_llm():
+    c = load(KG / "step6" / "coverage.json")["split"]
+    pred = sum(v["predictions"] for v in c.values())
+    judged = sum(v["judged"] for v in c.values())
+    macro("KgJudgedShare", f"{100 * judged / pred:.0f}")
+    import csv
+    rows = [r for r in csv.DictReader(open(KG / "step6" / "manual_judgments.csv")) if r["group"] == "unjudged"]
+    n = len(rows)
+    correct = sum(r["verdict"] == "correct" for r in rows)
+    plausible = sum(r["verdict"] == "plausible" for r in rows)
+    lo, hi = wilson(correct, n)
+    macro("KgUnjudgedN", str(n))
+    macro("KgUnjudgedStrict", f"{correct / n:.2f}")
+    macro("KgUnjudgedStrictCI", f"({lo:.2f}--{hi:.2f})")
+    lo, hi = wilson(correct + plausible, n)
+    macro("KgUnjudgedLenient", f"{(correct + plausible) / n:.2f}")
+    macro("KgUnjudgedLenientCI", f"({lo:.2f}--{hi:.2f})")
+    e = load(KG / "step6" / "errors.json")["split"]
+    tp, fp = sum(e[p]["tp"] for p in PAIRS), sum(e[p]["fp"] for p in PAIRS)
+    macro("KgJudgedPrecision", f3(tp / (tp + fp)))
+    for run, d in (("Split", KG), ("Held", KG / "other-pairs")):
+        m = load(d / "marvelcinematicuniverse-marvel" / "metrics.json")["llm"]
+        macro(f"KgMarvelLlmAcc{run}", f"{m['test_reference_right'] / m['test_reference_questions']:.2f}")
+    melt = load(KG / "step6" / "melt" / "melt_vs_ours.json")["split"]["mean"]
+    macro("KgClassFscore", f3(melt["class"]))
+    macro("KgPropertyFscore", f3(melt["property"]))
+    held = load(KG / "step6" / "errors.json")["held-out"]["marvelcinematicuniverse-marvel"]["causes"]
+    macro("KgMarvelRepointBreaks", str(held["anchor: re-pointed by the anchor check to a wrong page"]["fn"]))
+
+
+def extra_numbers():
+    """Single figures cited in the text."""
+    r = load(KG / "step4" / "replay_kgtrack.json")
+    macro("KgFirstRunMean", f3(sum(v["f1"] for k, v in r["as run"].items() if k in PAIRS) / len(PAIRS)))
+    neo = load(ONTO / "neoplas" / "metrics.json")["benchmark"]["phase1_only"]["reference_sources_only"]
+    macro("BioNeoPhaseOneBenchRef", f3(neo["f1"]))
+    a = load(ONTO / "ablation_no_demos" / "analysis.json")
+    for task, key in (("neoplas", "Neo"), ("ncit-doid", "Ncit")):
+        for split in ("val", "test"):
+            cc = a[task]["close_call_accuracy"][split]
+            pts = lambda x: f"{100 * x:+.1f}".replace("-", "$-$")  # noqa: E731
+            macro(f"{key}ExamplesCloseCall{split.capitalize()}", pts(cc["frozen_minus_no_demos"]["value"]))
+            macro(f"{key}TextCloseCall{split.capitalize()}", pts(cc["no_demos_minus_first"]["value"]))
+    text_effect = max(abs(a[t][m]["no_demos_minus_first"]["value"]) for t in ("ncit-doid", "neoplas")
+                      for m in ("test_f1", "accuracy", "bench_all", "bench_ref"))
+    macro("TextEffectMaxPoints", f"{100 * text_effect:.1f}")
+    import csv
+    rows = list(csv.DictReader(open(ONTO / "step4" / "manual_judgments.csv")))
+    count = lambda g, v: sum(r["id"].rsplit("-", 1)[0] == g and r["verdict"] == v for r in rows)  # noqa: E731
+    size = lambda g: sum(r["id"].rsplit("-", 1)[0] == g for r in rows)  # noqa: E731
+    macro("OntoWrongN", str(size("wrong")))
+    macro("OntoWrongRefDoubtful", str(count("wrong", "reference doubtful")))
+    macro("OntoWrongKgmatch", str(count("wrong", "kgmatch wrong")))
+    macro("OntoNoneN", str(size("none")))
+    macro("OntoNoneTooStrict", str(count("none", "LLM too strict")))
+    macro("NcitOutsideEquivalent", str(count("outside_ncit", "equivalent")))
+    macro("NcitOutsideN", str(size("outside_ncit")))
+
+
+def datasets():
+    """Dataset sizes as the frozen runs saw them (query entities, reference pairs, labels used)."""
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from kgmatch.ontology import load_reference
+    from kgmatch.pipeline import PRESETS
+    rows = [r"\multicolumn{4}{@{}l}{\textit{OAEI Knowledge Graph track (v4): wiki pages}}"]
+    for pair, short in PAIRS.items():
+        m = load(KG / pair / "metrics.json")
+        ref_all = m["instances"]["phase1_2_3"]["all"]["reference"]
+        ref_test = m["instances"]["phase1_2_3"]["test"]["reference"]
+        rows.append(" & ".join([short, f"{m['routing']['queries']:,}", f"{ref_all:,}", f"{ref_all - ref_test:,}"]))
+    rows.append(r"\multicolumn{4}{@{}l}{\textit{Bio-ML 2022, semi-supervised: classes}}")
+    for task in ("ncit-doid", "neoplas"):
+        m = load(ONTO / task / "metrics.json")
+        sources = sum(m["test"]["routing"].values()) + m["validation"]["sources"]
+        test = sum(len(t) for t in load_reference(PRESETS[task]["reference"]).values())
+        train = sum(len(t) for t in load_reference(PRESETS[task]["validation_reference"]).values())
+        rows.append(" & ".join([TASK_NAME[task], f"{sources:,}", f"{test + train:,}", f"{train:,}"]))
+    table("tab_datasets", "lrrr", r"Dataset & Source entities & Reference pairs & Used as labels", rows,
+          "Datasets. Source entities are the query wiki's pages or the source ontology's classes. Labels: "
+          "for the KG track, the validation split (20\\% of each pair's reference pages); for Bio-ML, the "
+          "training mappings (30\\%). Everything else is test data.",
+          "tab:datasets")
+
+
 def scorer_checks():
     c = load(ONTO / "deeponto_check" / "comparison.json")
     macro("DeepOntoRuns", str(len(c)))
@@ -298,6 +473,11 @@ def main():
     examples_ablation()
     neoplasms_partial()
     anatomy()
+    kg_components()
+    errors_by_stage()
+    kg_coverage_and_llm()
+    extra_numbers()
+    datasets()
     scorer_checks()
     lines = ["% generated by paper/make_numbers.py from the stored results; do not edit"]
     lines += [rf"\newcommand{{\{k}}}{{{v}}}" for k, v in sorted(macros.items())]

@@ -1,5 +1,15 @@
 \section{Prompts}
 \label{app:prompts}
 
-\todo{Insert the exact prompt templates, generated from kgmatch/phase3\_llm.py and kgmatch/kg\_llm.py
-(close call, tiebreak, KG page question, anchor check), with one filled example each.}
+The prompts below are rendered by the code of the frozen runs (\texttt{paper/make\_prompts.py}),
+with illustrative entities and one solved example instead of three. Answers are constrained by a
+JSON schema; decoding uses temperature 0 and seed 0.
+
+\subsection*{Ontology close call (Bio-ML and Anatomy)}
+\VerbatimInput[breaklines,fontsize=\footnotesize]{generated/prompt_ontology.txt}
+
+\subsection*{Ontology 1:1 tiebreak}
+\VerbatimInput[breaklines,fontsize=\footnotesize]{generated/prompt_tiebreak.txt}
+
+\subsection*{Knowledge Graph track, page question}
+\VerbatimInput[breaklines,fontsize=\footnotesize]{generated/prompt_kg.txt}
