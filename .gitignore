@@ -19,6 +19,3 @@ results/kgtrack_ablation/
 # MELT scorer build output (compiled classes)
 results/kgtrack_generic/step6/melt/build/
 
-# Paper build output (latexmk -outdir=build)
-paper/build/
-paper/submission/
