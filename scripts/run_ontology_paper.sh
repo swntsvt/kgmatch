@@ -5,6 +5,7 @@
 #   scripts/run_ontology_paper.sh             # the default runs: ncit-doid, then neoplas
 #   scripts/run_ontology_paper.sh anatomy     # one run (Anatomy is the appendix run)
 #   scripts/run_ontology_paper.sh ncit-doid-no-demos neoplas-no-demos   # the no-examples ablation
+#   scripts/run_ontology_paper.sh anatomy-no-demos                      # the same ablation on Anatomy
 #   tmux attach -t kgontopaper                # watch; detach again with Ctrl-b d
 #
 # Starts Ollama in its own tmux window when it is not already running (4 parallel requests,
