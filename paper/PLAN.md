@@ -1,6 +1,20 @@
 # Paper plan (started 2026-12-01)
 
-**Status:**
+**Status (end of 2026-12-01):**
+- **All sections drafted.** They compile in Springer's template: 19 of 25 pages, abstract 224
+  words, 6 keywords, every citation checked.
+- **The checker still blocks on:**
+  - 24 TODO markers: authors and affiliations, the declarations, the person who checks the
+    hand verdicts and their agreement, the code link and licence, and the Bio-ML 2024 text;
+  - the reference to `tab:bioml2024`.
+- **After the Bio-ML 2024 runs:**
+  1. `venv/bin/python results/ontology_paper/bioml2024/analyse.py`
+  2. `paper/make_numbers.py`, which then writes `tab_bioml2024` and the macros
+     `\BioNcitBenchTwentyFour`, `\BioNeoBenchTwentyFour` and so on
+  3. `deeponto_check/compare.py`
+  4. write the 2024 paragraph in §6 and update the abstract, discussion and conclusion.
+
+**Earlier status:**
 - **Drafted:** a working draft of the method and the evaluation protocol.
 - **Outlined:** the other sections. Their tables are generated from the stored results.
 - **Pending:**

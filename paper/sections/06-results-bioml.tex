@@ -26,10 +26,17 @@ actually right.
 
 \subsection{Bio-ML 2024}
 \label{sec:bioml2024}
-\todo{The runs ncit-doid-2024 and neoplas-2024 start on 2026-12-01. Add the table generated from
-results/ontology\_paper/bioml2024/analysis.json (paired against 2022 over the same classes), the
-DeepOnto check and the comparison with the 2024 entries. Expected from the dry run: NCIt$\rightarrow$DOID
-close to 2022; neoplasms without anchors, because the 2024 SNOMED labels carry the semantic tag.}
+
+The 2024 edition keeps the 2022 mappings and split but adds context classes, which the official
+evaluation ignores and \kgmatch{} leaves out (Section~\ref{sec:protocol-data}); its SNOMED labels
+also carry the semantic tag. Table~\ref{tab:bioml2024} compares the frozen runs on both editions
+over the same classes.
+
+\input{generated/tab_bioml2024}
+
+\todo{Text once scored: the 2024 benchmark scores against the 2024 entries of
+Table~\ref{tab:bioml-published}; the effect of the semantic tags on neoplasms (no anchor tier passes
+its gate); the DeepOnto check of the 2024 runs.}
 
 \subsection{What the solved examples do}
 \label{sec:examples}

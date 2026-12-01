@@ -54,10 +54,10 @@ are four tiers, tried in order:
         sides;
   \item \emph{synonym variant}: the same after the variant rules.
 \end{enumerate}
-No tier is safe on every dataset: label variants that are 98--100\% precise on Anatomy and on our two
-Bio-ML tasks are 21--35\% precise on two other Bio-ML pairs (SNOMED$\rightarrow$FMA body and
-SNOMED$\rightarrow$NCIt pharmacology), and synonym matches range from
-80\% to 98\%. Each tier is therefore switched on per task only when its precision on the
+No tier is safe on every dataset: label variants that are almost always right on Anatomy and on
+our two Bio-ML tasks are often wrong on other Bio-ML pairs (SNOMED$\rightarrow$FMA body,
+SNOMED$\rightarrow$NCIt pharmacology), and the precision of synonym matches also varies by
+dataset. Each tier is therefore switched on per task only when its precision on the
 validation split reaches 0.97 over at least 10 matches, judged on the validation sources that
 the enabled earlier tiers leave. The string rules are generic: an earlier version carried
 hand-collected rules (a vertebra rewrite for Anatomy, a UK-to-US spelling list), which the
@@ -157,7 +157,7 @@ auto-accepts, then LLM picks.
 learned from the matched pair's reference: the fusion weight, the scorer and the router come from
 the other four pairs' references, no solved examples are shown, and the anchor-check decision
 pools the other pairs' fixes and breaks. Because each pair's scores sit on a different scale,
-absolute thresholds do not transfer between pairs; the held-out thresholds are instead set from
-the pair's own unlabelled scores. Auto-accept takes the largest group of top-scoring pages whose
+absolute thresholds learned on other pairs fit some pairs badly; the held-out thresholds are
+instead set from the pair's own unlabelled scores. Auto-accept takes the largest group of top-scoring pages whose
 mean router score is at least 0.97, and the reject cut loses at most 2\% of the expected matches,
 counting each page's top-five probability mass (capped at 1).

@@ -17,8 +17,8 @@ semi-supervised setting, where 30\% of the reference mappings are given for trai
 other 70\% are the test reference: NCIt$\rightarrow$DOID (diseases) and SNOMED~CT$\rightarrow$NCIt
 (neoplasms). We use the 2022 edition and the 2024 edition~\cite{bioml2024data}. The 2023 and
 2024 editions have the same equivalence mappings and the same train/test split as 2022, on
-larger ontologies: the added classes (8,927 and 17 for NCIt$\rightarrow$DOID; 11,700 and 6,291
-for neoplasms) are context marked \texttt{use\_in\_alignment = false}, which the official
+larger ontologies: the added classes (\NcitUnusedSource{} source and \NcitUnusedTarget{} target classes
+for NCIt$\rightarrow$DOID; \NeoUnusedSource{} and \NeoUnusedTarget{} for neoplasms) are context marked \texttt{use\_in\_alignment = false}, which the official
 evaluation ignores. With them left out, the scored task has exactly the 2022 classes; what
 changes is the superclass context and, on neoplasms, the SNOMED labels, which now carry their
 semantic tag (``\ldots{} (disorder)''). The references are partial too: only
@@ -27,7 +27,7 @@ semantic tag (``\ldots{} (disorder)''). The references are partial too: only
 \paragraph{OAEI Anatomy} (Online Resource~1). Mouse anatomy $\rightarrow$ NCI Thesaurus
 anatomy, with a complete reference of 1,516 pairs. It is an unsupervised track; our use of 20\%
 of its reference for validation makes its whole-reference score not comparable like-for-like,
-which is why it is reported in an appendix.
+which is why it is reported in Online Resource~1.
 
 \subsection{Splits}
 Each KG pair is split per pair with a fixed seed: one in five reference pages and one in five of
@@ -42,13 +42,15 @@ the test split is the rest, scored against the test reference. Anatomy's source 
 The prompt settings were chosen on validation questions only, by decision rules committed to the
 repository before any answer was seen.
 \begin{itemize}[nosep]
-  \item \emph{KG track} (558 validation questions in the split setting, 723 held-out): of the
+  \item \emph{KG track} (\KgSplitQuestions{} validation questions in the split setting,
+        \KgHeldQuestions{} held-out): of the
         two generic wiki texts, the more accurate (the simpler one within 1 point), unless the
         hand-written text beats it by more than 3 points; solved examples unless ``none'' is within
         1 point; one question per call unless four per call is within 1 point and faster; in the
         held-out setting, the other pairs' examples or none, the simpler within 1 point.
-  \item \emph{Ontologies} (492 NCIt$\rightarrow$DOID and 425 neoplasms validation close calls with
-        a reference target; 113 Anatomy questions as a check only): the simplest prompt text
+  \item \emph{Ontologies} (\StepTwoNcitQuestions{} NCIt$\rightarrow$DOID and \StepTwoNeoQuestions{}
+        neoplasms validation close calls with a reference target; \StepTwoAnatomyQuestions{} Anatomy
+        questions as a check only): the simplest prompt text
         within 1 point of the best; the neutral ``ignore'' line unless the fixed one is more than
         1 point better; solved examples only if more than 1 point better; the encoder by
         validation Hits@1.

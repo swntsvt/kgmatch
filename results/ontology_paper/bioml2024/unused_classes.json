@@ -1,0 +1,30 @@
+{
+ "ncit-doid": {
+  "source": {
+   "classes_2024": 15762,
+   "unused": 8927,
+   "kept": 6835,
+   "kept_equal_2022": true
+  },
+  "target": {
+   "classes_2024": 8465,
+   "unused": 17,
+   "kept": 8448,
+   "kept_equal_2022": true
+  }
+ },
+ "neoplas": {
+  "source": {
+   "classes_2024": 22971,
+   "unused": 11700,
+   "kept": 11271,
+   "kept_equal_2022": true
+  },
+  "target": {
+   "classes_2024": 20247,
+   "unused": 6291,
+   "kept": 13956,
+   "kept_equal_2022": true
+  }
+ }
+}

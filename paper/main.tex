@@ -33,25 +33,22 @@ Settings}
 \affil*[1]{\orgdiv{\todo{department}}, \orgname{\todo{institution}},
 \orgaddress{\city{\todo{city}}, \country{\todo{country}}}}
 
-\abstract{\outline{Draft, to rewrite last; 150--250 words.}
-Large language models (LLMs) can judge whether two entities match, but asking one about every
-entity of a large knowledge graph is slow and costly, and recent LLM matchers are evaluated on
-references that judge only part of their output. We present \kgmatch{}, a matcher that decides
-most entities with string anchors, a character n-gram retriever and dense re-ranking, and asks a
-local, 4-bit quantised LLM (Gemma~4, 26B) only about the close calls that a router trained on a
-small labelled split cannot settle. All prompt text is generic and every setting was fixed on
-validation data, by rules written down before any answer was seen, and then frozen. On the
-five pairs of the OAEI Knowledge Graph track, \kgmatch{} reaches a mean test F1 of
-\KgSplitMean{} \KgSplitMeanCI{} with 20\% of each reference as labels, using
-\KgSplitCalls{} LLM calls in about three hours on one laptop; without any label from the matched
-pair it reaches \KgHeldMean{}, and we trace the loss to one gate decision. On Bio-ML
-NCIt$\rightarrow$DOID it scores \BioNcitBench{}, above every official entry, and on
-SNOMED$\rightarrow$NCIt neoplasms \BioNeoBench{}, level with the best 2022 system. Our error
-analysis shows that partial references distort these comparisons: on neoplasms \NeoFpNoMapping{}
-of the \NeoFalsePositives{} false positives are mappings for classes the reference leaves
-unmapped, most of which a hand check finds correct, so that the benchmark ranks a no-LLM variant
-above the full matcher. Scores were checked against the official evaluators (MELT and DeepOnto),
-which agree exactly. \todo{add Bio-ML 2024 once scored}}
+\abstract{Large language models (LLMs) can judge whether two entities match, but asking one about
+every entity of a large knowledge graph is slow and costly, and recent LLM matchers are evaluated on
+references that judge only part of their output. We present \kgmatch{}, which settles most entities
+with string anchors, a character n-gram retriever and dense re-ranking, and asks a local, 4-bit
+quantised LLM only about the close calls that a router trained on a small labelled split cannot
+settle. All prompt text is generic, and every setting was fixed on validation data by rules written
+down before any answer was seen. On the five pairs of the OAEI Knowledge Graph track, \kgmatch{}
+reaches a mean test F1 of \KgSplitMean{} with 20\% of each reference as labels, using
+\KgSplitCalls{} LLM calls on one laptop; without labels from the matched pair it reaches
+\KgHeldMean{}, a loss we trace to one pooled decision. On Bio-ML it scores \BioNcitBench{} on
+NCIt$\rightarrow$DOID, above every official entry, and \BioNeoBench{} on SNOMED$\rightarrow$NCIt
+neoplasms, level with the best 2022 system. Partial references distort such comparisons: on
+neoplasms, \NeoFpNoMapping{} of \NeoFalsePositives{} false positives are mappings for classes the
+reference leaves unmapped, most of which a hand check finds correct, and the benchmark ranks a
+no-LLM variant above the full matcher. Our scores agree exactly with the official evaluators.
+\todo{add Bio-ML 2024 once scored}}
 
 \keywords{Ontology matching, Knowledge graph matching, Large language models, Entity alignment,
 Benchmark evaluation, OAEI}
