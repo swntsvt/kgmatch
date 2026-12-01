@@ -8,6 +8,31 @@
   - a person's check of the hand verdicts;
   - the target journal, which is the user's choice.
 
+**Template and build (2026-12-01):**
+- **Template:** Springer Nature's journal template (December 2024 zip from their LaTeX author
+  support page). `sn-jnl.cls` and `sn-basic.bst` are in `paper/`, under the LaTeX Project
+  Public License.
+- **Class options:** `\documentclass[pdflatex,sn-basic,Numbered]{sn-jnl}`, which gives
+  numbered citations.
+- **The class wraps every table in `threeparttable`:**
+  - generated tables use a plain `tabular`, with `\footnotetext` for notes;
+  - don't box a tabular, and don't use `adjustbox`;
+  - intervals go on their own row in `\scriptsize`.
+- **Online Resources:** `esm.tex`, built separately; it holds Anatomy, the prompts and the
+  reproducibility details.
+- **Upload folder:** `make_submission.py` writes `submission/` (git-ignored). It inlines
+  every `\input`, copies the class, style, bib, bbl, figures and PDF, compiles the folder on
+  its own, and checks:
+  - at most 25 pages;
+  - an abstract of 150–250 words;
+  - 4–6 keywords;
+  - no TODO or outline text;
+  - no VERIFY in `refs.bib`;
+  - no undefined references.
+
+  On 2026-12-01 it reported 13 pages, an abstract of 250 words (trim it to about 220 to be
+  safe) and 6 keywords. Blocking: 30 TODO markers, 37 outline passages, 43 VERIFY fields.
+
 The paper lives in `paper/`:
 - **`main.tex`** and `sections/*.tex`.
 - **`make_numbers.py`** writes `generated/*.tex`, every table and number, from the result

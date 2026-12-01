@@ -1,10 +1,9 @@
 \begin{table}[t]
 \centering
-\small
 \caption{OAEI Anatomy, whole reference (1,516 pairs). kgmatch tunes on 20\% of the source classes' reference pairs, so its whole-reference score is not like-for-like with unsupervised OAEI systems.}
 \label{tab:anatomy}
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{lrrrr}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
 System & P & R & F1 & Recall+ \\
 \midrule
@@ -18,5 +17,4 @@ LogMapLLM & 0.964 & 0.842 & 0.899 & 0.588 \\
 StringEquiv baseline & 0.997 & 0.622 & 0.766 & 0.000 \\
 \bottomrule
 \end{tabular}
-\end{adjustbox}
 \end{table}

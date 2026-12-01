@@ -22,7 +22,7 @@ changes is the superclass context and, on neoplasms, the SNOMED labels, which no
 semantic tag (``\ldots{} (disorder)''). The references are partial too: only
 \NeoMappedShare\% of the neoplasms source classes have a mapping.
 
-\paragraph{OAEI Anatomy} (appendix~\ref{app:anatomy}). Mouse anatomy $\rightarrow$ NCI Thesaurus
+\paragraph{OAEI Anatomy} (Online Resource~1). Mouse anatomy $\rightarrow$ NCI Thesaurus
 anatomy, with a complete reference of 1,516 pairs. It is an unsupervised track; our use of 20\%
 of its reference for validation makes its whole-reference score not comparable like-for-like,
 which is why it is reported in an appendix.
@@ -78,3 +78,12 @@ run unchanged (tag \texttt{ontology-paper-v1-bioml2024-r2}).
 All runs used one Apple M4 Pro laptop \todo{memory, macOS version}, Ollama 0.40.16 and the same
 model build (digest \texttt{5571076f}). LLM answers are cached by prompt, so every run can be
 replayed exactly from its saved answers.
+
+\subsection{Use of AI tools}
+\label{sec:protocol-ai}
+The matcher's own use of an LLM is described in Section~\ref{sec:method-p3}. Separately, the
+hand judgements of sampled errors in Section~\ref{sec:errors} were first made by an AI assistant
+(Claude, Anthropic) from the class labels, synonyms, parents and the matcher's stated reason, and
+then checked by \todo{name(s)}; \todo{report the agreement}. The same assistant helped draft
+parts of this manuscript; the authors reviewed all text and are responsible for it.
+

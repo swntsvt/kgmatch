@@ -63,7 +63,7 @@ Anchored sources skip the router.
 Close calls go to Gemma~4 (26B, 4-bit quantised)~\cite{gemma4}, served locally by
 Ollama~\cite{ollama} with four parallel requests. Decoding is deterministic (temperature 0,
 seed 0) and the answer is constrained by a JSON schema to a short reason and an integer choice,
-where 0 means that no candidate matches. The prompt (Appendix~\ref{app:prompts}) shows the source
+where 0 means that no candidate matches. The prompt (Online Resource~2) shows the source
 and its shortlist, each with label, synonyms, superclasses and part-of wholes, and asks which
 candidate denotes exactly the same entity. Its rules are generic: ignore differences of
 spelling, word order and abbreviation; a candidate that is broader or narrower, for example

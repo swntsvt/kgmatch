@@ -1,27 +1,39 @@
 \begin{table}[t]
 \centering
-\small
 \caption{Labelled ablation, run after the frozen runs: the frozen settings without solved examples. ``Examples'' is frozen minus no examples; ``everything else'' is no examples minus the first (hand-written) run, which on Anatomy also includes the string rules and the encoder. Paired bootstrap 95\% intervals.}
 \label{tab:examples}
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{llrrrll}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Task & Metric & First & No ex. & Frozen & Examples & Everything else \\
+Metric & First & No ex. & Frozen & Examples & Everything else \\
 \midrule
-NCIt $\rightarrow$ DOID & test F1 & 0.928 & 0.926 & 0.925 & $-$0.001 ($-$0.005 to +0.002) & $-$0.002 ($-$0.005 to +0.001) \\
- & accuracy & 0.910 & 0.904 & 0.903 & $-$0.001 ($-$0.007 to +0.005) & $-$0.006 ($-$0.011 to 0.000) \\
- & benchmark F1 & 0.924 & 0.922 & 0.920 & $-$0.002 ($-$0.006 to +0.002) & $-$0.002 ($-$0.005 to +0.001) \\
- & benchmark F1, ref.\ src. & 0.944 & 0.941 & 0.941 & 0.000 ($-$0.004 to +0.003) & $-$0.003 ($-$0.006 to 0.000) \\
+\multicolumn{6}{@{}l}{\textit{NCIt $\rightarrow$ DOID}} \\
+test F1 & 0.928 & 0.926 & 0.925 & $-$0.001 & $-$0.002 \\
+ &  &  &  & {\scriptsize [$-$0.005, +0.002]} & {\scriptsize [$-$0.005, +0.001]} \\
+accuracy & 0.910 & 0.904 & 0.903 & $-$0.001 & $-$0.006 \\
+ &  &  &  & {\scriptsize [$-$0.007, +0.005]} & {\scriptsize [$-$0.011, 0.000]} \\
+benchmark F1 & 0.924 & 0.922 & 0.920 & $-$0.002 & $-$0.002 \\
+ &  &  &  & {\scriptsize [$-$0.006, +0.002]} & {\scriptsize [$-$0.005, +0.001]} \\
+benchmark F1, ref.\ src. & 0.944 & 0.941 & 0.941 & 0.000 & $-$0.003 \\
+ &  &  &  & {\scriptsize [$-$0.004, +0.003]} & {\scriptsize [$-$0.006, 0.000]} \\
 \midrule
-SNOMED $\rightarrow$ NCIt neoplasms & test F1 & 0.783 & 0.781 & 0.779 & $-$0.002 ($-$0.008 to +0.004) & $-$0.002 ($-$0.008 to +0.004) \\
- & accuracy & 0.879 & 0.877 & 0.902 & +0.026 (+0.018 to +0.034) & $-$0.002 ($-$0.010 to +0.006) \\
- & benchmark F1 & 0.763 & 0.762 & 0.754 & $-$0.008 ($-$0.014 to $-$0.001) & $-$0.001 ($-$0.007 to +0.005) \\
- & benchmark F1, ref.\ src. & 0.879 & 0.879 & 0.893 & +0.015 (+0.010 to +0.020) & 0.000 ($-$0.005 to +0.004) \\
+\multicolumn{6}{@{}l}{\textit{SNOMED $\rightarrow$ NCIt neoplasms}} \\
+test F1 & 0.783 & 0.781 & 0.779 & $-$0.002 & $-$0.002 \\
+ &  &  &  & {\scriptsize [$-$0.008, +0.004]} & {\scriptsize [$-$0.008, +0.004]} \\
+accuracy & 0.879 & 0.877 & 0.902 & +0.026 & $-$0.002 \\
+ &  &  &  & {\scriptsize [+0.018, +0.034]} & {\scriptsize [$-$0.010, +0.006]} \\
+benchmark F1 & 0.763 & 0.762 & 0.754 & $-$0.008 & $-$0.001 \\
+ &  &  &  & {\scriptsize [$-$0.014, $-$0.001]} & {\scriptsize [$-$0.007, +0.005]} \\
+benchmark F1, ref.\ src. & 0.879 & 0.879 & 0.893 & +0.015 & 0.000 \\
+ &  &  &  & {\scriptsize [+0.010, +0.020]} & {\scriptsize [$-$0.005, +0.004]} \\
 \midrule
-Anatomy (appendix) & test F1 & 0.948 & 0.942 & 0.937 & $-$0.005 ($-$0.011 to +0.001) & $-$0.006 ($-$0.012 to +0.001) \\
- & accuracy & 0.925 & 0.910 & 0.902 & $-$0.008 ($-$0.018 to +0.002) & $-$0.014 ($-$0.024 to $-$0.003) \\
- & OAEI F1 & 0.946 & 0.938 & 0.931 & $-$0.007 ($-$0.012 to $-$0.001) & $-$0.008 ($-$0.014 to $-$0.002) \\
+\multicolumn{6}{@{}l}{\textit{Anatomy (Online Resource 1)}} \\
+test F1 & 0.948 & 0.942 & 0.937 & $-$0.005 & $-$0.006 \\
+ &  &  &  & {\scriptsize [$-$0.011, +0.001]} & {\scriptsize [$-$0.012, +0.001]} \\
+accuracy & 0.925 & 0.910 & 0.902 & $-$0.008 & $-$0.014 \\
+ &  &  &  & {\scriptsize [$-$0.018, +0.002]} & {\scriptsize [$-$0.024, $-$0.003]} \\
+OAEI F1 & 0.946 & 0.938 & 0.931 & $-$0.007 & $-$0.008 \\
+ &  &  &  & {\scriptsize [$-$0.012, $-$0.001]} & {\scriptsize [$-$0.014, $-$0.002]} \\
 \bottomrule
 \end{tabular}
-\end{adjustbox}
 \end{table}

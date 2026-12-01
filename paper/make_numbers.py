@@ -83,15 +83,23 @@ def dci(c):
     return f"({signed(c[0])} to {signed(c[1])})"
 
 
+def small_ci(c):  # an interval on its own table row, under its value
+    return rf"{{\scriptsize ({c[0]:.3f}--{c[1]:.3f})}}"
+
+
+def small_dci(c):
+    return rf"{{\scriptsize [{signed(c[0])}, {signed(c[1])}]}}"
+
+
 def table(name, colspec, header, rows, caption, label, notes=None):
-    lines = [r"\begin{table}[t]", r"\centering", r"\small", rf"\caption{{{caption}}}", rf"\label{{{label}}}",
-             r"\begin{adjustbox}{max width=\linewidth}",
-             rf"\begin{{tabular}}{{{colspec}}}", r"\toprule", header + r" \\", r"\midrule"]
+    lines = [r"\begin{table}[t]", r"\centering", rf"\caption{{{caption}}}", rf"\label{{{label}}}",
+             r"\setlength{\tabcolsep}{3.5pt}",
+             rf"\begin{{tabular}}{{@{{}}{colspec}@{{}}}}", r"\toprule", header + r" \\", r"\midrule"]
     for r in rows:
         lines.append(r"\midrule" if r == "MID" else r + r" \\")
-    lines += [r"\bottomrule", r"\end{tabular}", r"\end{adjustbox}"]
+    lines += [r"\bottomrule", r"\end{tabular}"]
     if notes:
-        lines += [r"\par\smallskip", rf"\parbox{{0.95\linewidth}}{{\footnotesize {notes}}}"]
+        lines.append(rf"\footnotetext{{{notes}}}")  # sn-jnl sets this as a table note (threeparttable)
     lines.append(r"\end{table}")
     (OUT / f"{name}.tex").write_text("\n".join(lines) + "\n")
 
@@ -121,13 +129,13 @@ def kg_track():
                                 f"{KG_PUBLISHED['DogMa'][i]:.2f}", f"{KG_PUBLISHED['TIM'][i]:.2f}"]))
     rows.append("MID")
     mean = lambda xs: sum(xs) / len(xs)  # noqa: E731
-    rows.append(" & ".join(["Mean", f3(mean(floors)),
-                            rf"\textbf{{{f3(split['mean']['f1'])}}} {ci(split['mean']['ci'])}", f3(mean(held_floors)),
-                            rf"\textbf{{{f3(held['mean']['f1'])}}} {ci(held['mean']['ci'])}",
-                            f"{f3(off['mean']['f1'])} {ci(off['mean']['ci'])}",
+    rows.append(" & ".join(["Mean", f3(mean(floors)), rf"\textbf{{{f3(split['mean']['f1'])}}}", f3(mean(held_floors)),
+                            rf"\textbf{{{f3(held['mean']['f1'])}}}", f3(off["mean"]["f1"]),
                             f"{KG_PUBLISHED['DogMa'][5]:.2f}", f"{KG_PUBLISHED['TIM'][5]:.2f}"]))
+    rows.append(" & ".join(["\\quad 95\\% CI", "", small_ci(split["mean"]["ci"]), "", small_ci(held["mean"]["ci"]),
+                            small_ci(off["mean"]["ci"]), "", ""]))
     table("tab_kg", "lrrrrrrr",
-          r" & \multicolumn{2}{c}{Split (20\% labels)} & \multicolumn{2}{c}{Held-out (no own labels)} & Held-out, & & \\"
+          r" & \multicolumn{2}{c}{Split (20\% labels)} & \multicolumn{3}{c}{Held-out (no own labels)} & & \\"
           "\n" r"Pair & no LLM & \textbf{kgmatch} & no LLM & \textbf{kgmatch} & check off$^\dagger$ & DogMa & TIM",
           rows,
           "OAEI Knowledge Graph track (v4): F1 on wiki pages, test split (80\\% of each pair's reference "
@@ -161,16 +169,15 @@ def bioml_2022():
     for task in ("ncit-doid", "neoplas"):
         m = load(ONTO / task / "metrics.json")
         bench = m["benchmark"]
+        rows.append(rf"\multicolumn{{7}}{{@{{}}l}}{{\textit{{{TASK_NAME[task]}}}}}")
         for phase, name in (("phase1_only", "Phase 1"), ("phase1_2", "Phase 1+2"), ("phase1_2_3", r"\textbf{Phase 1+2+3}")):
             t, b = m["test"]["matching"][phase], bench[phase]
             ba, br = b["all_predictions"], b["reference_sources_only"]
-            first = TASK_NAME[task] if phase == "phase1_only" else ""
-            cells = [first, name, f3(t["precision"]), f3(t["recall"]), f3(t["f1"]), f3(t["accuracy"]),
-                     f3(ba["precision"]), f3(ba["recall"]), f3(ba["f1"]), f3(br["f1"])]
-            if phase == "phase1_2_3":
-                cells[4] += " " + ci(a[task]["test_f1"]["frozen"]["ci"])
-                cells[8] += " " + ci(a[task]["bench_all"]["frozen"]["ci"])
-            rows.append(" & ".join(cells))
+            rows.append(" & ".join([name, f3(t["f1"]), f3(t["accuracy"]),
+                                    f3(ba["precision"]), f3(ba["recall"]), f3(ba["f1"]), f3(br["f1"])]))
+        rows.append(" & ".join(["\\quad 95\\% CI", small_ci(a[task]["test_f1"]["frozen"]["ci"]),
+                                small_ci(a[task]["accuracy"]["frozen"]["ci"]), "", "",
+                                small_ci(a[task]["bench_all"]["frozen"]["ci"]), small_ci(a[task]["bench_ref"]["frozen"]["ci"])]))
         if task == "ncit-doid":
             rows.append("MID")
         macro("Bio" + ("Ncit" if task == "ncit-doid" else "Neo") + "Bench", f3(bench["phase1_2_3"]["all_predictions"]["f1"]))
@@ -180,27 +187,29 @@ def bioml_2022():
               f3(bench["phase1_only"]["all_predictions"]["f1"]))
         calls = load(ROOT / "configs" / "ontology_paper.json")["runs"][task]["close_calls"]["all"]
         macro("Bio" + ("Ncit" if task == "ncit-doid" else "Neo") + "CloseCalls", f"{calls:,}")
-    table("tab_bioml2022", "llrrrrrrrr",
-          r" & & \multicolumn{4}{c}{Test split (our protocol)} & \multicolumn{4}{c}{Bio-ML benchmark (official)} \\"
-          "\n" r"Task & Matcher & P & R & F1 & Acc. & P & R & F1 & F1, ref.\ src.",
+    table("tab_bioml2022", "lrrrrrr",
+          r" & \multicolumn{2}{c}{Test split (ours)} & \multicolumn{4}{c}{Bio-ML benchmark (official)} \\"
+          "\n" r"Matcher & F1 & Acc. & P & R & F1 & F1 ref.$^\dagger$",
           rows,
           "Bio-ML 2022, equivalence matching, semi-supervised setting: the frozen runs. Our protocol scores "
           "the test split's sources; the benchmark scores every predicted pair with the training mappings "
           "ignored (checked against DeepOnto). Bootstrap 95\\% intervals.",
-          "tab:bioml2022")
+          "tab:bioml2022",
+          r"$^\dagger$Benchmark F1 with predictions restricted to sources in the test reference.")
     rows = []
     for task in ("ncit-doid", "neoplas"):
         b = load(ONTO / task / "metrics.json")["benchmark"]["phase1_2_3"]
-        rows.append(" & ".join([TASK_NAME[task], r"\textbf{kgmatch, frozen}", "2022", f3(b["all_predictions"]["precision"]),
+        rows.append(rf"\multicolumn{{5}}{{@{{}}l}}{{\textit{{{TASK_NAME[task]}}}}}")
+        rows.append(" & ".join([r"\textbf{kgmatch, frozen}", "2022", f3(b["all_predictions"]["precision"]),
                                 f3(b["all_predictions"]["recall"]), rf"\textbf{{{f3(b['all_predictions']['f1'])}}}"]))
-        rows.append(" & ".join(["", "kgmatch, frozen, ref.\\ sources only", "2022",
+        rows.append(" & ".join(["kgmatch, frozen, ref.\\ sources only", "2022",
                                 f3(b["reference_sources_only"]["precision"]), f3(b["reference_sources_only"]["recall"]),
                                 f3(b["reference_sources_only"]["f1"])]))
         for name, ed, p, r, f in BIOML_PUBLISHED[task]:
-            rows.append(" & ".join(["", name, ed, f3(p), f3(r), f3(f)]))
+            rows.append(" & ".join([name, ed, f3(p), f3(r), f3(f)]))
         if task == "ncit-doid":
             rows.append("MID")
-    table("tab_bioml_published", "lllrrr", r"Task & System & Edition & P & R & F1", rows,
+    table("tab_bioml_published", "llrrr", r"System & Edition & P & R & F1", rows,
           "Bio-ML semi-supervised global matching against published results. The 2024 rows used the "
           "2023/2024 edition, whose scored classes and mappings equal 2022's (Section~\\ref{sec:protocol}); "
           "kgmatch on 2024 follows in Section~\\ref{sec:bioml2024}.",
@@ -212,22 +221,22 @@ def examples_ablation():
     an = load(ONTO / "ablation_no_demos" / "analysis_anatomy.json")
     rows = []
     names = {"test_f1": "test F1", "accuracy": "accuracy", "bench_all": "benchmark F1", "bench_ref": "benchmark F1, ref.\\ src."}
+
+    def block(title, data, metrics):
+        rows.append(rf"\multicolumn{{6}}{{@{{}}l}}{{\textit{{{title}}}}}")
+        for k, name in metrics:
+            t = data[k]
+            rows.append(" & ".join([name, f3(t["first"]["value"]), f3(t["no_demos"]["value"]), f3(t["frozen"]["value"]),
+                                    signed(t["frozen_minus_no_demos"]["value"]), signed(t["no_demos_minus_first"]["value"])]))
+            rows.append(" & ".join(["", "", "", "", small_dci(t["frozen_minus_no_demos"]["ci"]),
+                                    small_dci(t["no_demos_minus_first"]["ci"])]))
+
     for task in ("ncit-doid", "neoplas"):
-        for i, (k, name) in enumerate(names.items()):
-            t = a[task][k]
-            rows.append(" & ".join([TASK_NAME[task] if i == 0 else "", name, f3(t["first"]["value"]),
-                                    f3(t["no_demos"]["value"]), f3(t["frozen"]["value"]),
-                                    f"{signed(t['frozen_minus_no_demos']['value'])} {dci(t['frozen_minus_no_demos']['ci'])}",
-                                    f"{signed(t['no_demos_minus_first']['value'])} {dci(t['no_demos_minus_first']['ci'])}"]))
+        block(TASK_NAME[task], a[task], names.items())
         rows.append("MID")
-    for i, (k, name) in enumerate((("test_f1", "test F1"), ("accuracy", "accuracy"), ("oaei_all", "OAEI F1"))):
-        t = an[k]
-        rows.append(" & ".join(["Anatomy (appendix)" if i == 0 else "", name, f3(t["first"]["value"]),
-                                f3(t["no_demos"]["value"]), f3(t["frozen"]["value"]),
-                                f"{signed(t['frozen_minus_no_demos']['value'])} {dci(t['frozen_minus_no_demos']['ci'])}",
-                                f"{signed(t['no_demos_minus_first']['value'])} {dci(t['no_demos_minus_first']['ci'])}"]))
-    table("tab_examples", "llrrrll",
-          r"Task & Metric & First & No ex. & Frozen & Examples & Everything else",
+    block("Anatomy (Online Resource 1)", an, (("test_f1", "test F1"), ("accuracy", "accuracy"), ("oaei_all", "OAEI F1")))
+    table("tab_examples", "lrrrrr",
+          r"Metric & First & No ex. & Frozen & Examples & Everything else",
           rows,
           "Labelled ablation, run after the frozen runs: the frozen settings without solved examples. "
           "``Examples'' is frozen minus no examples; ``everything else'' is no examples minus the first "
