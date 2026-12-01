@@ -1,0 +1,139 @@
+# Plan: the frozen settings on Bio-ML 2024 (not started)
+
+**Status:**
+- **2026-12-01:** the user approved the plan, including the download and the code change.
+- **Steps 0 to 5 and the preparation for 7 and 8** are done here.
+- **The user starts the runs in step 6 at night.**
+
+This file was committed before any 2024 answer was seen.
+
+## Why
+
+- **The recent papers evaluate on the 2024 edition:** MILA, GenOM and the OAEI 2024
+  entries. Our frozen runs are on 2022, so those comparisons are not like-for-like.
+- **2023 and 2024 are the same for equivalence matching.** 2024 only deleted some training
+  subsumption mappings.
+- **From 2022 to 2023 the ontologies grew** ("locality module enrichment"). The equivalence
+  mappings did not change.
+
+| Task | 2022 classes (source → target) | 2024 classes | Equivalence mappings |
+|---|---|---|---:|
+| NCIt → DOID | 6,835 → 8,448 | 15,762 → 8,465 | 4,686 |
+| SNOMED → NCIt neoplasms | 11,271 → 13,956 | 22,971 → 20,247 | 3,804 |
+
+The pipeline loads exactly the 2022 counts, 6,835 / 8,448 and 11,271 / 13,956.
+
+**What to expect on neoplasms:**
+- the share of SNOMED classes with a mapping falls from 31% to about 15%;
+- so the partial-reference effect should grow, and the benchmark F1 should fall.
+
+## What stays fixed
+
+- **The frozen arguments:** `common_args` of `configs/ontology_paper.json`, unchanged. These
+  are placeholder text, the neutral "ignore" line, own solved examples, generic string
+  rules, BioLORD-2023 and gemma4:26b with digest 5571076f….
+- **The method:**
+  - the pipeline still tunes its anchor tiers, fusion weight, cuts and 1:1 filter on each
+    task's validation split, as on 2022;
+  - validation is the training-mapping sources plus the same share of the unmatched
+    sources, so it grows with the new classes;
+  - nothing is chosen on 2024 test.
+- **The 2022 results, Anatomy and the KG track** are not touched.
+
+## Steps
+
+0. **Commit this plan** before any 2024 answer is seen.
+1. **Download (needs the user's OK).** Two files from Zenodo record 13119437, the official
+   OAEI Bio-ML 2024 download (CC BY 4.0):
+
+   | File | Size |
+   |---|---:|
+   | `ncit-doid.zip` | 5,928,256 bytes (5.9 MB) |
+   | `snomed-ncit.neoplas.zip` | 7,158,253 bytes (7.2 MB) |
+
+   - Check each file's MD5 against the record.
+   - Unzip into a new, empty folder, `$KGMATCH_DATA_ROOT/zenodo/bio-ml-2024/`. The files are
+     treated as data: nothing in them is run.
+   - Not in the OAEI test-data repository: our 2022 copy came from there, but it has no 2023
+     or 2024 Bio-ML version (both return 404).
+2. **Inspect the files** (read-only):
+   - the folder layout: per task, the two ontologies, `refs_equiv` and `refs_subs`;
+   - whether the ontologies are RDF/XML, which the loader reads. If they are not, **stop
+     and discuss** a loader change;
+   - the class counts, which must equal the table above;
+   - the split: train and test pairs should be 1,406 / 3,280 (NCIt → DOID) and 1,141 / 2,663
+     (neoplasms). Report whether the pairs, not just the counts, equal 2022's.
+3. **Convert (a new script, no pipeline change).** `scripts/bioml_zenodo_to_melt.py` writes
+   the layout the pipeline already reads, under
+   `$KGMATCH_DATA_ROOT/oaei.webdatacommons.org/bio-ml-equiv-supervised/2024/<task>/`:
+   - `source.rdf` and `target.rdf`: copies of the ontologies;
+   - `reference.rdf`: the test mappings, from TSV;
+   - `input.rdf`: the training mappings, from TSV.
+
+   Its checks: pair counts, and every mapped class present in the loaded ontology.
+4. **Code (a small change, needs the user's OK).**
+   - **New presets in `kgmatch/pipeline.py`:** `ncit-doid-2024` and `neoplas-2024`. They
+     point at the 2024 folder and use BioLORD, as their 2022 presets do. Nothing else is
+     per-preset: the placeholder text does not use the preset name.
+   - **New config runs in `configs/ontology_paper.json`:** `ncit-doid-2024` and
+     `neoplas-2024`, with the role "second evaluation on the 2024 edition, added
+     2026-12-01 with the settings frozen on 2022 validation".
+   - **Then:** tests pass, commit, and tag `ontology-paper-v1-bioml2024`.
+5. **A dry run of Phases 1 and 2** (no LLM, minutes):
+   - **What it gives:** exact close-call counts and the run time.
+   - **Estimate:** at the 2022 share of close calls and seconds per answer:
+
+     | Task | Close calls | Time |
+     |---|---:|---:|
+     | NCIt → DOID | about 6,600 | about 3.0 h |
+     | Neoplasms | about 9,000 | about 4.6 h |
+
+     That is about 7.5 hours in all, possibly 5 to 10.
+   - **Gate:** if the dry run points to more than 10 hours, I ask before going on.
+6. **The runs:**
+   - `scripts/run_ontology_paper.sh ncit-doid-2024 neoplas-2024`, in tmux `kgontopaper`
+     under caffeinate, best overnight;
+   - provenance goes to `run_info.<run>.json`;
+   - few LLM answers will come from the cache. Neoplasms has a larger target ontology,
+     and the validation split changes.
+7. **Scoring** (`bioml2024/analyse.py`, reusing step 3's metrics and bootstrap):
+   - our test protocol, the benchmark (all predictions) and reference sources only;
+   - "none" rates;
+   - **2024 against 2022 on the source classes both editions share.** This shows what the
+     extra classes change, apart from the new sources themselves.
+   - the neoplasms partial-reference figures for 2024, as in `neoplasms_reporting.py`:
+     - coverage;
+     - where the false positives fall;
+     - precision on reference classes.
+8. **Comparison with 2024 results:**
+   - the official OAEI 2024 Bio-ML entries (semi-supervised, global matching), fetched from
+     the results pages;
+   - Matcha-DL 2023–24, HybridOM and LogMapBio;
+   - MILA's semi-supervised result;
+   - GenOM, which is zero-shot, marked as a different setting.
+9. **Write-up:** `bioml2024_results.md`, the README and the memory note.
+10. **Optional:** a seeded sample of 30 neoplasms predictions for unmapped classes, from
+    2024, to be read by hand (Claude, then a person). The new classes come from the
+    locality modules, so the 2022 sample's rate may not carry over.
+
+## For the user to decide
+
+- **The download:** the two files in step 1, 13.1 MB in all.
+- **The code change:** the two presets and two config runs in step 4, plus the converter
+  in step 3.
+- **Which edition leads the paper's comparison table.** My recommendation:
+  - 2024, for the comparison with published systems, because most current systems report
+    there;
+  - keep 2022 as well, with its own entries;
+  - both are frozen runs, so neither is post-hoc.
+- **Step 10,** the optional hand-check sample on 2024.
+
+## Risks
+
+- **The ontology format** (step 2) may need a loader change. If so, I'll stop and discuss.
+- **Class IRIs may differ between editions.** If they do, the shared-source comparison in
+  step 7 matches by IRI where possible, and the mismatch is reported.
+- **Run time** could exceed the estimate. The dry run in step 5 settles it before any LLM
+  call.
+- **The 2024 split may not equal 2022's.** If the train and test pairs differ, the
+  shared-source comparison in step 7 is limited to sources in the same split.
