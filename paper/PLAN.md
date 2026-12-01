@@ -14,7 +14,56 @@ The paper lives in `paper/`:
   files.
 - **Build:** `latexmk -pdf main.tex`.
 
-## Target journal (revised 2026-12-01, pending the user's choice)
+## Target: *Journal of Intelligent Information Systems* (chosen by the user, 2026-12-01)
+
+**Order:** JIIS first; if rejected, *Knowledge and Information Systems*, then *Applied
+Intelligence*.
+
+**Journal details:**
+- Springer, hybrid: the standard (subscription) route is free.
+- Impact factor 3.5 (2025); median 5 days to first decision.
+- Submission: <https://submission.nature.com/new-submission/10844/3>.
+
+**JIIS's rules** (read from its submission guidelines, 2026-12-01):
+- **At most 25 pages, including references, tables and figures.**
+  - The Anatomy appendix, the prompts and the reproducibility details become supplementary
+    "Online Resources" (ESM_1.pdf, …), which the text must cite.
+- **LaTeX only.**
+  - Springer Nature's LaTeX template is recommended; one older line asks for Springer's
+    macro package with the "smallcondensed" option.
+  - Upload all source files, style files and figures, plus the compiled PDF.
+  - **No subfolders**, so the bundle must be flattened: `generated/` and `sections/` are
+    inlined or moved to the top level at submission.
+- **Abstract** of 150–250 words, with no undefined abbreviations; **4–6 keywords**.
+- **Statements and Declarations are required.** Author contributions and competing
+  interests are entered in the submission system.
+- **Format details:** decimal headings at most three levels deep; numbered references
+  (`sn-basic.bst`) with full DOI links; acknowledgements on the title page.
+- **LLM use must be documented in the Methods section.** That covers Gemma as part of the
+  method, Claude's drafting assistance, and Claude's hand verdicts. The authors stay
+  accountable for all the text.
+- **The page shows no anonymisation requirement, unlike IJIT.** Confirm in the submission
+  system whether review is single- or double-blind.
+
+**Page budget** (25 pages in Springer's single-column template):
+
+| Part | Pages |
+|---|---:|
+| Title, abstract, keywords | 1 |
+| 1 Introduction | 2 |
+| 2 Related work | 2 |
+| 3 Method (with one pipeline figure) | 4 |
+| 4 Evaluation protocol | 2.5 |
+| 5 Results: KG track (main table, ablations) | 2.5 |
+| 6 Results: Bio-ML (2022, 2024, examples) | 3 |
+| 7 Error analysis and partial references | 3 |
+| 8 Discussion and limitations | 1.5 |
+| 9 Conclusion | 0.5 |
+| Statements and Declarations | 0.5 |
+| References (about 40) | 2.5 |
+| **Total** | **25** |
+
+## Journal search (2026-12-01)
 
 **The user's constraints:**
 - the paper must be **accepted by April 2027**, because the PhD depends on it;
@@ -102,7 +151,7 @@ Springer journal pages, 2026-12-01:
 | When | What |
 |---|---|
 | by about 15 Dec 2026 | Bio-ML 2024 added; the draft complete in Springer's template; anonymised if the journal requires it; declarations written; hand verdicts checked by a person; citations verified; reviewer suggestions ready |
-| mid-Dec 2026 | submit to the first choice (JIIS recommended); optionally post an arXiv preprint |
+| mid-Dec 2026 | submit to JIIS; optionally post an arXiv preprint |
 | within about 1–2 weeks | a desk decision (median 5 days); if rejected, resubmit to the next journal at once |
 | Jan–Feb 2027 | reviews; follow up with the editor after 6–8 weeks without reviews |
 | Feb–Mar 2027 | one revision round, answered within days, then acceptance |
@@ -199,9 +248,8 @@ Each has its source URL, copied from the README's comparison section.
 
 ## Open decisions (the user's)
 
-1. **Target journal: to confirm.** IJIT is ruled out. Recommended: JIIS first, KAIS second,
-   *Applied Intelligence* third (see above). All three take Springer Nature's LaTeX template,
-   which needs a download (an 880.68 KB zip).
+1. **Target journal: decided.** JIIS, then KAIS, then *Applied Intelligence*. All three take
+   Springer Nature's LaTeX template, which needs a download (an 880.68 KB zip).
 2. **Which Bio-ML edition leads the comparison table:**
    - the plan recommends 2024, where the current systems report;
    - 2022 stays alongside;
