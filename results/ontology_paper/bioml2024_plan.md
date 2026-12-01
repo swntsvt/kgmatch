@@ -116,6 +116,61 @@ The pipeline loads exactly the 2022 counts, 6,835 / 8,448 and 11,271 / 13,956.
     2024, to be read by hand (Claude, then a person). The new classes come from the
     locality modules, so the 2022 sample's rate may not carry over.
 
+## Done before the runs (2026-12-01)
+
+**Steps 1–4:**
+- **Download (step 1).** Both archives match the record's sizes and MD5s: `ncit-doid.zip`
+  d5d82bb5…, `snomed-ncit.neoplas.zip` 960c5869…. They were unzipped to
+  `$KGMATCH_DATA_ROOT/zenodo/bio-ml-2024/`.
+- **Files (step 2).** The ontologies are RDF/XML, and the class counts equal Zenodo's table.
+  - **Every 2022 class is still there.** The 2024-only classes have no mapping.
+  - **The train and test pairs are identical to 2022's,** pair for pair.
+  - **NCIt → DOID** keeps the 2022 labels and synonyms.
+  - **Neoplasms: every SNOMED label changed.** The 2024 label is the full SNOMED name with
+    its semantic tag, such as "Congenital teratoma of nasopharynx (disorder)". The 2022
+    label is now one of the synonyms. NCIt's labels are unchanged.
+- **Converter (step 3):** `scripts/bioml_zenodo_to_melt.py`; its checks passed.
+- **Code (step 4):** commit b6a0955, tag `ontology-paper-v1-bioml2024`. The smoke tests
+  pass. The two KG-track tests need `pyoxigraph`, which this venv lacks.
+
+**Dry run of Phases 1–2 (step 5):** the frozen arguments plus `--no-llm`, with output in the
+scratchpad. It took 6 minutes.
+
+| | NCIt → DOID 2024 | Neoplasms 2024 |
+|---|---|---|
+| Split (validation / test) | 4,715 / 11,047 | 6,405 / 16,566 |
+| Anchor tiers on | exact label (777 @ 0.977), label variant (77 @ 0.987) | **none** |
+| Routes: anchor / accept / LLM / reject | 2,853 / 81 / **6,083** / 6,745 | 0 / 169 / **7,944** / 14,858 |
+| 1:1 filter | on | off |
+| Test F1, Phase 1 only (2022) | 0.865 (0.888) | 0.721 (0.818) |
+| Test F1, Phase 1 + 2 (2022) | 0.886 (0.903) | 0.704 (0.807) |
+
+- **Run time:** 14,027 close calls. At the 2022 rate of 1.66 s and 1.83 s per answer, that
+  is about 2.8 h plus 4.0 h, so about 7 hours. That is under the 10-hour gate.
+- **Why neoplasms has no anchors.** The method is unchanged; the data changed.
+  - **Exact label finds nothing.** It found 0 validation matches, because every SNOMED label
+    now ends in a semantic tag. In 2022 it found 296, at 0.976.
+  - **Exact synonym fails the 0.97 gate.** It now finds 788 validation matches, at 0.683.
+    - On the classes with a training mapping it is right 538 times out of 539.
+    - The other 249 matches are for classes with no mapping, 200 of them new in 2024. The
+      gate counts each of these as wrong.
+  - **So this is the partial-reference effect,** acting on validation, and with the
+    tag change it switches the anchor tiers off.
+  - **Neither cause can be fixed now** without a rule chosen after seeing 2024 data. The
+    frozen runs keep the method as it is. A fix such as dropping a trailing semantic tag,
+    or gating only on mapped classes, could only be a labelled ablation, and it would need
+    the user's OK.
+
+**Scoring (step 7):** `bioml2024/analyse.py` is ready and was tested on the dry-run output.
+**Comparison (step 8):** the README's 2024 rows (OAEI 2024 entries, Matcha-DL 2023–24, MILA)
+are the comparison set. GenOM's figure is zero-shot and is marked as such.
+
+**The night run (step 6),** started by the user:
+
+    scripts/run_ontology_paper.sh ncit-doid-2024 neoplas-2024
+
+Then: `../kgsemembed/venv/bin/python results/ontology_paper/bioml2024/analyse.py`.
+
 ## For the user to decide
 
 - **The download:** the two files in step 1, 13.1 MB in all.
