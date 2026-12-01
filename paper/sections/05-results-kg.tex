@@ -1,0 +1,21 @@
+\section{Results on the Knowledge Graph track}
+\label{sec:results-kg}
+
+\input{generated/tab_kg}
+
+\outline{Text to write. Points, all from Table~\ref{tab:kg} and results/kgtrack\_generic/step6\_results.md:}
+\begin{itemize}[nosep]
+  \item \outline{Split run (headline): \KgSplitMean{} \KgSplitMeanCI{}, against \KgSplitNoLlmMean{} without
+        the LLM; level with or ahead of DogMa and TIM on four pairs, behind TIM on Marvel by 0.01.
+        Caveat: DogMa and TIM use no labels.}
+  \item \outline{Cost: \KgSplitCalls{} LLM calls, \KgMinutesSplit{} minutes; held-out \KgHeldCalls{} calls.}
+  \item \outline{Held-out run: \KgHeldMean{} \KgHeldMeanCI{}, \KgHeldMinusSplit{} \KgHeldMinusSplitCI{}
+        against split; the loss is Marvel, analysed in Section~\ref{sec:errors}. The check-off column
+        (\KgHeldCheckOffMean{}) is post hoc.}
+  \item \outline{Generic vs hand-written prompt text: 0.911 vs 0.908 (first run).}
+  \item \outline{Component ablations from step 4 (replays, no new calls): pair scorer saves about 60\%
+        of calls; link-based candidates +0.05 on Marvel's ceiling; anchor check and 1:1 each +0.003;
+        label budget (10\%, 5\%). \todo{generate a table from step4/ablation\_summary.json}}
+  \item \outline{Classes and properties: whole-reference F1 0.882 and 0.974 (MELT).
+        \todo{generate}}
+\end{itemize}

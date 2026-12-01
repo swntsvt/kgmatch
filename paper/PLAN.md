@@ -1,0 +1,135 @@
+# Paper plan (started 2026-12-01)
+
+**Status:**
+- **Drafted:** a working draft of the method and the evaluation protocol.
+- **Outlined:** the other sections. Their tables are generated from the stored results.
+- **Pending:**
+  - Bio-ML 2024 results (the runs start tonight);
+  - a person's check of the hand verdicts;
+  - the target journal, which is the user's choice.
+
+The paper lives in `paper/`:
+- **`main.tex`** and `sections/*.tex`.
+- **`make_numbers.py`** writes `generated/*.tex`, every table and number, from the result
+  files.
+- **Build:** `latexmk -pdf main.tex`.
+
+## Working title
+
+*Spending the LLM only where it matters: a routed three-phase matcher for knowledge graphs and
+biomedical ontologies, evaluated with frozen, generic settings*
+
+## Claims (each with its evidence)
+
+1. **A matcher that calls a local 26B LLM only on close calls is competitive.**
+   - **KG track (headline):** test page F1 0.911 (0.905–0.917), with 20% of each pair's
+     reference as labels. Published track systems: DogMa 0.90, TIM 0.88. The comparison
+     caveat is that those systems use no labels.
+   - **Bio-ML 2022 NCIt → DOID:** benchmark F1 0.920, above every official entry.
+   - **Bio-ML 2022 neoplasms:** 0.754, level with Matcha-DL (0.748).
+   - **Anatomy (appendix):** 0.931, with the highest precision of the systems listed.
+   - **Cost:** about 13k LLM calls for the five KG pairs, and 2.8k / 4.4k close calls for the
+     two Bio-ML tasks, all on one laptop.
+   - *Evidence:* `results/kgtrack_generic/step6_results.md`,
+     `results/ontology_paper/step3_results.md`, `step5_anatomy.md`.
+2. **Hand-written, dataset-specific prompt text is unnecessary.**
+   - **KG:** the generic names text gives 0.911 against 0.908 for the hand-written text.
+   - **Bio-ML:** replacing the hand-written text costs at most 0.6 points (ablation).
+   - **Anatomy is the exception:** the frozen settings lose 1.5 points there, about half
+     from the examples and half from the text and string rules.
+   - *Evidence:* KG `step3_results.md`; `ablation_no_demos/results.md`.
+3. **Settings chosen on validation by pre-committed rules transfer only when the effect is
+   large.**
+   - The 5-point neoplasms examples effect held on test.
+   - The 2-point per-task effects did not.
+   - Anatomy's 4–5-point check effects kept their sign.
+   - *Evidence:* `ablation_no_demos/results.md`.
+4. **Partial references distort the comparison of LLM matchers.** An LLM maps more classes,
+   and the reference cannot judge most of the extra mappings.
+   - **KG track:** only about 60% of predictions are judged.
+   - **Bio-ML neoplasms:** 889 of 960 false positives are for unmapped classes, and a
+     hand-checked sample puts precision near 0.86 rather than 0.70.
+   - **The ranking flips:** under the benchmark Phase 1 alone beats the full pipeline, and
+     on reference sources it does not.
+   - *Evidence:* KG `step6_errors.md`; `neoplasms_reporting.md`.
+5. **Label dependence.** With no labels from the matched pair, the KG matcher drops to 0.862.
+   - **The cause:** one pooled gate decision on Marvel.
+   - **Why it matters:** the honest failure analysis is a contribution in itself. Routing
+     thresholds don't transfer between pairs, and the label-free thresholds do better.
+   - *Evidence:* `step6_results.md`, `step4_results.md`.
+6. **Reproducibility.**
+   - Frozen tags and committed rules.
+   - Bootstrap CIs.
+   - Official scorers (MELT for the KG track, DeepOnto for Bio-ML), which agree exactly
+     with our own.
+   - One local model with a recorded digest, and cached answers.
+   - *Evidence:* `step6/melt`, `deeponto_check/results.md`.
+
+## Structure
+
+| § | Section | Content | Status |
+|---|---|---|---|
+| 1 | Introduction | the problem (LLM cost; label use; references), the approach, the contributions (claims 1–6) | outline |
+| 2 | Related work | OAEI KG track systems; Bio-ML and its systems; LLM matchers (LLMap, OLaLa, Agent-OM, LLMs4OM, MILA, GenOM, LogMap-LLM); classic BERTMap, LogMap, Matcha; evaluation with partial references | outline; citations to verify |
+| 3 | Method | the three phases; routing (thresholds for ontologies; pair scorer, router and link candidates for KGs); the LLM judge and prompts; 1:1, tiebreak and anchor check; what is learned from labels; the held-out setting | **draft** |
+| 4 | Evaluation protocol | datasets; splits; choosing settings on validation with committed rules; freezing; metrics and official scorers; bootstrap; hardware and model | **draft** |
+| 5 | Results: KG track | the main table (split, held-out, no-LLM, DogMa/TIM); cost; component ablations (step 4) | table generated; text outline |
+| 6 | Results: Bio-ML | 2022 table, our protocol and the benchmark, against published systems; **2024 table (pending)**; the examples ablation | 2022 generated; 2024 pending |
+| 7 | Error analysis and partial references | stage attribution (both tracks); patterns; hand-checked samples; coverage and estimated precision | outline |
+| 8 | Discussion | when the LLM helps; label dependence; recommendations for benchmark users; limitations | outline |
+| 9 | Conclusion | | outline |
+| A | Anatomy (appendix) | frozen run, against the first run and published systems; examples ablation | table generated |
+| B | Prompts (appendix) | the exact prompt templates of both tracks | to write (from code) |
+| C | Reproducibility (appendix) | tags, configs, run_info, scorers, cached answers | outline |
+
+## Numbers come from files, never typed
+
+`make_numbers.py` reads:
+
+| Result | File |
+|---|---|
+| KG track, per pair, split / held-out / post-hoc | `results/kgtrack_generic/step6/replay_runs.json` |
+| KG track, no-LLM floors, calls | `results/kgtrack_generic/<pair>/metrics.json`, `other-pairs/<pair>/metrics.json` |
+| KG track, run times | `results/kgtrack_generic/run_info.*.json` |
+| Bio-ML 2022 | `results/ontology_paper/step3/analysis.json`, `<task>/metrics.json` |
+| Bio-ML examples ablation | `results/ontology_paper/ablation_no_demos/analysis.json` |
+| Neoplasms partial reference | `results/ontology_paper/neoplasms_reporting.json` |
+| Scorer checks | `results/ontology_paper/deeponto_check/comparison.json`; KG `step6/melt/melt_vs_ours.json` |
+| Anatomy | `results/ontology_paper/step5/analysis.json`, `ablation_no_demos/analysis_anatomy.json` |
+| Bio-ML 2024 (pending) | `results/ontology_paper/bioml2024/analysis.json` |
+
+Published systems' scores (DogMa, TIM, Matcha-DL, MILA, …) are constants in `make_numbers.py`.
+Each has its source URL, copied from the README's comparison section.
+
+## Open decisions (the user's)
+
+1. **Target journal:** this sets the template, the length and the citation style. Until it
+   is chosen, the draft uses the plain `article` class with natbib.
+2. **Which Bio-ML edition leads the comparison table:**
+   - the plan recommends 2024, where the current systems report;
+   - 2022 stays alongside;
+   - decide once the 2024 results are in.
+3. **Authors and affiliations, acknowledgements, data and code availability statement.**
+4. **Whether the KG-track held-out run goes in the main text or a section of its own.**
+   The plan puts it in §5, with its failure analysis in §7.
+
+## Must happen before submission
+
+- **A person checks the hand verdicts:**
+  - `results/ontology_paper/step4/manual_judgments.csv` (120 cases; the 30 `outside_neoplas-*`
+    matter most);
+  - `results/kgtrack_generic/step6/manual_judgments.csv`;
+  - ideally a second reader, with agreement reported.
+- **Every citation is checked** against the publisher's page (`refs.bib` marks the ones
+  not yet checked).
+- **Bio-ML 2024 results** are scored, DeepOnto-checked and written in.
+- **The code and data release** gets a repository link and a licence statement.
+
+## Writing order
+
+1. §3 Method and §4 Protocol (stable).
+2. §5 and §6, with the generated tables. §6's 2024 part follows after tonight.
+3. §7 Error analysis.
+4. §2 Related work, after checking the citations.
+5. §1 Introduction, §8 Discussion and §9 Conclusion, last.
+6. The appendices.

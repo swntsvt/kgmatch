@@ -1,0 +1,29 @@
+\section{Results on Bio-ML}
+\label{sec:results-bioml}
+
+\input{generated/tab_bioml2022}
+\input{generated/tab_bioml_published}
+
+\outline{Text to write. Points, from results/ontology\_paper/step3\_results.md:}
+\begin{itemize}[nosep]
+  \item \outline{NCIt$\rightarrow$DOID: benchmark \BioNcitBench{}, above every official entry
+        (2022 and 2024); below MILA's 70B paper result; each phase adds.}
+  \item \outline{Neoplasms: \BioNeoBench{}, level with Matcha-DL; \BioNeoBenchRef{} on reference
+        sources, equal to MILA; but Phase 1 alone scores \BioNeoPhaseOneBench{} under the benchmark:
+        Section~\ref{sec:errors} explains why.}
+  \item \outline{Close calls sent to the LLM: \BioNcitCloseCalls{} and \BioNeoCloseCalls{}.}
+\end{itemize}
+
+\subsection{Bio-ML 2024}
+\label{sec:bioml2024}
+\todo{Runs start tonight (2026-12-01): ncit-doid-2024, neoplas-2024. Add the table from
+results/ontology\_paper/bioml2024/analysis.json (paired against 2022 on the same classes) and the
+DeepOnto check. Expected: NCIt$\rightarrow$DOID close to 2022; neoplasms without anchors (SNOMED
+semantic tags).}
+
+\subsection{What the solved examples do}
+\input{generated/tab_examples}
+\outline{Points: on neoplasms the examples account for the whole change against the hand-written run
+(accuracy \NeoExamplesAcc{}, benchmark \NeoExamplesBench{}, reference sources \NeoExamplesBenchRef{});
+on NCIt$\rightarrow$DOID they change nothing; on Anatomy they cost \AnaExamplesOaei{}. Step 2's
+2-point per-task validation effects did not hold on test; the 4--5-point ones kept their sign.}

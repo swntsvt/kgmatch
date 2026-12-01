@@ -1,0 +1,19 @@
+\section{Error analysis and partial references}
+\label{sec:errors}
+
+\outline{Text to write. Sources: results/kgtrack\_generic/step6\_errors.md,
+results/ontology\_paper/step4\_errors.md, neoplasms\_reporting.md.}
+\begin{itemize}[nosep]
+  \item \outline{Where misses come from, by stage (both tracks). \todo{generate from step6/errors.json and step4/errors.json}}
+  \item \outline{Recurring patterns: disambiguation and homonym pages; wiki naming conventions;
+        over-strict ``none'' answers when the target adds an implied qualifier.}
+  \item \outline{The held-out KG failure: the pooled anchor-check gate on Marvel (19 fixes, 188 breaks);
+        Marvel's LLM accuracy without own examples 0.59$\rightarrow$0.35.}
+  \item \outline{Partial references. KG: about 60\% of predictions are judged; unjudged precision 0.57--0.73.
+        Neoplasms: only \NeoMappedShare\% of \NeoClasses{} classes have a mapping; \NeoFpNoMapping{} of
+        \NeoFalsePositives{} false positives are for unmapped classes; precision on reference classes
+        \NeoPrecisionOnRef; in a seeded sample \NeoSampleEquivalent{} of \NeoSampleN{} such predictions are
+        equivalent, so benchmark precision is about \NeoEstPrecision{} \NeoEstPrecisionCI{} rather than
+        \NeoMeasuredPrecision. \todo{verdicts must be checked by a person first}}
+  \item \outline{Reference errors: 11 of 30 sampled wrong-target cases look like reference errors.}
+\end{itemize}

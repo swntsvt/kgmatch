@@ -1,0 +1,16 @@
+\section{Introduction}
+\label{sec:intro}
+
+\outline{To write last. Planned points:}
+\begin{itemize}[nosep]
+  \item \outline{LLMs judge entity equivalence well, but calling one per entity does not scale to
+        KGs with tens of thousands of pages; most entities are easy.}
+  \item \outline{Recent LLM matchers use large hosted models and often per-dataset prompt text;
+        their comparisons rest on partial references.}
+  \item \outline{Our approach: cheap phases decide the easy cases; a router sends only close calls
+        to a local model; settings fixed on validation by committed rules, then frozen.}
+  \item \outline{Contributions (claims 1--6 of PLAN.md): competitive results on the KG track and
+        Bio-ML at low cost; generic prompts suffice; which validation choices transfer; partial
+        references distort LLM comparisons; the label-free failure analysed; full reproducibility
+        with official scorers.}
+\end{itemize}
