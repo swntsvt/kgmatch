@@ -324,6 +324,11 @@ mappings), the best published F1s are MILA 0.948, HybridOM 0.918,
 SORBETMatcher 0.913, LogMapBio 0.908 and GenOM 0.901.
 
 How to read this table:
+- **Checked against the official evaluator.** kgmatch's Bio-ML scorer was compared with
+  DeepOnto 0.9.3's `matching_eval` on all six 2022 runs, and every count agrees
+  ([results/ontology_paper/deeponto_check/results.md](results/ontology_paper/deeponto_check/results.md)).
+  The 2024 files also mark the classes added in 2023 as `use_in_alignment = false`, which
+  the official evaluation ignores. kgmatch's scorer does not yet do this.
 - **Why 0.924, not 0.928.** The official formula also counts as false
   positives kgmatch's predictions for validation sources that are not training
   mappings. That is why this row is lower than the test-split F1 of 0.928
@@ -852,13 +857,21 @@ Options:
 
 ## Install and run
 
-Python 3.12. The `kgsemembed` virtual environment already has every dependency
-(the stored results were produced with it: replace `venv/bin/python` below with
-`../kgsemembed/venv/bin/python`). For a fresh one:
+Python 3.12. kgmatch has its own virtual environment, `venv/` in this folder (not in git):
 
 ```bash
 python3.12 -m venv venv && venv/bin/pip install -r requirements.txt
 ```
+
+- **The pinned versions.** `requirements.txt` pins the pipeline's packages to the versions
+  the frozen paper runs recorded in their `run_info.*.json`.
+- **Where the stored results came from.** The stored ontology results were produced with
+  `../kgsemembed/venv`. This venv gives bitwise-identical BioLORD embeddings and passes
+  all tests, `pyoxigraph` included.
+- **The run script.** `scripts/run_ontology_paper.sh` uses `venv/` when it exists.
+- **DeepOnto.** It is installed only for the scorer check in
+  `results/ontology_paper/deeponto_check/`. It needs a Java runtime, set through
+  `JAVA_HOME`.
 
 The LLM runs locally through Ollama:
 

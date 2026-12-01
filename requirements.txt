@@ -1,10 +1,25 @@
-rdflib>=7.0
-numpy>=1.26
-scipy>=1.11
-scikit-learn>=1.4
-sentence-transformers>=3.0
-torch>=2.2
-requests>=2.31
-tqdm>=4.66
-pytest>=8.0
-pyoxigraph>=0.4
+# kgmatch's own environment (Python 3.12):
+#   /opt/homebrew/bin/python3.12 -m venv venv
+#   venv/bin/python -m pip install -r requirements.txt
+#
+# The pipeline's packages are pinned to the versions the frozen paper runs recorded in
+# results/*/run_info.*.json ("packages"; Python 3.12.16), so this environment reproduces them.
+numpy==2.5.3
+scipy==1.18.1
+scikit-learn==1.8.0
+torch==2.11.0
+sentence-transformers==5.4.0
+transformers==5.5.4
+rdflib==7.6.0
+requests==2.32.5
+tqdm==4.67.3
+
+# KG track loader (kgmatch/kg_loader.py)
+pyoxigraph==0.5.5
+
+# tests
+pytest==9.0.3
+
+# Bio-ML's official evaluator (deeponto.align.evaluation), used only to check kgmatch's own
+# benchmark scorer: results/ontology_paper/deeponto_check/
+deeponto==0.9.3

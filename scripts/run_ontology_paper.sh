@@ -15,7 +15,10 @@
 # packages, times); the log is <results>/paper_runs.log.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-PY="${KGMATCH_PYTHON:-$PWD/../kgsemembed/venv/bin/python}"  # the ontology pipeline needs requests
+# kgmatch's own venv (requirements.txt); the earlier runs used ../kgsemembed/venv, which has the same
+# pinned versions and gives identical embeddings
+DEFAULT_PY="$PWD/venv/bin/python"; [ -x "$DEFAULT_PY" ] || DEFAULT_PY="$PWD/../kgsemembed/venv/bin/python"
+PY="${KGMATCH_PYTHON:-$DEFAULT_PY}"
 SESSION="${KGMATCH_TMUX_SESSION:-kgontopaper}"
 OUT=$("$PY" -c "import json; print(json.load(open('configs/ontology_paper.json'))['results'])")
 mkdir -p "$OUT"

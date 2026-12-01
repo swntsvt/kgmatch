@@ -171,6 +171,20 @@ are the comparison set. GenOM's figure is zero-shot and is marked as such.
 
 Then: `../kgsemembed/venv/bin/python results/ontology_paper/bioml2024/analyse.py`.
 
+## Update after the DeepOnto check (2026-12-01)
+
+The full check is in `deeponto_check/results.md`.
+- **The official evaluation ignores every prediction that involves a class marked
+  `use_in_alignment = false`.** In the 2024 files those are exactly the classes added in
+  2023.
+- **So the scored task has the same classes as 2022.** The expectation above that coverage
+  falls to 15% is wrong under the official protocol.
+- **Do not start the runs as configured.** The pipeline would spend about 5,050 of the
+  14,027 close calls (about 2.4 h) on ignored classes, and those classes distort its
+  validation tuning.
+- **A change is proposed:** honour `use_in_alignment = false`. It needs the user's
+  approval. After it, the dry run and the close-call estimate are redone.
+
 ## For the user to decide
 
 - **The download:** the two files in step 1, 13.1 MB in all.
