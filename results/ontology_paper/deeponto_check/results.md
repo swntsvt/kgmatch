@@ -90,13 +90,20 @@ targets.
   - So it still has no anchors. That is a separate issue: any fix would be a rule chosen
     on 2024 data, so only a labelled ablation.
 
-**Proposed change (not made; needs approval):**
-- **What it does:** honour `use_in_alignment = false` in the pipeline. Marked classes are
+**The change (approved and made 2026-12-01, tag `ontology-paper-v1-bioml2024-r2`):**
+- **What it does:** the pipeline honours `use_in_alignment = false`. Marked classes are
   dropped as sources and as candidate targets after loading. They stay as superclass
   labels, which is context.
 - **Why it isn't post-hoc:** it follows the benchmark's own definition of the task and
   uses no test labels.
-- **What doesn't change:** the 2022 runs, because the 2022 files mark no class.
+- **What doesn't change:** the 2022 and Anatomy runs. Their files mark no class, and
+  every loaded entity is identical.
+- **On the new 2024 dry run,** no prediction involves an ignored class, and DeepOnto and
+  kgmatch agree exactly:
+  - NCIt → DOID: 0.933 / 0.863 / 0.897;
+  - neoplasms: 0.797 / 0.743 / 0.769.
+
+  These are Phases 1–2 with the LLM off, so they are not results.
 
 ## Not covered
 

@@ -328,7 +328,10 @@ How to read this table:
   DeepOnto 0.9.3's `matching_eval` on all six 2022 runs, and every count agrees
   ([results/ontology_paper/deeponto_check/results.md](results/ontology_paper/deeponto_check/results.md)).
   The 2024 files also mark the classes added in 2023 as `use_in_alignment = false`, which
-  the official evaluation ignores. kgmatch's scorer does not yet do this.
+  the official evaluation ignores. Since 2026-12-01 the pipeline leaves those classes out
+  as sources and candidate targets, and keeps them only as superclass context. So its
+  predictions never involve them. Earlier files mark no class, so their runs are
+  unchanged.
 - **Why 0.924, not 0.928.** The official formula also counts as false
   positives kgmatch's predictions for validation sources that are not training
   mappings. That is why this row is lower than the test-split F1 of 0.928

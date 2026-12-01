@@ -15,6 +15,9 @@ from rdflib.namespace import OWL, RDF, RDFS, SKOS
 
 OBO = "http://www.geneontology.org/formats/oboInOwl#"
 NCIT = "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#"
+# Bio-ML (2023 and later) marks with this annotation, set to false, the classes it adds as context
+# only; its evaluation ignores every mapping that involves one.
+USE_IN_ALIGNMENT = URIRef("http://oaei.ontologymatching.org/bio-ml/ann/use_in_alignment")
 # Synonyms that name the same concept (used by the exact-synonym anchor tier) ...
 EXACT_SYNONYM_PREDICATES = [
     URIRef(OBO + "hasExactSynonym"),
@@ -85,7 +88,7 @@ def _namespace(uri: str) -> str:
     return uri[: len(uri) - len(_local_name(uri))]
 
 
-def load_ontology(path: str | Path) -> dict[str, Entity]:
+def load_ontology(path: str | Path, skipped: set[str] | None = None) -> dict[str, Entity]:
     """Return every named ``owl:Class`` in *path* keyed by URI.
 
     Labels come from ``rdfs:label``/``skos:prefLabel``; synonyms from the
@@ -95,9 +98,13 @@ def load_ontology(path: str | Path) -> dict[str, Entity]:
     the named members of an ``owl:equivalentClass`` intersection (NCIt's
     defined classes); ``part_of`` the labels of the wholes in ``part_of``
     some-values-from restrictions.
+
+    With ``skipped`` (a set), classes annotated ``use_in_alignment`` false (``USE_IN_ALIGNMENT``)
+    are left out and their URIs added to it. They still count as superclasses in ``parents``.
     """
     graph = Graph()
     graph.parse(str(path), format="xml")
+    unused = {s for s, o in graph.subject_objects(USE_IN_ALIGNMENT) if str(o).strip().lower() == "false"}
 
     def text_of(node) -> str | None:
         if isinstance(node, Literal):
@@ -130,6 +137,9 @@ def load_ontology(path: str | Path) -> dict[str, Entity]:
         return out - {labels[c]}
 
     for c in classes:
+        if skipped is not None and c in unused:
+            skipped.add(str(c))
+            continue
         exact = synonyms_of(c, EXACT_SYNONYM_PREDICATES)
         related = synonyms_of(c, RELATED_SYNONYM_PREDICATES)
         parents, part_of = [], []

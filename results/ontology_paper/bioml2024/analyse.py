@@ -1,19 +1,18 @@
 """Bio-ML 2024: score the frozen runs on the 2024 edition (bioml2024/<task>) and compare them with
 the frozen 2022 runs (../<task>), with step 3's metrics and bootstrap.
 
-The 2024 edition has the same equivalence mappings and train/test split as 2022, on larger
-ontologies: every 2022 class is still there, and the new classes have no mapping. So:
-  2024            each 2024 run on its own (all its source classes)
-  shared          the 2024 run restricted to the 2022 source classes, against the 2022 run
-                  (paired; test_f1 and accuracy over the sources in the test split of both)
-  new classes     what the 2024-only source classes add: under the benchmark every prediction
-                  for them is a false positive
-Metrics as step 3: test_f1, accuracy, bench_all (Bio-ML semi-supervised: every predicted pair,
-training mappings ignored), bench_ref (predictions for test-reference sources only). Intervals
-resample source classes (1,000 times, seed 0).
+The 2024 edition has the same equivalence mappings and train/test split as 2022. Its ontologies
+add context classes marked use_in_alignment=false, which the benchmark's evaluation ignores and
+the pipeline leaves out (kgmatch.ontology.load_ontology, ``skipped``). The classes left are
+exactly the 2022 classes, so the two editions' runs cover the same source classes with the same
+split, and the comparison is paired. What differs: the hierarchy context the added classes give,
+and on neoplasms the SNOMED labels, which now carry the semantic tag ("... (disorder)").
 
-Also per task: routes, anchor tiers and tuned settings from metrics.json, "none" rates on close
-calls, and where the benchmark false positives fall (as ../neoplasms_reporting.py).
+Metrics as step 3: test_f1, accuracy, bench_all (Bio-ML semi-supervised: every predicted pair,
+training mappings ignored; checked against DeepOnto in ../deeponto_check), bench_ref (predictions
+for test-reference sources only). Intervals resample source classes (1,000 times, seed 0); the
+difference 2024 minus 2022 is paired. Also per task: routes, anchor tiers and tuned settings,
+"none" rates on close calls, and where the benchmark false positives fall.
 
 usage: analyse.py [RUN_ROOT]    -> analysis.json (RUN_ROOT defaults to this folder; another
                                    root, e.g. a dry run, prints only)
@@ -35,6 +34,7 @@ from kgmatch.pipeline import PRESETS  # noqa: E402
 
 TASKS = ("ncit-doid", "neoplas")
 RUN_2022 = KGM / "results" / "ontology_paper"
+ROUTES = ("anchor", "accept", "llm", "reject")
 
 
 def ci(boot):
@@ -54,22 +54,6 @@ def references(task):
 
 def gold_test(rows):
     return {s: set(r["gold"].split("|")) for s, r in rows.items() if r["gold"] and r["split"] == "test"}
-
-
-def metric_block(arrays, sources, comparisons=()):
-    idx = np.random.default_rng(SEED).integers(0, len(sources), (N_BOOT, len(sources)))
-    out = {}
-    for metric in METRICS:
-        boots = {name: step3.score(a[metric], metric, idx) for name, a in arrays.items()}
-        out[metric] = {}
-        for name, a in arrays.items():
-            tot = a[metric].sum(0)
-            out[metric][name] = {"value": float(step3.score(a[metric], metric)), "ci": ci(boots[name]),
-                                 "tp": int(tot[0]), "predicted": int(tot[1]), "reference": int(tot[2])}
-        for a, b in comparisons:
-            out[metric][f"{a}_minus_{b}"] = {"value": out[metric][a]["value"] - out[metric][b]["value"],
-                                             "ci": ci(boots[a] - boots[b])}
-    return out
 
 
 def false_positives(rows, ref, null, null_sources):
@@ -99,49 +83,41 @@ def none_rates(run_dir, rows, gold, null_sources):
     return {k: {"none": a, "asked": n, "share": a / n} for k, (a, n) in sorted(groups.items())}
 
 
-def settings(run_dir):
-    m = json.loads((run_dir / "metrics.json").read_text())
-    keep = ("thresholds", "timings_seconds")
-    return {k: m[k] for k in keep if k in m}
-
-
 def analyse_task(task, root):
-    run24, run22 = root / task, RUN_2022 / task
+    runs = {"2024": root / task, "2022": RUN_2022 / task}
     ref, null = references(task)
     null_sources = {s for s, _ in null}
-    rows24, rows22 = step3.read(run24), step3.read(run22)
-    src24 = load_ontology(PRESETS[f"{task}-2024"]["source"])
-    assert set(rows24) == set(src24) and set(rows22) <= set(rows24)
-    shared = sorted(rows22)
-    new = sorted(set(rows24) - set(rows22))
-    assert not set(new) & (set(ref) | null_sources), "a 2024-only class has a mapping"
-    g24, g22 = gold_test(rows24), gold_test(rows22)
-    assert g24.keys() == g22.keys()
-
-    def arrays(rows, sources, gold, test_ok=None):
-        r = {s: dict(rows[s], split=rows[s]["split"] if test_ok is None or s in test_ok else "outside")
-             for s in sources}
-        return step3.counts(r, sources, ref, null, gold)
-
-    out = {"classes": {"2022": len(rows22), "2024": len(rows24), "new_in_2024": len(new),
-                       "with_a_mapping": len(set(ref) | null_sources)}}
-    # the 2024 run on its own
-    out["2024"] = metric_block({"2024": arrays(rows24, sorted(rows24), g24)}, sorted(rows24))
-    # the 2022 source classes in both runs; test metrics over the sources in the test split of both
-    both_test = {s for s in shared if rows22[s]["split"] == "test" and rows24[s]["split"] == "test"}
-    out["shared"] = metric_block({"2024": arrays(rows24, shared, g24, both_test),
-                                  "2022": arrays(rows22, shared, g22, both_test)}, shared, [("2024", "2022")])
-    out["shared"]["test_sources_in_both"] = len(both_test)
-    out["new_classes"] = {"predicted": sum(bool(rows24[s]["predicted"]) for s in new),
-                          "routes": {k: sum(rows24[s]["route"] == k for s in new)
-                                     for k in ("anchor", "accept", "llm", "reject")}}
-    out["false_positives"] = {"2024": false_positives(rows24, ref, null, null_sources),
-                              "2022": false_positives(rows22, ref, null, null_sources)}
-    out["routes"] = {name: {k: sum(r["route"] == k for r in rows.values()) for k in ("anchor", "accept", "llm", "reject")}
-                     for name, rows in (("2024", rows24), ("2022", rows22))}
-    out["none_answers"] = {"2024": none_rates(run24, rows24, g24, null_sources),
-                           "2022": none_rates(run22, rows22, g22, null_sources)}
-    out["settings"] = {"2024": settings(run24), "2022": settings(run22)}
+    rows = {name: step3.read(d) for name, d in runs.items()}
+    skipped = set()
+    kept = load_ontology(PRESETS[f"{task}-2024"]["source"], skipped=skipped)
+    sources = sorted(rows["2022"])
+    assert set(rows["2024"]) == set(kept) == set(sources), "the 2024 run should cover exactly the 2022 classes"
+    assert all(rows["2024"][s]["split"] == rows["2022"][s]["split"] for s in sources), "the splits differ"
+    gold = gold_test(rows["2022"])
+    assert gold_test(rows["2024"]) == gold
+    arrays = {name: step3.counts(r, sources, ref, null, gold) for name, r in rows.items()}
+    idx = np.random.default_rng(SEED).integers(0, len(sources), (N_BOOT, len(sources)))
+    out = {"sources": len(sources), "left_out_as_unused": len(skipped)}
+    for metric in METRICS:
+        boots = {name: step3.score(a[metric], metric, idx) for name, a in arrays.items()}
+        out[metric] = {}
+        for name, a in arrays.items():
+            tot = a[metric].sum(0)
+            out[metric][name] = {"value": float(step3.score(a[metric], metric)), "ci": ci(boots[name]),
+                                 "tp": int(tot[0]), "predicted": int(tot[1]), "reference": int(tot[2])}
+        out[metric]["2024_minus_2022"] = {"value": out[metric]["2024"]["value"] - out[metric]["2022"]["value"],
+                                          "ci": ci(boots["2024"] - boots["2022"])}
+    out["routes"] = {name: {k: sum(x["route"] == k for x in r.values()) for k in ROUTES} for name, r in rows.items()}
+    out["route_changes"] = {}
+    for s in sources:
+        a, b = rows["2022"][s]["route"], rows["2024"][s]["route"]
+        if a != b:
+            out["route_changes"][f"{a} -> {b}"] = out["route_changes"].get(f"{a} -> {b}", 0) + 1
+    out["same_prediction"] = sum(rows["2022"][s]["predicted"] == rows["2024"][s]["predicted"] for s in sources)
+    out["false_positives"] = {name: false_positives(r, ref, null, null_sources) for name, r in rows.items()}
+    out["none_answers"] = {name: none_rates(runs[name], r, gold, null_sources) for name, r in rows.items()}
+    out["settings"] = {name: json.loads((d / "metrics.json").read_text()).get("thresholds") for name, d in runs.items()}
+    out["unused_classes"] = json.loads((runs["2024"] / "metrics.json").read_text()).get("unused_classes")
     return out
 
 
@@ -150,21 +126,24 @@ def main():
     result = {task: analyse_task(task, root) for task in TASKS if (root / task / "predictions.csv").exists()}
     if root == HERE:
         (HERE / "analysis.json").write_text(json.dumps(result, indent=1))
-    f = lambda v: f"{v['value']:.3f} ({v['ci'][0]:.3f}-{v['ci'][1]:.3f})"  # noqa: E731
+    f = lambda v: f"{v['value']:+.3f} ({v['ci'][0]:+.3f} to {v['ci'][1]:+.3f})"  # noqa: E731
+    g = lambda v: f"{v['value']:.3f} ({v['ci'][0]:.3f}-{v['ci'][1]:.3f})"  # noqa: E731
     for task, t in result.items():
-        print(f"== {task}: classes {t['classes']}")
+        print(f"== {task}: {t['sources']} source classes; left out as unused {t['left_out_as_unused']} "
+              f"(metrics.json: {t['unused_classes']})")
         for metric in METRICS:
-            s = t["shared"][metric]
-            print(f"  {metric:<10} 2024 {f(t['2024'][metric]['2024'])}   shared: 2022 {f(s['2022'])} "
-                  f"2024 {f(s['2024'])} diff {f(s['2024_minus_2022'])}")
-        print(f"  test sources in both splits {t['shared']['test_sources_in_both']}; new classes {t['new_classes']}")
+            m = t[metric]
+            print(f"  {metric:<10} 2022 {g(m['2022'])}  2024 {g(m['2024'])}  diff {f(m['2024_minus_2022'])}")
         print(f"  routes {t['routes']}")
+        print(f"  route changes {t['route_changes']}; same prediction {t['same_prediction']} of {t['sources']}")
         print(f"  false positives {t['false_positives']}")
         for name, n in t["none_answers"].items():
             if n:
                 print(f"  none {name}: " + "; ".join(f"{k} {v['none']}/{v['asked']} ({v['share']:.1%})" for k, v in n.items()))
-        print(f"  thresholds 2024 {t['settings']['2024'].get('thresholds')}")
-        print(f"  thresholds 2022 {t['settings']['2022'].get('thresholds')}")
+        for name, s in t["settings"].items():
+            tiers = {k: ("on" if v["enabled"] else "off") + f" ({v['val_matches']} @ {v['val_precision']:.3f})"
+                     for k, v in (s or {}).get("anchors", {}).items()}
+            print(f"  {name} anchor tiers {tiers}")
 
 
 if __name__ == "__main__":

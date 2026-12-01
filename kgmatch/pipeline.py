@@ -356,7 +356,11 @@ def prepare(args: argparse.Namespace) -> dict:
     timings: dict[str, float] = {}
 
     tick = time.perf_counter()
-    sources, targets = load_ontology(args.source), load_ontology(args.target)
+    # classes marked use_in_alignment=false (Bio-ML 2023+) are context only: neither sources nor
+    # candidate targets, as the benchmark's evaluation ignores them
+    unused = {"source": set(), "target": set()}
+    sources = load_ontology(args.source, skipped=unused["source"])
+    targets = load_ontology(args.target, skipped=unused["target"])
 
     def clean(raw: ev.Gold) -> ev.Gold:
         kept = {s: {t for t in ts if t in targets} for s, ts in raw.items() if s in sources}
@@ -373,6 +377,9 @@ def prepare(args: argparse.Namespace) -> dict:
     timings["load"] = time.perf_counter() - tick
     print(f"Loaded {len(sources)} source and {len(targets)} target classes, "
           f"{sum(map(len, gold.values()))} reference pairs; split {len(val)} val / {len(test)} test")
+    if unused["source"] or unused["target"]:
+        print(f"Left out {len(unused['source'])} source and {len(unused['target'])} target classes "
+              "marked use_in_alignment=false (context only; the benchmark ignores them)")
     set_prompt_text(args, sources, targets, cache_dir, out_dir)
     print(f"Prompt text ({args.prompt_text}): {args.source_name} → {args.target_name}; "
           f"domain {args.domain!r}; qualifiers {args.qualifiers!r}; string rules {args.string_rules}")
@@ -399,7 +406,7 @@ def prepare(args: argparse.Namespace) -> dict:
            for k, v in th.anchors.items()})
     print("Tuned on validation:", {k: round(v, 4) for k, v in asdict(th).items() if k != "anchors"})
     print("Routing:", {r: sum(v == r for v in routes.values()) for r in ROUTES})
-    return dict(out_dir=out_dir, cache_dir=cache_dir, timings=timings, sources=sources, targets=targets,
+    return dict(out_dir=out_dir, cache_dir=cache_dir, timings=timings, sources=sources, targets=targets, unused=unused,
                 gold=gold, val=val, test=test, phase1=phase1, tier_matches=tier_matches, th=th,
                 anchors=anchors, ranked=ranked, shortlist=shortlist, routes=routes)
 
@@ -494,6 +501,8 @@ def run(args: argparse.Namespace) -> dict:
                                            gold, val_gold_sources, 1),
     }
     metrics["demos"] = [d[0].uri for d in demos]
+    if st["unused"]["source"] or st["unused"]["target"]:  # only Bio-ML 2023+ marks any: earlier outputs are unchanged
+        metrics["unused_classes"] = {side: len(uris) for side, uris in st["unused"].items()}
     metrics.update(thresholds=asdict(th), timings_seconds={k: round(v, 1) for k, v in timings.items()},
                    config={k: str(v) for k, v in vars(args).items()})
     print(f"Validation Hits@1: Phase 1 {metrics['validation']['phase1_hits_at_1']:.3f}, "

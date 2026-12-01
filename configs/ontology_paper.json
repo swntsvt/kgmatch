@@ -9,7 +9,7 @@
   "bio-ml_split": "validation = the sources of the training mappings (input.rdf) plus the same share of the unmatched sources, seeded; test = the rest, scored against reference.rdf",
   "anatomy": "OAEI Anatomy (MA - NCI anatomy): ../kgsemembed/data/d2_anatomy/; an unsupervised track, so its use of 20% of the reference for validation is marked in the appendix",
   "anatomy_split": "20% of the source classes for validation, 80% for test, seeded",
-  "bio-ml_2024": "Bio-ML 2024 (Zenodo record 10.5281/zenodo.13119437, ncit-doid.zip md5 d5d82bb5c17c89a2b5f9aa9a5b7ad15a, snomed-ncit.neoplas.zip md5 960c58698e4cc1ebbd2bde33c49bf1bd), converted by scripts/bioml_zenodo_to_melt.py to $KGMATCH_DATA_ROOT/oaei.webdatacommons.org/bio-ml-equiv-supervised/2024/; the same equivalence mappings and train/test split as 2022, larger ontologies (added 2026-12-01; plan: results/ontology_paper/bioml2024_plan.md)",
+  "bio-ml_2024": "Bio-ML 2024 (Zenodo record 10.5281/zenodo.13119437, ncit-doid.zip md5 d5d82bb5c17c89a2b5f9aa9a5b7ad15a, snomed-ncit.neoplas.zip md5 960c58698e4cc1ebbd2bde33c49bf1bd), converted by scripts/bioml_zenodo_to_melt.py to $KGMATCH_DATA_ROOT/oaei.webdatacommons.org/bio-ml-equiv-supervised/2024/; the same equivalence mappings and train/test split as 2022; the classes added in 2023 are marked use_in_alignment=false, which the official evaluation ignores and the pipeline leaves out (kgmatch.ontology.load_ontology skipped=, since tag ontology-paper-v1-bioml2024-r2), so the matched classes are the 2022 ones (added 2026-12-01; plan: results/ontology_paper/bioml2024_plan.md)",
   "split_seed": 13
  },
  "models": {

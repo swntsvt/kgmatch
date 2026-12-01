@@ -185,6 +185,45 @@ The full check is in `deeponto_check/results.md`.
 - **A change is proposed:** honour `use_in_alignment = false`. It needs the user's
   approval. After it, the dry run and the close-call estimate are redone.
 
+**Done (2026-12-01, approved by the user).**
+- **The change.** `load_ontology(path, skipped=...)` leaves out the marked classes, and
+  `prepare()` uses it for both ontologies. The marked classes still name their subclasses'
+  superclasses. `metrics.json` records the counts as `unused_classes`, and only when there
+  are any.
+- **2022 and Anatomy are unchanged.** Their files mark no class, and every loaded entity
+  is identical.
+- **2024 keeps exactly the 2022 classes.** The tests pass (39). The tag is
+  `ontology-paper-v1-bioml2024-r2`.
+
+**The dry run again,** in the repo venv with the LLM off. It replaces the table above:
+
+| | NCIt → DOID 2024 | Neoplasms 2024 |
+|---|---|---|
+| Classes left out (source / target) | 8,927 / 17 | 11,700 / 6,291 |
+| Split (validation / test) | 2,045 / 4,790, as in 2022 | 3,143 / 8,128, as in 2022 |
+| Anchor tiers | as in 2022: exact label 767 @ 0.990, label variant 76 @ 1.000 | **none**: exact label 0, exact synonym 583 @ 0.928 |
+| Routes: anchor / accept / LLM / reject | 2,834 / 74 / **2,894** / 1,033 (2022: 2,834 / 73 / 2,843 / 1,085) | 0 / 514 / **5,781** / 4,976 (2022: 1,561 / 247 / 4,426 / 5,037) |
+| Test F1, Phase 1 only (2022) | 0.888 (0.888) | 0.803 (0.818) |
+| Validation Hits@1, Phase 2 (2022) | 0.946 (0.944) | 0.954 (0.950) |
+
+- **NCIt → DOID 2024 is the 2022 task.** It has the same classes, labels, synonyms, split
+  and anchors. Only the superclass context from the added classes differs, which shifts
+  the embeddings slightly and so Phase 2's tuning.
+- **Neoplasms 2024 differs in one way:** the SNOMED labels carry the semantic tag, so it
+  has no anchors.
+- **Run time:** 8,675 close calls. At the 2022 rate that is about 1.3 h plus 2.9 h, so
+  about 4.3 hours. NCIt → DOID may reuse some cached answers.
+- **The scoring script and the DeepOnto check work on this dry run.** DeepOnto and
+  kgmatch agree exactly, and no prediction involves an ignored class.
+
+**The night run (step 6), now ready:**
+
+    scripts/run_ontology_paper.sh ncit-doid-2024 neoplas-2024
+
+It runs in the repo venv. After it: `venv/bin/python results/ontology_paper/bioml2024/analyse.py`,
+then `deeponto_check/compare.py` with `JAVA_HOME` set. The 2024 runs are already in
+`compare.py`'s list.
+
 ## For the user to decide
 
 - **The download:** the two files in step 1, 13.1 MB in all.

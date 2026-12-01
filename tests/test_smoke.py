@@ -45,6 +45,30 @@ def test_load_ontology_reads_labels_synonyms_parents_and_part_of(tmp_path):
     assert (lid.label, lid.synonyms, lid.parents, lid.part_of) == ("Eye Lid", ["palpebra"], ["eye"], ["eye"])
 
 
+def test_load_ontology_can_skip_classes_not_used_in_alignment(tmp_path):
+    """Bio-ML 2023+ marks context-only classes use_in_alignment=false: with ``skipped`` they are left
+    out (and listed), but still name their subclasses' parents. Without it nothing changes."""
+    marked = OWL.replace(
+        'xmlns:oboInOwl="http://www.geneontology.org/formats/oboInOwl#">',
+        'xmlns:oboInOwl="http://www.geneontology.org/formats/oboInOwl#"\n'
+        '  xmlns:ann="http://oaei.ontologymatching.org/bio-ml/ann/">').replace(
+        '<owl:Class rdf:about="http://ex.org/a#Eye"><rdfs:label>eye</rdfs:label></owl:Class>',
+        '<owl:Class rdf:about="http://ex.org/a#Eye"><rdfs:label>eye</rdfs:label>'
+        '<ann:use_in_alignment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</ann:use_in_alignment>'
+        '</owl:Class>')
+    path = tmp_path / "marked.owl"
+    path.write_text(marked)
+    assert set(load_ontology(path)) == {"http://ex.org/a#Eye", "http://ex.org/a#Lid"}
+    skipped = set()
+    entities = load_ontology(path, skipped=skipped)
+    assert set(entities) == {"http://ex.org/a#Lid"} and skipped == {"http://ex.org/a#Eye"}
+    assert entities["http://ex.org/a#Lid"].parents == ["eye"]
+    plain = tmp_path / "a.owl"
+    plain.write_text(OWL)
+    skipped = set()
+    assert load_ontology(plain, skipped=skipped) == load_ontology(plain) and not skipped
+
+
 def test_load_reference(tmp_path):
     path = tmp_path / "ref.rdf"
     path.write_text(ALIGNMENT)
