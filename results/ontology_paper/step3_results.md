@@ -135,15 +135,16 @@ frozen settings with `--demos none`:
 
 ## Open for the paper
 
-- **How to report neoplasms.** Under the benchmark protocol Phase 1 alone (0.815) beats
-  the full pipeline (0.754), because the reference maps only a third of the SNOMED classes.
-  The hand check of 40 from the first runs suggests about two-thirds of the LLM's extra
-  matches are real equivalences. Possible framings:
-  - a finding about partial references;
-  - a routing change chosen on validation;
-  - both.
-- **Anatomy** (step 5, appendix): `scripts/run_ontology_paper.sh anatomy`, with 1,232 new
-  LLM calls (about 40 minutes).
+- **How to report neoplasms: decided 2026-12-01 as a finding about partial references**
+  (`neoplasms_reporting.md`). Under the benchmark protocol Phase 1 alone (0.815) beats the
+  full pipeline (0.754), because only 31% of the SNOMED classes have a mapping:
+  - 889 of the full pipeline's 960 false positives are predictions for classes with no
+    mapping;
+  - on reference classes the full pipeline is 97.6% precise.
+
+  The method stays frozen, with no routing change after test. The official score stays
+  the reported one.
+- **Anatomy** (step 5, appendix): done. See `step5_anatomy.md`.
 
 ## Cost
 

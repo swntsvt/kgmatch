@@ -15,7 +15,7 @@ Three datasets are wired in as presets:
 |---|---|---|---|---|
 | `anatomy` | OAEI Anatomy: Adult Mouse Anatomy → NCI Thesaurus anatomy | 2,737 → 3,298 | 1,516 pairs, complete | `BAAI/bge-large-en-v1.5` |
 | `ncit-doid` | Bio-ML 2022 (supervised): NCIt diseases → Human Disease Ontology | 6,835 → 8,448 | 3,280 test pairs (`reference.rdf`) + 1,406 training pairs (`input.rdf`) | `FremyCompany/BioLORD-2023` |
-| `neoplas` | Bio-ML 2022 (supervised): SNOMED CT neoplasms → NCIt neoplasms | 11,271 → 13,956 | 2,663 test pairs + 1,141 training pairs; only 32% of SNOMED classes have one | `FremyCompany/BioLORD-2023` |
+| `neoplas` | Bio-ML 2022 (supervised): SNOMED CT neoplasms → NCIt neoplasms | 11,271 → 13,956 | 2,663 test pairs + 1,141 training pairs; only 31% of SNOMED classes have one (3,450 of 11,271) | `FremyCompany/BioLORD-2023` |
 
 ## Results (test splits, held out from every tuning step)
 
@@ -366,9 +366,17 @@ It is below MILA's paper result, and level with it when only reference sources a
   (0.741–0.767).
 - **Best kgmatch result under the benchmark protocol:** Phase 1 alone.
 - **Reference sources only:** the hand-written full pipeline is 0.014 behind MILA, and the
-  frozen generic run equals MILA (0.893). In the unsupervised
-setting, the best published F1s on the 2024 data are MILA 0.903, GenOM 0.774
-and LogMapBio 0.771.
+  frozen generic run equals MILA (0.893).
+- **How the paper reports it:** as a finding about partial references
+  ([results/ontology_paper/neoplasms_reporting.md](results/ontology_paper/neoplasms_reporting.md)).
+  - Only 31% of the SNOMED classes have a mapping.
+  - 889 of the frozen run's 960 benchmark false positives are predictions for classes with
+    none, and most of a sample of those looks right.
+  - Under the benchmark, Phase 1 alone ranks ahead of the full pipeline. On reference
+    sources only, it ranks behind.
+
+In the unsupervised setting, the best published F1s on the 2024 data are MILA 0.903, GenOM
+0.774 and LogMapBio 0.771.
 
 Sources:
 - [OAEI Anatomy 2025](https://oaei.ontologymatching.org/2025/results/anatomy/index.html)

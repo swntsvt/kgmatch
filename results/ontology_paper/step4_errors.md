@@ -57,6 +57,12 @@ By stage:
   - **Several targets per class.** 240 of its 2,488 test classes (9.6%) have 2 to 7
     reference targets, so a matcher that predicts one target can reach recall 0.883 at most.
     On NCIt → DOID it is 49 classes (1.5%).
+    - **These counts are under our test protocol.** Its reference also includes the
+      training mappings of test classes. 134 neoplasms classes are in both `reference.rdf`
+      and `input.rdf`.
+    - **The Bio-ML benchmark ignores the training mappings.** Under it, 139 classes (5.6%)
+      have several targets in `reference.rdf`, and the one-target cap is 0.934 (see
+      `neoplasms_reporting.md`).
   - **Predictions for unmapped classes:** 643 of the 698 false positives.
   - Of the LLM's own errors, the "none" answers again count most (+0.026).
 - **Almost every false positive on both tasks is a prediction for a class the reference
@@ -214,7 +220,8 @@ It is strict: a broader or narrower target counts as wrong.
   option to keep several targets, such as every shortlist candidate the LLM accepts, could
   recover part of the 331 misses. The 1:1 tiebreak would need rethinking with it.
 - **For the paper's neoplasms result,** the analysis supports reporting it as a finding
-  about partial references:
+  about partial references. The user decided this on 2026-12-01; the write-up is in
+  `neoplasms_reporting.md`. The evidence:
   - the full pipeline is 0.976 precise on mapped classes;
   - by a hand-checked sample, about 60% of its predictions for unmapped classes are real
     equivalences;

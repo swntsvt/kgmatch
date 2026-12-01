@@ -1,0 +1,71 @@
+{
+ "classes": 11271,
+ "in_test_reference": 2488,
+ "in_training": 1096,
+ "in_both": 134,
+ "with_a_mapping": 3450,
+ "with_a_mapping_share": 0.30609528879425074,
+ "several_targets": {
+  "classes": 139,
+  "share": 0.055868167202572344,
+  "max": 7,
+  "reference_pairs": 2663,
+  "recall_cap_one_target": 0.9342846413819001
+ },
+ "full_pipeline": {
+  "tp": 2194,
+  "predicted": 3154,
+  "false_positives": 960,
+  "no mapping": 889,
+  "training mapping only": 16,
+  "wrong target, in reference": 55,
+  "precision_on_reference_classes": 0.9755446865273455
+ },
+ "phase1_only": {
+  "tp": 2079,
+  "predicted": 2437,
+  "outside_reference": 274
+ },
+ "scores": {
+  "phase1_only": {
+   "all_predictions": {
+    "precision": 0.8530980713992614,
+    "recall": 0.7806984603830267,
+    "f1": 0.8152941176470587
+   },
+   "reference_sources_only": {
+    "precision": 0.9611650485436893,
+    "recall": 0.7806984603830267,
+    "f1": 0.8615830915872359
+   }
+  },
+  "phase1_2_3": {
+   "all_predictions": {
+    "precision": 0.6956246036778694,
+    "recall": 0.8238828389034923,
+    "f1": 0.754340725459859
+   },
+   "reference_sources_only": {
+    "precision": 0.9755446865273455,
+    "recall": 0.8238828389034923,
+    "f1": 0.8933224755700325
+   }
+  }
+ },
+ "estimated_benchmark_precision": {
+  "sample": {
+   "n": 30,
+   "equivalent": 18,
+   "ci": [
+    0.42320052498273836,
+    0.754096056739166
+   ]
+  },
+  "value": 0.8647431832593532,
+  "ci": [
+   0.8149097231165677,
+   0.9081773603174125
+  ],
+  "measured": 0.6956246036778694
+ }
+}
