@@ -21,7 +21,8 @@ from kgtrack_paper import git, ollama_info  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "configs" / "ontology_paper.json"
-PACKAGES = ("numpy", "scipy", "scikit-learn", "torch", "sentence-transformers", "rdflib", "requests")
+PACKAGES = ("numpy", "scipy", "scikit-learn", "torch", "sentence-transformers", "rdflib", "requests",
+            "transformers", "tokenizers", "safetensors")  # the last three since 2026-12-01
 
 
 def run_args(config: dict, run: str) -> list[str]:
