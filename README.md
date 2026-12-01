@@ -867,7 +867,9 @@ python3.12 -m venv venv && venv/bin/pip install -r requirements.txt
 ```
 
 - **The pinned versions.** `requirements.txt` pins the pipeline's packages to the versions
-  the frozen paper runs recorded in their `run_info.*.json`.
+  the frozen ontology runs recorded in their `run_info.*.json`.
+- **The KG track is different.** Its paper runs used `../kgcandgen/venv`, with numpy 2.4.2,
+  torch 2.15.0 and sentence-transformers 6.3.0, and its scripts still default to that venv.
 - **Where the stored results came from.** The stored ontology results were produced with
   `../kgsemembed/venv`. This venv gives bitwise-identical BioLORD embeddings and passes
   all tests, `pyoxigraph` included.

@@ -60,7 +60,7 @@ these are not results:
 
 With the filter, kgmatch's scorer equals DeepOnto again.
 
-## What this means for the 2024 runs (not yet run; needs the user's decision)
+## What this meant for the 2024 runs (the change below was approved and made)
 
 **1. Scoring.**
 - **The fix:** `bioml2024/analyse.py` and the 2024 figures must drop the ignored classes, as
