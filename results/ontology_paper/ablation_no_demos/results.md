@@ -20,6 +20,7 @@ The runs are `ncit-doid-no-demos` and `neoplas-no-demos` in `configs/ontology_pa
 |---|---|---:|---:|
 | NCIt → DOID | 20:46 | 48.2 | 0 |
 | SNOMED CT → NCIt neoplasms | 21:34 | 92.6 | 0 |
+| Anatomy (added 2026-12-01; see [Anatomy](#anatomy)) | 07:01 | 24.4 | 0 |
 
 - **The pipeline code is unchanged** since `ontology-paper-v1`. The neoplasms run's
   `run_info` records one uncommitted file, `step3/analyse.py`. That is an analysis script,
@@ -131,6 +132,89 @@ That fits the step 2 rule of deciding on the pooled questions with a 1-point mar
 per task. It also means the per-task split reported in step 2 is mostly noise, apart from
 the neoplasms examples.
 
+## Anatomy
+
+The same ablation on the appendix task, run `anatomy-no-demos`:
+- **When and how:** `scripts/run_ontology_paper.sh` started it on 2026-12-01 at 07:01. It
+  took 24.4 minutes and exited with code 0.
+- **Code:** commit 637ea13 (`ontology-paper-v1-6`, a clean tree). The pipeline is unchanged
+  since the tag.
+- **Same routes:** every source took the same route as in the frozen Anatomy run.
+- **Same answers as step 2:** the 113 validation close calls asked in step 2 got the same
+  answers, which came from the cache.
+
+The numbers come from `analyse_anatomy.py` (`analysis_anatomy.json`). It reuses step 5's
+metrics and the same bootstrap. The three runs are:
+- **first:** `results/anatomy`;
+- **no examples:** this run;
+- **frozen:** `results/ontology_paper/anatomy`.
+
+On Anatomy, "first → no examples" is more than the text: it also changes the string rules
+(Phase 1) and the encoder (Phase 2). "No examples → frozen" is still the examples alone.
+
+| Metric | First | No examples | Frozen | Examples (frozen − no ex.) | Everything else (no ex. − first) |
+|---|---:|---:|---:|---|---|
+| test F1 | 0.948 | 0.942 | 0.937 | −0.005 (−0.011 to +0.001) | −0.006 (−0.012 to +0.001) |
+| accuracy | 0.925 | 0.910 | 0.902 | −0.008 (−0.018 to +0.002) | −0.014 (−0.024 to −0.003) |
+| whole-reference F1 (OAEI) | 0.946 | 0.938 | 0.931 | **−0.007** (−0.012 to −0.001) | **−0.008** (−0.014 to −0.002) |
+| whole reference, ref. sources only | 0.953 | 0.943 | 0.937 | **−0.006** (−0.011 to −0.001) | **−0.010** (−0.015 to −0.004) |
+| recall+ | 0.774 | 0.726 | 0.700 | | |
+
+On the whole reference, the no-examples run has precision 0.985 and recall 0.895. The
+frozen run has 0.982 and 0.885, and the first run 0.981 and 0.914.
+
+**The examples cause about half of the drop from the first run.**
+- **Whole-reference F1:** they account for 0.7 of the 1.5 points.
+- **Test F1:** Phases 1 and 2 are the same in the frozen and no-examples runs (0.920),
+  0.9 points above the first run. Phase 3 then adds:
+  - 3.7 points in the first run;
+  - 2.2 points without the examples;
+  - 1.7 points in the frozen run.
+- **So the 1.1-point loss on test splits into three parts:**
+  - Phases 1 and 2 gain 0.9 points;
+  - the plainer text and the different close calls cost 1.5 points;
+  - the examples cost 0.5 points.
+
+**What the examples change** on Anatomy is the opposite of neoplasms: they make the LLM
+answer "none" more often, on both kinds of close call.
+
+| Test close calls | Change, no examples → frozen | Count |
+|---|---|---:|
+| with a reference target (434) | correct → none | 22 |
+| | none → correct | 13 |
+| | other changes | 3 |
+| without a reference target (637) | a pick → none | 12 |
+| | none → a pick | 6 |
+
+"None" rates on test close calls with a reference target:
+
+| Close calls | First | No examples | Frozen |
+|---|---:|---:|---:|
+| each run's own (352, 434, 434) | 13.4% | 20.5% | 22.6% |
+| asked in all three runs (350) | 12.9% | 18.3% | 21.1% |
+
+On the 350 shared questions, the examples add 2.8 points of "none" answers. The rest of
+the change adds 5.4 points: the text, the "ignore" line and the BioLORD shortlists.
+
+**Step 2's Anatomy check held on test, in sign.** Step 2 used Anatomy only as a check (113
+validation questions; the three example questions are left out). On close calls with a
+reference target:
+
+| Change | Validation close calls | Test close calls |
+|---|---|---|
+| solved examples | −5.3 (−10.6 to 0.0), 113 questions | −2.5 (−5.3 to +0.2), 434; −3.4 (−6.6 to −0.3) on the 350 shared |
+| everything else (text, "ignore" line, shortlists) | −3.3 (−8.7 to +1.1), 92 shared | **−5.1** (−8.3 to −2.0), 350 shared |
+
+The validation figures for the examples reproduce step 2's exactly: 0.850 and 0.796. In
+step 2 the placeholder text was 4.4 points below the hand-written one on the same
+questions, with the same shortlists. On test, "everything else" also includes the change
+of shortlists, so the text's own share cannot be separated from it.
+
+**Unlike the Bio-ML tasks' 2-point effects, both Anatomy effects keep their sign on test.**
+They were larger on validation (4–5 points). Step 2 still chose the examples, because it
+decided on the pooled Bio-ML questions and used Anatomy only as a check. On test, that
+generic choice costs Anatomy 0.5–0.7 points of F1.
+
 ## For the paper
 
 - **The generic-prompt claim is now clean on test.** Dropping the hand-written domain text
@@ -139,6 +223,10 @@ the neoplasms examples.
   (+2.6) and F1 on reference sources (+1.5), and lower the full benchmark F1 (−0.8). On
   NCIt → DOID they do nothing. Step 2's metric could not see the cost, because it scores
   only close calls with a reference target.
+- **On Anatomy the examples cost about 0.7 points** of whole-reference F1 (0.938 without,
+  0.931 with). That is about half of the frozen run's drop from the hand-written run
+  (0.946). The no-examples run would be 0.3 points below Matcha (0.941), but choosing it
+  now would be post-hoc. The appendix reports 0.931 and can cite this ablation.
 - **The frozen runs stay the headline, because the settings were fixed before test.**
   Choosing no examples now, on test, would be a post-hoc choice. This run is the ablation
   that shows what the examples do.
@@ -148,3 +236,6 @@ the neoplasms examples.
 2 h 21 min for the two runs. They needed about 6,350 new LLM answers, apart from the
 validation close calls with a reference target, which were cached from step 2. Without the
 examples each answer takes about 1.3 s, against 1.8 s with them.
+
+The Anatomy run took 24.4 minutes, against 32.8 for the frozen run, with about 1,230 new
+LLM answers.

@@ -91,6 +91,11 @@ less of the gap than before, so the full pipeline ends 1.1 points lower on test.
   precision of the systems listed, below Matcha by 1 point.
 - **The hand-written first run (0.946) used the vertebra rewrite and spelling list.** It
   should appear only as a labelled comparison, with those rules disclosed.
-- **Still open:** a labelled no-examples ablation on Anatomy (about 35 minutes) would show
-  how much of the Phase 3 drop the solved examples cause. Step 2's check suggests most of
-  it. This needs the user's OK.
+- **The no-examples ablation** (labelled, run 2026-12-01; `ablation_no_demos/results.md`,
+  section "Anatomy") shows that the examples cause about half of the drop, not most of it:
+  - **Whole-reference F1** is 0.938 without the examples. Frozen minus no examples is
+    −0.007 (−0.012 to −0.001).
+  - **On test,** Phases 1 and 2 gain 0.9 points, the plainer text and different close calls
+    cost 1.5, and the examples cost 0.5.
+  - **On the 350 shared test close calls,** the examples raise the "none" rate from 18.3%
+    to 21.1%. The rest of the change raises it from 12.9% to 18.3%.

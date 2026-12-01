@@ -77,6 +77,11 @@ separates the two changes:
   13.4% of close calls with a reference target).
 - **Against published systems:** 0.931 is below Matcha (0.941) and above MILA (0.922), with
   the highest precision (0.982).
+- **The examples' share** (the labelled no-examples ablation, section "Anatomy" of
+  `ablation_no_demos/results.md`):
+  - without the examples, whole-reference F1 is 0.938, so the examples cost 0.007
+    (0.001–0.012), about half of the drop;
+  - unlike on neoplasms, on Anatomy they make the LLM answer "none" more often.
 
 **Error analysis of the frozen runs** ([results/ontology_paper/step4_errors.md](results/ontology_paper/step4_errors.md)):
 - **Where the test misses come from:**
