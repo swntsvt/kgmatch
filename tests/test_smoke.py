@@ -268,3 +268,40 @@ def test_verbalise():
     e = Entity("u", "eyelid", ["palpebra"], ["eye part"], ["eye"])
     assert verbalise(e) == ("eyelid. Also called palpebra. eyelid is a kind of eye part. "
                             "eyelid is part of eye.")
+
+
+def test_bioml_2024_presets_mirror_2022():
+    """The 2024 presets keep the 2022 settings and swap only the edition folder."""
+    from pathlib import Path
+
+    from kgmatch.pipeline import PRESETS
+    for task in ("ncit-doid", "neoplas"):
+        old, new = PRESETS[task], PRESETS[f"{task}-2024"]
+        assert new.keys() == old.keys() and new["embedding_model"] == old["embedding_model"]
+        for key in ("source", "target", "reference", "validation_reference"):
+            assert Path(new[key]).parts[-3:] == ("2024", *Path(old[key]).parts[-2:])
+            assert Path(old[key]).parts[-3] == "2022"
+
+
+def test_bioml_zenodo_converter(tmp_path):
+    """Zenodo's OWL + TSV task folders become source/target/reference/input .rdf, unchanged."""
+    import importlib.util
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location(
+        "bioml_zenodo_to_melt", Path(__file__).resolve().parents[1] / "scripts" / "bioml_zenodo_to_melt.py")
+    conv = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(conv)
+    zen = tmp_path / "zenodo"
+    head = "SrcEntity\tTgtEntity\tScore\n"
+    for zdir, (_, src, tgt) in conv.TASKS.items():
+        (zen / zdir / "refs_equiv").mkdir(parents=True)
+        (zen / zdir / src).write_text(OWL)
+        (zen / zdir / tgt).write_text(OWL)
+        (zen / zdir / "refs_equiv" / "test.tsv").write_text(head + "http://ex.org/a#Eye\thttp://ex.org/a#Lid\t1.0\n")
+        (zen / zdir / "refs_equiv" / "train.tsv").write_text(head + "http://ex.org/a#Lid\thttp://ex.org/a#Eye\t1.0\n")
+    report = conv.convert(zen, tmp_path / "out")
+    assert set(report) == {"ncit-doid", "snomed.neoplas-ncit.neoplas"}
+    out = tmp_path / "out" / "ncit-doid"
+    assert load_reference(out / "reference.rdf") == {"http://ex.org/a#Eye": {"http://ex.org/a#Lid"}}
+    assert load_reference(out / "input.rdf") == {"http://ex.org/a#Lid": {"http://ex.org/a#Eye"}}
+    assert (out / "source.rdf").read_text() == OWL and report["ncit-doid"]["source_classes"] == 2

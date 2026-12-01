@@ -72,6 +72,13 @@ PRESETS = {
         "embedding_model": "FremyCompany/BioLORD-2023",
     },
 }
+# Bio-ML 2024 (Zenodo record 13119437, converted by scripts/bioml_zenodo_to_melt.py): the same
+# equivalence mappings and train/test split as 2022 on larger ontologies, so each task keeps
+# its 2022 preset's settings with the 2024 files (nothing was chosen on 2024 data).
+BIOML_2024 = BIOML.parent / "2024"
+for _task in ("ncit-doid", "neoplas"):
+    PRESETS[f"{_task}-2024"] = {k: BIOML_2024 / Path(v).relative_to(BIOML) if k != "embedding_model" else v
+                                for k, v in PRESETS[_task].items()}
 
 Prediction = dict[str, tuple[str, float, str]]  # source -> (target, confidence, decided_by)
 
