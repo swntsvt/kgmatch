@@ -14,28 +14,64 @@ The paper lives in `paper/`:
   files.
 - **Build:** `latexmk -pdf main.tex`.
 
-## Target journal (decided 2026-12-01)
+## Target journal (revised 2026-12-01, pending the user's choice)
 
 **The user's constraints:**
 - the paper must be **accepted by April 2027**, because the PhD depends on it;
 - **Scopus indexing is enough**;
 - the budget is at most 60k INR, and **free is preferred**.
 
-**Choices:**
-- **First choice: *International Journal of Information Technology*** (Springer, the official
-  journal of BVICAM, India).
-  - It is Scopus-indexed and hybrid, so the subscription route is free.
-  - Its median time from submission to first decision is 21 days.
-  - Submission: <https://www.editorialmanager.com/BJIT>.
-- **Fallback, formatted in advance: *SN Computer Science*** (Springer).
-  - It is Scopus-indexed and hybrid, so it is also free.
-  - Its median time to first decision is 41 days, though some authors report very slow cases.
-- **Not affordable:**
-  - *Semantic Web* (fee US$2,100 or more);
-  - *IJMSO* (open access only since August 2026, €1,700).
-- **Not chosen:** *TGDK* (Dagstuhl) has no fees, but its Scopus indexing is unconfirmed.
+**Ruled out after checking (2026-12-01):**
+- ***International Journal of Information Technology* (IJIT).**
+  - It has published no research article since 17 January 2026; its last issue is volume 18,
+    issue 1.
+  - Since then it has posted 23 retraction notes (29 July – 6 August 2026), citing "tortured
+    phrases", which point to paper-mill articles.
+  - Taken together, this looks like a journal paused for an integrity review.
+  - Its semantic-web content is also thin: about 2–4 ontology or knowledge-graph papers a
+    year, and none on ontology matching since 2017.
+- ***SN Computer Science.***
+  - The user's own Phase 1 paper (kgcandgen) was submitted on 6 April 2026 and got its first
+    reviews on 17 October (about 6.4 months).
+  - It was revised on 20 November and is now at "Reviewers assigned".
+  - Finding reviewers for this niche is slow there, which doesn't fit April.
+- **Too expensive:**
+  - *Semantic Web* (US$2,100 or more);
+  - *Journal of Web Semantics* (open access since 2024, about US$1,700);
+  - *IJMSO* (€1,700).
+- ***TGDK*:** no fees, but its Scopus indexing is unconfirmed.
 
-**IJIT's rules** (read from its submission guidelines on 2026-12-01):
+**Candidates.** All three are Springer, hybrid (so free by the subscription route), with an
+impact factor (so in Web of Science) and active in knowledge-graph work. Metrics are from the
+Springer journal pages, 2026-12-01:
+
+| Journal | Impact factor (2025) | Median time to first decision | Recent related work |
+|---|---:|---:|---|
+| ***Journal of Intelligent Information Systems*** (JIIS) | 3.5 | 5 days | KG papers in Nov 2026 (temporal KG interpolation, multi-hop KG retrieval) |
+| ***Knowledge and Information Systems*** (KAIS) | 3.6 | 12 days | 58 articles mention ontology matching, ontology alignment or entity alignment; entity resolution (Jul 2026); KG and LLM surveys (Sep 2026) |
+| ***Applied Intelligence*** | 3.5 | 45 days | SciRev, 4 reports: first round about 1.1 months, about 2.6 months to acceptance |
+
+- **None of these is a "sure shot".** They are more selective than the lower-tier venues
+  the user was prepared to accept, but they are healthy and free, and they have reviewers in
+  this area.
+- **A fast time to first decision** means a desk rejection costs days, not months.
+
+**How to get a decision quickly:**
+- **Submit by mid-December.**
+- **Suggest 4–6 independent, qualified reviewers** from the OAEI and semantic-web community.
+  Springer journals allow this, and it addresses the reviewer-search delays seen at SN
+  Computer Science.
+- **Follow up politely with the editor** after 6–8 weeks without reviews.
+- **Have the next journal's version ready.**
+
+**The Phase 1 paper matters too.**
+- If the kgcandgen paper (now in its second round at SN Computer Science) is accepted
+  before April, it may already meet the PhD requirement. Check with the supervisor whether
+  one accepted paper is enough.
+- This paper builds on that one, so it must cite it (as under review or as a preprint) and
+  must not reuse its text.
+
+**IJIT's rules, kept for reference.** The candidates above are also Springer journals, and most of these rules are Springer-wide. Check each journal's own page before submitting. (Read from IJIT's submission guidelines on 2026-12-01.)
 - **Double-blind review.** The manuscript must be anonymised:
   - no author names or affiliations;
   - no self-identifying citations or links;
@@ -65,10 +101,14 @@ The paper lives in `paper/`:
 
 | When | What |
 |---|---|
-| by about 20 Dec 2026 | Bio-ML 2024 added; the draft complete in Springer's template; anonymised; declarations written; hand verdicts checked by a person; citations verified |
-| late Dec 2026 | submit to IJIT; optionally post an arXiv preprint |
-| mid/late Jan 2027 | first decision (median 21 days); if rejected, resubmit to SN Computer Science within a week |
+| by about 15 Dec 2026 | Bio-ML 2024 added; the draft complete in Springer's template; anonymised if the journal requires it; declarations written; hand verdicts checked by a person; citations verified; reviewer suggestions ready |
+| mid-Dec 2026 | submit to the first choice (JIIS recommended); optionally post an arXiv preprint |
+| within about 1–2 weeks | a desk decision (median 5 days); if rejected, resubmit to the next journal at once |
+| Jan–Feb 2027 | reviews; follow up with the editor after 6–8 weeks without reviews |
 | Feb–Mar 2027 | one revision round, answered within days, then acceptance |
+
+Four months from submission to acceptance is tight for any legitimate journal. Everything
+above aims to remove avoidable delays; it cannot guarantee the date.
 
 ## Working title
 
@@ -159,9 +199,9 @@ Each has its source URL, copied from the README's comparison section.
 
 ## Open decisions (the user's)
 
-1. **Target journal: decided.** IJIT, with SN Computer Science as the fallback (see above).
-   The draft moves to Springer Nature's LaTeX template once its download is approved; until
-   then it uses the plain `article` class.
+1. **Target journal: to confirm.** IJIT is ruled out. Recommended: JIIS first, KAIS second,
+   *Applied Intelligence* third (see above). All three take Springer Nature's LaTeX template,
+   which needs a download (an 880.68 KB zip).
 2. **Which Bio-ML edition leads the comparison table:**
    - the plan recommends 2024, where the current systems report;
    - 2022 stays alongside;
