@@ -104,6 +104,10 @@ targets.
   - neoplasms: 0.797 / 0.743 / 0.769.
 
   These are Phases 1–2 with the LLM off, so they are not results.
+- **On the frozen 2024 runs (2026-12-02),** again no prediction involves an ignored class,
+  and DeepOnto and kgmatch agree exactly:
+  - NCIt → DOID: 0.952 / 0.892 / 0.921 (4,346 predictions);
+  - neoplasms: 0.670 / 0.822 / 0.738 (4,205 predictions).
 
 ## Not covered
 

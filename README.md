@@ -309,6 +309,8 @@ are scored, and the 30% training mappings count as neither right nor wrong):
 | kgmatch, ref. sources only | 2022 | 0.996 | 0.898 | 0.944 |
 | kgmatch, frozen generic settings (paper) | 2022 | 0.951 | 0.891 | 0.920 |
 | kgmatch, frozen generic, ref. sources only | 2022 | 0.996 | 0.891 | 0.941 |
+| kgmatch, frozen generic settings (paper) | 2024 | 0.952 | 0.892 | 0.921 |
+| kgmatch, frozen generic, ref. sources only | 2024 | 0.996 | 0.892 | 0.941 |
 | Matcha-DL (best in 2022) | 2022 | 0.955 | 0.801 | 0.871 |
 | BERTMap | 2022 | 0.823 | 0.887 | 0.854 |
 | AMD | 2022 | 0.858 | 0.770 | 0.811 |
@@ -346,7 +348,8 @@ How to read this table:
   metrics are not comparable.
 
 In short, kgmatch scores above every official OAEI Bio-ML entry on NCIt-DOID
-(2022 and 2024), with the hand-written text and with the frozen generic settings (0.920).
+(2022 and 2024), with the hand-written text and with the frozen generic settings (0.920 on
+2022, 0.921 on the 2024 edition).
 It is below MILA's paper result, and level with it when only reference sources are scored
 (0.944 hand-written and 0.941 generic, against 0.947).
 
@@ -359,12 +362,14 @@ It is below MILA's paper result, and level with it when only reference sources a
 | kgmatch, Phase 1 + 2 + 3, ref. sources only | 2022 | 0.974 | 0.801 | 0.879 |
 | kgmatch, frozen generic settings (paper) | 2022 | 0.696 | 0.824 | 0.754 |
 | kgmatch, frozen generic, ref. sources only | 2022 | 0.976 | 0.824 | 0.893 |
+| kgmatch, frozen generic settings (paper) | 2024 | 0.670 | 0.822 | 0.738 |
+| kgmatch, frozen generic, ref. sources only | 2024 | 0.975 | 0.822 | 0.892 |
 | Matcha-DL (best in 2022) | 2022 | 0.956 | 0.615 | 0.748 |
 | BERTMap-Lite | 2022 | 0.775 | 0.713 | 0.743 |
 | BERTMap | 2022 | 0.575 | 0.784 | 0.664 |
 | LogMap | 2022 | 0.783 | 0.547 | 0.644 |
 | Matcha-DL (2023-24, from the MILA paper) | 2024 data | 0.806 | 0.714 | 0.757 |
-| HybridOM | 2024 | 0.747 | 0.718 | 0.732 |
+| HybridOM (best in 2024) | 2024 | 0.747 | 0.718 | 0.732 |
 | LogMapBio | 2024 | 0.675 | 0.793 | 0.729 |
 | MILA, Llama-3.1-70B (paper) | 2024 data | 0.926 | 0.863 | 0.893 |
 
@@ -375,6 +380,10 @@ It is below MILA's paper result, and level with it when only reference sources a
 - **Best kgmatch result under the benchmark protocol:** Phase 1 alone.
 - **Reference sources only:** the hand-written full pipeline is 0.014 behind MILA, and the
   frozen generic run equals MILA (0.893).
+- **On the 2024 edition (0.738, interval 0.726–0.750):** level with the best official entry,
+  HybridOM, and with LogMapBio; below Matcha-DL's 2023–24 figure from the MILA paper (0.757). The 2024 SNOMED labels carry the semantic tag,
+  so no anchor tier passes its gate and more unmapped classes reach the LLM
+  ([results/ontology_paper/bioml2024_results.md](results/ontology_paper/bioml2024_results.md)).
 - **How the paper reports it:** as a finding about partial references
   ([results/ontology_paper/neoplasms_reporting.md](results/ontology_paper/neoplasms_reporting.md)).
   - Only 31% of the SNOMED classes have a mapping.

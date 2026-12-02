@@ -220,5 +220,79 @@
   },
   "same_as_deeponto": true,
   "same_after_removing_ignored": true
+ },
+ {
+  "run": "frozen_2024",
+  "preset": "ncit-doid-2024",
+  "predictions": 4346,
+  "read_by_deeponto": 4346,
+  "dropped_as_ignored": 0,
+  "ignored_classes": 8944,
+  "deeponto": {
+   "P": 0.952,
+   "R": 0.892,
+   "F1": 0.921,
+   "tp": 2925,
+   "predicted": 3074,
+   "reference": 3280,
+   "precision": 0.9515289525048797,
+   "recall": 0.8917682926829268,
+   "f1": 0.9206798866855525
+  },
+  "kgmatch": {
+   "precision": 0.9515289525048797,
+   "recall": 0.8917682926829268,
+   "f1": 0.9206798866855525,
+   "tp": 2925,
+   "predicted": 3074,
+   "reference": 3280
+  },
+  "kgmatch_ignored_removed": {
+   "precision": 0.9515289525048797,
+   "recall": 0.8917682926829268,
+   "f1": 0.9206798866855525,
+   "tp": 2925,
+   "predicted": 3074,
+   "reference": 3280
+  },
+  "same_as_deeponto": true,
+  "same_after_removing_ignored": true
+ },
+ {
+  "run": "frozen_2024",
+  "preset": "neoplas-2024",
+  "predictions": 4205,
+  "read_by_deeponto": 4205,
+  "dropped_as_ignored": 0,
+  "ignored_classes": 17991,
+  "deeponto": {
+   "P": 0.67,
+   "R": 0.822,
+   "F1": 0.738,
+   "tp": 2190,
+   "predicted": 3271,
+   "reference": 2663,
+   "precision": 0.6695200244573525,
+   "recall": 0.82238077356365,
+   "f1": 0.7381193124368048
+  },
+  "kgmatch": {
+   "precision": 0.6695200244573525,
+   "recall": 0.82238077356365,
+   "f1": 0.7381193124368048,
+   "tp": 2190,
+   "predicted": 3271,
+   "reference": 2663
+  },
+  "kgmatch_ignored_removed": {
+   "precision": 0.6695200244573525,
+   "recall": 0.82238077356365,
+   "f1": 0.7381193124368048,
+   "tp": 2190,
+   "predicted": 3271,
+   "reference": 2663
+  },
+  "same_as_deeponto": true,
+  "same_after_removing_ignored": true
  }
 ]

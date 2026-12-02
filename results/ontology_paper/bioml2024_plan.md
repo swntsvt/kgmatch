@@ -1,9 +1,10 @@
-# Plan: the frozen settings on Bio-ML 2024 (not started)
+# Plan: the frozen settings on Bio-ML 2024 (runs done 2026-12-02)
 
 **Status:**
 - **2026-12-01:** the user approved the plan, including the download and the code change.
 - **Steps 0 to 5 and the preparation for 7 and 8** are done here.
-- **The user starts the runs in step 6 at night.**
+- **Step 6 done (2026-12-02):** both runs finished; steps 7 to 9 are in
+  `bioml2024_results.md`.
 
 This file was committed before any 2024 answer was seen.
 
