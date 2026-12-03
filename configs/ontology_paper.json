@@ -10,6 +10,7 @@
   "anatomy": "OAEI Anatomy (MA - NCI anatomy): ../kgsemembed/data/d2_anatomy/; an unsupervised track, so its use of 20% of the reference for validation is marked in the appendix",
   "anatomy_split": "20% of the source classes for validation, 80% for test, seeded",
   "bio-ml_2024": "Bio-ML 2024 (Zenodo record 10.5281/zenodo.13119437, ncit-doid.zip md5 d5d82bb5c17c89a2b5f9aa9a5b7ad15a, snomed-ncit.neoplas.zip md5 960c58698e4cc1ebbd2bde33c49bf1bd), converted by scripts/bioml_zenodo_to_melt.py to $KGMATCH_DATA_ROOT/oaei.webdatacommons.org/bio-ml-equiv-supervised/2024/; the same equivalence mappings and train/test split as 2022; the classes added in 2023 are marked use_in_alignment=false, which the official evaluation ignores and the pipeline leaves out (kgmatch.ontology.load_ontology skipped=, since tag ontology-paper-v1-bioml2024-r2), so the matched classes are the 2022 ones (added 2026-12-01; plan: results/ontology_paper/bioml2024_plan.md)",
+  "bio-ml_2024_more": "the other three Bio-ML 2024 equivalence tasks, from the same Zenodo record (omim-ordo.zip md5 7adf13e1726071f8922fdae9d653aeed, snomed-ncit.pharm.zip md5 c4ed2701ff569b2cb92e37714636a112, snomed-fma.body.zip md5 94c9ec76584a204aa7dc6bf5985ba66d), converted the same way; presets omim-ordo-2024, pharm-2024 and body-2024 (added 2026-12-03; plan: results/ontology_paper/bioml_more_plan.md)",
   "split_seed": 13
  },
  "models": {
@@ -67,6 +68,18 @@
   "anatomy-no-demos": {
    "args": ["--preset", "anatomy", "--demos", "none", "--out", "results/ontology_paper/ablation_no_demos/anatomy"],
    "role": "labelled ablation, added after the frozen Anatomy run (2026-12-01): the frozen settings without solved examples; --demos none overrides common_args"
+  },
+  "omim-ordo-2024": {
+   "args": ["--preset", "omim-ordo-2024", "--out", "results/ontology_paper/bioml2024/omim-ordo"],
+   "role": "second evaluation on the Bio-ML 2024 edition (OMIM -> ORDO), added 2026-12-03 with the frozen settings (plan: results/ontology_paper/bioml_more_plan.md; not run by default)"
+  },
+  "pharm-2024": {
+   "args": ["--preset", "pharm-2024", "--out", "results/ontology_paper/bioml2024/pharm"],
+   "role": "second evaluation on the Bio-ML 2024 edition (SNOMED CT -> NCIt pharmacology), added 2026-12-03 with the frozen settings (plan: results/ontology_paper/bioml_more_plan.md; not run by default)"
+  },
+  "body-2024": {
+   "args": ["--preset", "body-2024", "--out", "results/ontology_paper/bioml2024/body"],
+   "role": "second evaluation on the Bio-ML 2024 edition (SNOMED CT -> FMA body), added 2026-12-03 with the frozen settings (plan: results/ontology_paper/bioml_more_plan.md; not run by default)"
   }
  },
  "decisions": [

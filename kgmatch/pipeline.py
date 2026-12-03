@@ -72,11 +72,22 @@ PRESETS = {
         "embedding_model": "FremyCompany/BioLORD-2023",
     },
 }
+# The other three Bio-ML equivalence tasks (added 2026-12-03, results/ontology_paper/bioml_more_plan.md):
+# the same keys, with the encoder fixed to BioLORD-2023 as for every preset, not chosen on these tasks.
+for _task, _folder in (("omim-ordo", "omim-ordo"), ("pharm", "snomed.pharm-ncit.pharm"),
+                       ("body", "snomed.body-fma.body")):
+    PRESETS[_task] = {
+        "source": BIOML / _folder / "source.rdf",
+        "target": BIOML / _folder / "target.rdf",
+        "reference": BIOML / _folder / "reference.rdf",
+        "validation_reference": BIOML / _folder / "input.rdf",
+        "embedding_model": "FremyCompany/BioLORD-2023",
+    }
 # Bio-ML 2024 (Zenodo record 13119437, converted by scripts/bioml_zenodo_to_melt.py): the same
 # equivalence mappings and train/test split as 2022 on larger ontologies, so each task keeps
 # its 2022 preset's settings with the 2024 files (nothing was chosen on 2024 data).
 BIOML_2024 = BIOML.parent / "2024"
-for _task in ("ncit-doid", "neoplas"):
+for _task in ("ncit-doid", "neoplas", "omim-ordo", "pharm", "body"):
     PRESETS[f"{_task}-2024"] = {k: BIOML_2024 / Path(v).relative_to(BIOML) if k != "embedding_model" else v
                                 for k, v in PRESETS[_task].items()}
 

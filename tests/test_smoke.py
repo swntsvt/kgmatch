@@ -69,6 +69,35 @@ def test_load_ontology_can_skip_classes_not_used_in_alignment(tmp_path):
     assert load_ontology(plain, skipped=skipped) == load_ontology(plain) and not skipped
 
 
+def test_load_ontology_keeps_labelled_classes_of_a_second_namespace(tmp_path):
+    """OMIM's phenotypic series live in a second namespace with labels: they are kept, while
+    the unlabelled oboInOwl class is still left out."""
+    two = OWL.replace(
+        '<owl:Class rdf:about="http://www.geneontology.org/formats/oboInOwl#ObsoleteClass"/>',
+        '<owl:Class rdf:about="http://www.geneontology.org/formats/oboInOwl#ObsoleteClass"/>\n'
+        '  <owl:Class rdf:about="http://ex.org/series/PS1"><rdfs:label>eye series</rdfs:label></owl:Class>')
+    path = tmp_path / "two.owl"
+    path.write_text(two)
+    entities = load_ontology(path)
+    assert set(entities) == {"http://ex.org/a#Eye", "http://ex.org/a#Lid", "http://ex.org/series/PS1"}
+    assert entities["http://ex.org/series/PS1"].label == "eye series"
+
+
+def test_load_ontology_reads_ordo_alternative_terms_as_exact_synonyms(tmp_path):
+    """ORDO keeps its synonyms in efo:alternative_term (Bio-ML OMIM -> ORDO)."""
+    ordo = OWL.replace(
+        'xmlns:oboInOwl="http://www.geneontology.org/formats/oboInOwl#">',
+        'xmlns:oboInOwl="http://www.geneontology.org/formats/oboInOwl#"\n'
+        '  xmlns:efo="http://www.ebi.ac.uk/efo/">').replace(
+        '<owl:Class rdf:about="http://ex.org/a#Eye"><rdfs:label>eye</rdfs:label></owl:Class>',
+        '<owl:Class rdf:about="http://ex.org/a#Eye"><rdfs:label>eye</rdfs:label>'
+        '<efo:alternative_term xml:lang="en">Oculus</efo:alternative_term></owl:Class>')
+    path = tmp_path / "ordo.owl"
+    path.write_text(ordo)
+    eye = load_ontology(path)["http://ex.org/a#Eye"]
+    assert (eye.synonyms, eye.exact_synonyms) == (["Oculus"], ["Oculus"])
+
+
 def test_load_reference(tmp_path):
     path = tmp_path / "ref.rdf"
     path.write_text(ALIGNMENT)
@@ -323,8 +352,10 @@ def test_bioml_zenodo_converter(tmp_path):
         (zen / zdir / tgt).write_text(OWL)
         (zen / zdir / "refs_equiv" / "test.tsv").write_text(head + "http://ex.org/a#Eye\thttp://ex.org/a#Lid\t1.0\n")
         (zen / zdir / "refs_equiv" / "train.tsv").write_text(head + "http://ex.org/a#Lid\thttp://ex.org/a#Eye\t1.0\n")
+    assert set(conv.convert(zen, tmp_path / "some", ["omim-ordo"])) == {"omim-ordo"}  # only the named tasks
     report = conv.convert(zen, tmp_path / "out")
-    assert set(report) == {"ncit-doid", "snomed.neoplas-ncit.neoplas"}
+    assert set(report) == {"ncit-doid", "snomed.neoplas-ncit.neoplas", "omim-ordo", "snomed.body-fma.body",
+                           "snomed.pharm-ncit.pharm"}
     out = tmp_path / "out" / "ncit-doid"
     assert load_reference(out / "reference.rdf") == {"http://ex.org/a#Eye": {"http://ex.org/a#Lid"}}
     assert load_reference(out / "input.rdf") == {"http://ex.org/a#Lid": {"http://ex.org/a#Eye"}}

@@ -1,8 +1,9 @@
 # Plan: the frozen settings on the other three Bio-ML equivalence tasks (drafted 2026-12-03)
 
 **Status (2026-12-03):** approved by the user ("Yes, as recommended": the 2024 edition only, the download, the code changes including 4b, the commits, and Table 7 moving to the Online Resources).
-- Nothing has been downloaded, no code has changed and no run has started.
 - This file was committed before any answer on these tasks was seen.
+- **Done, before any run:** steps 1–4 below. Step 3 found a loader gap, fixed in step 4e with the user's OK ("Yes, apply it").
+- No run has started and no answer on these tasks has been seen.
 
 ## Why
 
@@ -64,6 +65,22 @@
    - **Tags:** whether the SNOMED labels carry the semantic tag, as on neoplasms.
 3. **Converter.** Add the three tasks to `TASKS` in `scripts/bioml_zenodo_to_melt.py`, with
    the file names found in step 2. Then run it; its checks must pass.
+   - **Done 2026-12-03.** pharm and body passed at once. omim-ordo failed the check that every
+     mapped class is a class of its ontology; see 4e. After 4e it passed.
+
+     | Task | Classes loaded, source → target (before the `use_in_alignment` skip) | Train / test |
+     |---|---|---|
+     | omim-ordo | 9,648 → 9,275 | 1,116 / 2,605 |
+     | pharm | 29,500 → 22,136 | 1,741 / 4,062 |
+     | body | 34,418 → 88,955 | 2,177 / 5,079 |
+
+   - **What step 2 found:**
+     - The 2024 train and test pairs equal 2022's, pair for pair.
+     - After the skip, the class sets equal 2022's.
+     - Every 2024 SNOMED label in pharm and body ends in its semantic tag, as on neoplasms.
+     - ORDO's synonyms are all in `efo:alternative_term` (12,310 in 2024).
+     - OMIM has no superclasses.
+     - Every 2024 ORDO class has a named superclass.
 4. **Code (needs the user's OK).**
    a. **Presets** in `kgmatch/pipeline.py`:
       - `omim-ordo`, `body` and `pharm`, on the 2022 files;
@@ -84,8 +101,20 @@
    c. **Config:** runs `omim-ordo-2024`, `pharm-2024` and `body-2024` in
       `configs/ontology_paper.json`, with the role "added 2026-12-0x with the frozen
       settings".
-   d. **Then:** the tests pass (plus one for 4b), commit, and tag
+   d. **Then:** the tests pass (plus one for 4b and one for 4e), commit, and tag
       `ontology-paper-v1-bioml-more`.
+   e. **Loader: OMIM's phenotypic series (found in step 3; approved 2026-12-03).**
+      - **The gap.** `load_ontology` kept only the classes of an ontology's most common namespace,
+        which was meant to drop imported vocabulary classes such as `oboInOwl:ObsoleteClass`.
+        OMIM has a second namespace, `http://www.omim.org/phenotypicSeries/`: 519 labelled
+        disease classes in 2024 (513 in 2022). 354 of the 3,721 reference mappings use them, so
+        they could never be predicted.
+      - **The fix.** Also keep every class of another namespace that has an `rdfs:label` or
+        `skos:prefLabel`. It is a generic rule: unlabelled imports are still left out.
+      - **Safe for existing runs.** Every ontology used so far loads the same entities as at the
+        last commit, checked on Anatomy and on both editions of NCIt → DOID and neoplasms; see
+        "Loader check" below. pharm and body load the same way too.
+      - **Result.** OMIM 2024 loads 9,648 classes, and no train or test mapping is missing a class.
 5. **A dry run of Phases 1 and 2** (`--no-llm`, minutes), which gives the exact close-call
    counts.
    - **Estimate,** from close calls at 40–50% of the sources and 1.65 s per answer:
@@ -134,15 +163,32 @@
 - **A fix chosen after these results** (for example, dropping the SNOMED semantic tag) can only
   be a labelled ablation, and needs the user's OK.
 
+## Loader check (step 4e)
+
+On 2026-12-03, the new `load_ontology` (4b and 4e) was compared with the one at commit 09f4512,
+with `skipped=` as the pipeline calls it. It gave the same entities (label, synonyms, exact
+synonyms, parents, part_of) and the same skipped classes on every file:
+
+| Files | Classes loaded (source, target) |
+|---|---|
+| Anatomy | 2,737, 3,298 |
+| NCIt → DOID, 2022 and 2024 | 6,835, 8,448 |
+| Neoplasms, 2022 and 2024 | 11,271, 13,956 |
+| pharm 2024 | 16,045, 15,250 |
+| body 2024 | 24,182, 64,726 |
+
 ## Risks
 
 - **SNOMED's semantic tag.** The 2024 SNOMED labels probably carry it, as on neoplasms, so the
   anchor tiers may switch off for pharm and body. That means more close calls and lower
   precision. It is reported as it is.
-- **ORDO's hierarchy.** It is mostly `part_of` restrictions: 14,442 restrictions against 2,551
-  named superclasses in 2022. The loader reads only named superclasses, so ORDO classes get
-  little parent context in prompts. This is not changed, because reading it would be specific
-  to one ontology; it is reported.
+- **ORDO's hierarchy.** In 2022 it is mostly `part_of` restrictions: 14,442 restrictions
+  against 2,551 named superclasses. In 2024 every ORDO class has a named superclass, so its
+  classes get parent context in prompts. ORDO's `part_of` property (`BFO_0000050`) is not read,
+  because the loader matches "part_of" in the property name. This is not changed, because reading
+  it would be specific to one ontology; it is reported.
+- **OMIM's context.** OMIM has no superclasses, so its classes reach the LLM with a label and
+  synonyms only.
 - **Pharmacology's granularity.** SNOMED's "product containing X" against NCIt's "X" is a
   granularity mismatch; it is GenOM's false-negative example. The generic prompt may refuse
   these, which costs recall.

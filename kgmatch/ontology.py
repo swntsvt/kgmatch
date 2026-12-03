@@ -26,6 +26,7 @@ EXACT_SYNONYM_PREDICATES = [
     URIRef(NCIT + "P90"),   # NCIt FULL_SYN
     URIRef(NCIT + "P108"),  # NCIt Preferred_Name
     URIRef("http://purl.org/sig/ont/fma/synonym"),
+    URIRef("http://www.ebi.ac.uk/efo/alternative_term"),  # ORDO (added 2026-12-03)
 ]
 # ... and looser ones, which only feed candidate generation and the text views.
 RELATED_SYNONYM_PREDICATES = [
@@ -89,12 +90,13 @@ def _namespace(uri: str) -> str:
 
 
 def load_ontology(path: str | Path, skipped: set[str] | None = None) -> dict[str, Entity]:
-    """Return every named ``owl:Class`` in *path* keyed by URI.
+    """Return the named ``owl:Class``es in *path* keyed by URI: those in its most common
+    namespace, and labelled ones in any other (unlabelled imports such as oboInOwl's are left out).
 
     Labels come from ``rdfs:label``/``skos:prefLabel``; synonyms from the
     oboInOwl synonym properties (literal or a node carrying an ``rdfs:label``,
-    as in the OAEI Anatomy files), SKOS labels, NCIt ``P90``/``P108`` and FMA
-    ``synonym``. ``parents`` holds the labels of named superclasses, including
+    as in the OAEI Anatomy files), SKOS labels, NCIt ``P90``/``P108``, FMA
+    ``synonym`` and ORDO's ``efo:alternative_term``. ``parents`` holds the labels of named superclasses, including
     the named members of an ``owl:equivalentClass`` intersection (NCIt's
     defined classes); ``part_of`` the labels of the wholes in ``part_of``
     some-values-from restrictions.
@@ -117,12 +119,15 @@ def load_ontology(path: str | Path, skipped: set[str] | None = None) -> dict[str
     classes = {
         s for s in graph.subjects(RDF.type, OWL.Class) if isinstance(s, URIRef) and s != OWL.Thing
     }
-    # Keep the ontology's own classes: imported vocabulary classes such as
-    # oboInOwl:ObsoleteClass or oboInOwl:Synonym are not matchable entities.
+    # Keep the ontology's own classes (its most common namespace) and every other class with a
+    # label: imported vocabulary classes such as oboInOwl:ObsoleteClass or oboInOwl:Synonym have
+    # none and are not matchable entities, while a labelled class in a second namespace (OMIM's
+    # phenotypic series, http://www.omim.org/phenotypicSeries/) is a class of the ontology itself.
     namespaces = Counter(_namespace(str(c)) for c in classes)
     if namespaces:
         own = namespaces.most_common(1)[0][0]
-        classes = {c for c in classes if _namespace(str(c)) == own}
+        classes = {c for c in classes if _namespace(str(c)) == own
+                   or any(graph.value(c, predicate) is not None for predicate in LABEL_PREDICATES)}
     classes = sorted(classes)
     labels = {c: _display(text_of(c) or _local_name(str(c))) for c in classes}
 

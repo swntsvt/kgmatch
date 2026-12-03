@@ -11,9 +11,10 @@ writes the same four files from them, with no change to the content:
 and provenance.json (the input files' sizes and MD5s). Checks: every TSV row becomes one cell,
 the alignments read back to the same pairs, and every mapped class is a class of its ontology.
 
-usage: bioml_zenodo_to_melt.py ZENODO_DIR OUT_ROOT
-  ZENODO_DIR  the extracted release, holding ncit-doid/ and snomed-ncit.neoplas/
+usage: bioml_zenodo_to_melt.py ZENODO_DIR OUT_ROOT [TASK ...]
+  ZENODO_DIR  the extracted release, holding one folder per task (ncit-doid/, snomed-ncit.neoplas/, ...)
   OUT_ROOT    e.g. $KGMATCH_DATA_ROOT/oaei.webdatacommons.org/bio-ml-equiv-supervised/2024
+  TASK        Zenodo folder names to convert (default: all of TASKS); a converted task is never overwritten
 """
 import csv
 import hashlib
@@ -29,6 +30,10 @@ from kgmatch.ontology import load_ontology, load_reference, write_alignment  # n
 TASKS = {
     "ncit-doid": ("ncit-doid", "ncit.owl", "doid.owl"),
     "snomed-ncit.neoplas": ("snomed.neoplas-ncit.neoplas", "snomed.neoplas.owl", "ncit.neoplas.owl"),
+    # the other three equivalence tasks (added 2026-12-03, results/ontology_paper/bioml_more_plan.md)
+    "omim-ordo": ("omim-ordo", "omim.owl", "ordo.owl"),
+    "snomed-fma.body": ("snomed.body-fma.body", "snomed.body.owl", "fma.body.owl"),
+    "snomed-ncit.pharm": ("snomed.pharm-ncit.pharm", "snomed.pharm.owl", "ncit.pharm.owl"),
 }
 
 
@@ -47,9 +52,13 @@ def read_tsv(path: Path) -> list[tuple[str, str, float]]:
         return [(s, t, float(score)) for s, t, score in rows]
 
 
-def convert(zenodo: Path, out_root: Path) -> dict:
+def convert(zenodo: Path, out_root: Path, only: list[str] | None = None) -> dict:
+    unknown = set(only or []) - set(TASKS)
+    assert not unknown, f"unknown tasks: {sorted(unknown)}"
     report = {}
     for zdir, (name, src, tgt) in TASKS.items():
+        if only and zdir not in only:
+            continue
         task_in, task_out = zenodo / zdir, out_root / name
         task_out.mkdir(parents=True, exist_ok=False)  # never overwrite a converted task
         shutil.copyfile(task_in / src, task_out / "source.rdf")
@@ -73,6 +82,6 @@ def convert(zenodo: Path, out_root: Path) -> dict:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    if len(sys.argv) < 3:
         sys.exit(__doc__)
-    print(json.dumps(convert(Path(sys.argv[1]), Path(sys.argv[2])), indent=1))
+    print(json.dumps(convert(Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3:] or None), indent=1))
