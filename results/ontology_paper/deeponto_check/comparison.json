@@ -294,5 +294,116 @@
   },
   "same_as_deeponto": true,
   "same_after_removing_ignored": true
+ },
+ {
+  "run": "frozen_2024",
+  "preset": "omim-ordo-2024",
+  "predictions": 2784,
+  "read_by_deeponto": 2784,
+  "dropped_as_ignored": 0,
+  "ignored_classes": 443,
+  "deeponto": {
+   "P": 0.878,
+   "R": 0.681,
+   "F1": 0.767,
+   "tp": 1775,
+   "predicted": 2021,
+   "reference": 2605,
+   "precision": 0.8782780801583374,
+   "recall": 0.6813819577735125,
+   "f1": 0.7674016428880243
+  },
+  "kgmatch": {
+   "precision": 0.8782780801583374,
+   "recall": 0.6813819577735125,
+   "f1": 0.7674016428880243,
+   "tp": 1775,
+   "predicted": 2021,
+   "reference": 2605
+  },
+  "kgmatch_ignored_removed": {
+   "precision": 0.8782780801583374,
+   "recall": 0.6813819577735125,
+   "f1": 0.7674016428880243,
+   "tp": 1775,
+   "predicted": 2021,
+   "reference": 2605
+  },
+  "same_as_deeponto": true,
+  "same_after_removing_ignored": true
+ },
+ {
+  "run": "frozen_2024",
+  "preset": "pharm-2024",
+  "predictions": 5088,
+  "read_by_deeponto": 5088,
+  "dropped_as_ignored": 0,
+  "ignored_classes": 20341,
+  "deeponto": {
+   "P": 0.731,
+   "R": 0.691,
+   "F1": 0.711,
+   "tp": 2807,
+   "predicted": 3839,
+   "reference": 4062,
+   "precision": 0.7311799947903099,
+   "recall": 0.6910388970950271,
+   "f1": 0.7105429692443994
+  },
+  "kgmatch": {
+   "precision": 0.7311799947903099,
+   "recall": 0.6910388970950271,
+   "f1": 0.7105429692443994,
+   "tp": 2807,
+   "predicted": 3839,
+   "reference": 4062
+  },
+  "kgmatch_ignored_removed": {
+   "precision": 0.7311799947903099,
+   "recall": 0.6910388970950271,
+   "f1": 0.7105429692443994,
+   "tp": 2807,
+   "predicted": 3839,
+   "reference": 4062
+  },
+  "same_as_deeponto": true,
+  "same_after_removing_ignored": true
+ },
+ {
+  "run": "frozen_2024",
+  "preset": "body-2024",
+  "predictions": 12334,
+  "read_by_deeponto": 12334,
+  "dropped_as_ignored": 0,
+  "ignored_classes": 34465,
+  "deeponto": {
+   "P": 0.395,
+   "R": 0.821,
+   "F1": 0.533,
+   "tp": 4171,
+   "predicted": 10568,
+   "reference": 5079,
+   "precision": 0.39468205904617715,
+   "recall": 0.8212246505217563,
+   "f1": 0.5331373426215889
+  },
+  "kgmatch": {
+   "precision": 0.39468205904617715,
+   "recall": 0.8212246505217563,
+   "f1": 0.5331373426215889,
+   "tp": 4171,
+   "predicted": 10568,
+   "reference": 5079
+  },
+  "kgmatch_ignored_removed": {
+   "precision": 0.39468205904617715,
+   "recall": 0.8212246505217563,
+   "f1": 0.5331373426215889,
+   "tp": 4171,
+   "predicted": 10568,
+   "reference": 5079
+  },
+  "same_as_deeponto": true,
+  "same_after_removing_ignored": true
  }
 ]

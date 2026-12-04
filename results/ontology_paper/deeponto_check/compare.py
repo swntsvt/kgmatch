@@ -37,7 +37,10 @@ from kgmatch.ontology import load_reference  # noqa: E402
 from kgmatch.pipeline import PRESETS, benchmark_scores  # noqa: E402
 
 ZENODO = Path.home() / "oaei_track_cache" / "zenodo" / "bio-ml-2024" / "extracted"
-TSV = {"ncit-doid": ZENODO / "ncit-doid" / "refs_equiv", "neoplas": ZENODO / "snomed-ncit.neoplas" / "refs_equiv"}
+TSV = {"ncit-doid": ZENODO / "ncit-doid" / "refs_equiv", "neoplas": ZENODO / "snomed-ncit.neoplas" / "refs_equiv",
+       # the three tasks added on 2026-12-03 (../bioml_more_plan.md)
+       "omim-ordo": ZENODO / "omim-ordo" / "refs_equiv", "pharm": ZENODO / "snomed-ncit.pharm" / "refs_equiv",
+       "body": ZENODO / "snomed-fma.body" / "refs_equiv"}
 R = KGM / "results"
 RUNS = [  # (name, preset, run folder)
     ("first", "ncit-doid", R / "ncit-doid"), ("first", "neoplas", R / "neoplas"),
@@ -46,6 +49,9 @@ RUNS = [  # (name, preset, run folder)
     ("no_demos", "neoplas", R / "ontology_paper" / "ablation_no_demos" / "neoplas"),
     ("frozen_2024", "ncit-doid-2024", R / "ontology_paper" / "bioml2024" / "ncit-doid"),
     ("frozen_2024", "neoplas-2024", R / "ontology_paper" / "bioml2024" / "neoplas"),
+    ("frozen_2024", "omim-ordo-2024", R / "ontology_paper" / "bioml2024" / "omim-ordo"),
+    ("frozen_2024", "pharm-2024", R / "ontology_paper" / "bioml2024" / "pharm"),
+    ("frozen_2024", "body-2024", R / "ontology_paper" / "bioml2024" / "body"),
 ]
 _ignored = {}
 

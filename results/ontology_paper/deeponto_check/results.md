@@ -109,6 +109,19 @@ targets.
   - NCIt → DOID: 0.952 / 0.892 / 0.921 (4,346 predictions);
   - neoplasms: 0.670 / 0.822 / 0.738 (4,205 predictions).
 
+## The three added 2024 tasks (2026-12-04): identical
+
+These are the runs of `../bioml_more_plan.md`. DeepOnto's ignored classes were dropped
+before the runs, as for the other 2024 runs, so no prediction involves one.
+
+| Task | Predictions | DeepOnto P / R / F1 | kgmatch P / R / F1 | Same counts |
+|---|---:|---|---|---|
+| OMIM → ORDO | 2,784 | 0.878 / 0.681 / 0.767 | 0.878 / 0.681 / 0.767 | yes |
+| SNOMED → NCIt, pharm | 5,088 | 0.731 / 0.691 / 0.711 | 0.731 / 0.691 / 0.711 | yes |
+| SNOMED → FMA, body | 12,334 | 0.395 / 0.821 / 0.533 | 0.395 / 0.821 / 0.533 | yes |
+
+The eight earlier entries of `comparison.json` were unchanged when it was rewritten.
+
 ## Not covered
 
 **Local ranking (MRR, Hits@k on `test.cands.tsv`)** is Bio-ML's second protocol. It needs

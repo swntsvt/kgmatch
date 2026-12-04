@@ -1,0 +1,53 @@
+{
+ "run": "body-2024",
+ "config": "configs/ontology_paper.json",
+ "args": [
+  "--llm-model",
+  "gemma4:26b",
+  "--llm-workers",
+  "4",
+  "--seed",
+  "13",
+  "--prompt-text",
+  "placeholder",
+  "--string-rules",
+  "generic",
+  "--ignore-rule",
+  "neutral",
+  "--demos",
+  "own",
+  "--embedding-model",
+  "FremyCompany/BioLORD-2023",
+  "--preset",
+  "body-2024",
+  "--out",
+  "results/ontology_paper/bioml2024/body"
+ ],
+ "git": {
+  "commit": "622a56b5044773f6156f0dc20e44e7384f3ed711",
+  "describe": "ontology-paper-v1-bioml-more",
+  "uncommitted": []
+ },
+ "ollama": {
+  "version": "0.40.16",
+  "model": "gemma4:26b",
+  "digest": "5571076f3d70050487b26b341705799e0ab29b808164f90d20d4cf84f699d251"
+ },
+ "python": "3.12.16",
+ "packages": {
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.8.0",
+  "torch": "2.11.0",
+  "sentence-transformers": "5.4.0",
+  "rdflib": "7.6.0",
+  "requests": "2.32.5",
+  "transformers": "5.5.4",
+  "tokenizers": "0.22.2",
+  "safetensors": "0.8.0"
+ },
+ "started": "2026-12-04 04:48:30 +0530",
+ "finished": "2026-12-04 10:00:42 +0530",
+ "minutes": 312.2,
+ "exit_code": 0
+}

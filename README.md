@@ -16,6 +16,13 @@ Three datasets are wired in as presets:
 | `anatomy` | OAEI Anatomy: Adult Mouse Anatomy → NCI Thesaurus anatomy | 2,737 → 3,298 | 1,516 pairs, complete | `BAAI/bge-large-en-v1.5` |
 | `ncit-doid` | Bio-ML 2022 (supervised): NCIt diseases → Human Disease Ontology | 6,835 → 8,448 | 3,280 test pairs (`reference.rdf`) + 1,406 training pairs (`input.rdf`) | `FremyCompany/BioLORD-2023` |
 | `neoplas` | Bio-ML 2022 (supervised): SNOMED CT neoplasms → NCIt neoplasms | 11,271 → 13,956 | 2,663 test pairs + 1,141 training pairs; only 31% of SNOMED classes have one (3,450 of 11,271) | `FremyCompany/BioLORD-2023` |
+| `omim-ordo` | Bio-ML 2022 (supervised): OMIM → Orphanet Rare Disease Ontology | 9,642 → 8,838 | 2,605 test pairs + 1,116 training pairs | `FremyCompany/BioLORD-2023` |
+| `pharm` | Bio-ML 2022 (supervised): SNOMED CT pharmacology → NCIt pharmacology | 16,045 → 15,250 | 4,062 test pairs + 1,741 training pairs | `FremyCompany/BioLORD-2023` |
+| `body` | Bio-ML 2022 (supervised): SNOMED CT body → FMA body | 24,182 → 64,726 | 5,079 test pairs + 2,177 training pairs | `FremyCompany/BioLORD-2023` |
+
+Each Bio-ML preset has a `-2024` variant (for example `pharm-2024`) on the Bio-ML 2024 files,
+converted from Zenodo by `scripts/bioml_zenodo_to_melt.py`. The 2024 files have the same
+mappings and split. Their added context classes (`use_in_alignment = false`) are left out.
 
 ## Results (test splits, held out from every tuning step)
 
@@ -395,6 +402,27 @@ It is below MILA's paper result, and level with it when only reference sources a
 In the unsupervised setting, the best published F1s on the 2024 data are MILA 0.903, GenOM
 0.774 and LogMapBio 0.771.
 
+**The other three Bio-ML equivalence tasks** (2024 edition, semi-supervised; frozen settings,
+run 2026-12-03/04; [results/ontology_paper/bioml_more_results.md](results/ontology_paper/bioml_more_results.md)).
+Each cell gives P / R / F1; kgmatch's F1 has a 95% interval.
+
+| Task | kgmatch | kgmatch, ref. sources only | Best official 2024 entry | Matcha-DL (MILA paper) | MILA (paper) |
+|---|---|---|---|---|---|
+| OMIM → ORDO | 0.878 / 0.681 / **0.767** (0.753–0.781) | 0.975 / 0.681 / 0.802 | BioGITOM 0.951 / 0.773 / 0.853 | 0.745 / 0.732 / 0.738 | 0.874 / 0.784 / 0.827 |
+| SNOMED → NCIt pharm | 0.731 / 0.691 / **0.711** (0.699–0.722) | 0.998 / 0.691 / 0.816 | HybridOM 0.884 / 0.886 / 0.885 | 0.903 / 0.872 / 0.888 | 0.979 / 0.764 / 0.858 |
+| SNOMED → FMA body | 0.395 / 0.821 / **0.533** (0.524–0.542) | 0.989 / 0.821 / 0.897 | BioGITOM 0.962 / 0.886 / 0.923 | 0.959 / 0.825 / 0.887 | 0.967 / 0.815 / 0.884 |
+
+- **OMIM → ORDO:** second among the nine official 2024 entries, behind BioGITOM. No anchor
+  tier passes its gate, so 83% of the sources reach the LLM. The LLM lifts F1 from 0.599
+  (Phase 1) to 0.767.
+- **pharm:** below every official entry. The LLM answers "none" on 73% of the close calls
+  that have a reference target. Nearly all of these are "Product containing X" against NCIt's
+  "X", which the reference counts as equivalent.
+- **body:** eighth of nine. Precision falls to 0.395: the LLM also maps SNOMED's "Entire X"
+  classes, while the reference maps mostly their "Structure of X" twins. Phase 1 alone scores
+  0.846.
+- **Scorer check:** DeepOnto agrees exactly on all three runs.
+
 Sources:
 - [OAEI Anatomy 2025](https://oaei.ontologymatching.org/2025/results/anatomy/index.html)
 - [OAEI Anatomy 2024](https://oaei.ontologymatching.org/2024/results/anatomy/index.html)
@@ -402,6 +430,9 @@ Sources:
 - [Bio-ML 2024 NCIt-DOID](https://krr-oxford.github.io/OAEI-Bio-ML/2024/results/equiv_match/NCIT-DOID.html)
 - [Bio-ML 2022 neoplasms](https://krr-oxford.github.io/OAEI-Bio-ML/2022/results/equiv_match/SNOMED2NCIT-Neoplas.equiv.html)
 - [Bio-ML 2024 neoplasms](https://krr-oxford.github.io/OAEI-Bio-ML/2024/results/equiv_match/SNOMED-NCIT_Neoplas.html)
+- Bio-ML 2024 [OMIM-ORDO](https://krr-oxford.github.io/OAEI-Bio-ML/2024/results/equiv_match/OMIM-ORDO.html),
+  [pharm](https://krr-oxford.github.io/OAEI-Bio-ML/2024/results/equiv_match/SNOMED-NCIT_Pharm.html),
+  [body](https://krr-oxford.github.io/OAEI-Bio-ML/2024/results/equiv_match/SNOMED-FMA_Body.html)
 - [MILA](https://arxiv.org/abs/2501.11441)
 - [GenOM](https://arxiv.org/abs/2508.10703)
 

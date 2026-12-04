@@ -3,7 +3,9 @@
 **Status (2026-12-03):** approved by the user ("Yes, as recommended": the 2024 edition only, the download, the code changes including 4b, the commits, and Table 7 moving to the Online Resources).
 - This file was committed before any answer on these tasks was seen.
 - **Done, before any run:** steps 1–4 below. Step 3 found a loader gap, fixed in step 4e with the user's OK ("Yes, apply it").
-- No run has started and no answer on these tasks has been seen.
+- **Runs:** done 2026-12-03/04 at tag `ontology-paper-v1-bioml-more`. They were scored and
+  compared on 2026-12-04; see `bioml_more_results.md` (steps 5–8) and
+  `bioml_more_dryrun.md`.
 
 ## Why
 
