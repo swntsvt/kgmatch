@@ -1,0 +1,280 @@
+{
+ "anatomy": {
+  "kind": "ontology",
+  "args": [
+   "--llm-model",
+   "gemma4:26b",
+   "--llm-workers",
+   "4",
+   "--seed",
+   "13",
+   "--prompt-text",
+   "placeholder",
+   "--string-rules",
+   "generic",
+   "--ignore-rule",
+   "neutral",
+   "--demos",
+   "own",
+   "--embedding-model",
+   "FremyCompany/BioLORD-2023",
+   "--preset",
+   "anatomy",
+   "--no-llm"
+  ],
+  "wall_seconds": 18.4,
+  "max_rss_bytes": 1035747328,
+  "timings_seconds": {
+   "load": 1.1,
+   "phase1": 0.4,
+   "phase2": 15.4,
+   "phase3": 0.0,
+   "tiebreak": 0.0
+  },
+  "sources": 2737,
+  "targets": 3298,
+  "measured": "2026-12-04 22:10:31 +0530",
+  "git": "72f9ba8",
+  "same_routes_as_frozen": true
+ },
+ "ncit-doid-2024": {
+  "kind": "ontology",
+  "args": [
+   "--llm-model",
+   "gemma4:26b",
+   "--llm-workers",
+   "4",
+   "--seed",
+   "13",
+   "--prompt-text",
+   "placeholder",
+   "--string-rules",
+   "generic",
+   "--ignore-rule",
+   "neutral",
+   "--demos",
+   "own",
+   "--embedding-model",
+   "FremyCompany/BioLORD-2023",
+   "--preset",
+   "ncit-doid-2024",
+   "--no-llm"
+  ],
+  "wall_seconds": 64.9,
+  "max_rss_bytes": 2475819008,
+  "timings_seconds": {
+   "load": 13.3,
+   "phase1": 4.7,
+   "phase2": 45.6,
+   "phase3": 0.0,
+   "tiebreak": 0.0
+  },
+  "sources": 6835,
+  "targets": 8448,
+  "measured": "2026-12-04 22:11:36 +0530",
+  "git": "72f9ba8",
+  "same_routes_as_frozen": true
+ },
+ "neoplas-2024": {
+  "kind": "ontology",
+  "args": [
+   "--llm-model",
+   "gemma4:26b",
+   "--llm-workers",
+   "4",
+   "--seed",
+   "13",
+   "--prompt-text",
+   "placeholder",
+   "--string-rules",
+   "generic",
+   "--ignore-rule",
+   "neutral",
+   "--demos",
+   "own",
+   "--embedding-model",
+   "FremyCompany/BioLORD-2023",
+   "--preset",
+   "neoplas-2024",
+   "--no-llm"
+  ],
+  "wall_seconds": 160.3,
+  "max_rss_bytes": 4209328128,
+  "timings_seconds": {
+   "load": 25.7,
+   "phase1": 24.1,
+   "phase2": 107.8,
+   "phase3": 0.0,
+   "tiebreak": 0.0
+  },
+  "sources": 11271,
+  "targets": 13956,
+  "measured": "2026-12-04 22:14:16 +0530",
+  "git": "72f9ba8",
+  "same_routes_as_frozen": true
+ },
+ "omim-ordo-2024": {
+  "kind": "ontology",
+  "args": [
+   "--llm-model",
+   "gemma4:26b",
+   "--llm-workers",
+   "4",
+   "--seed",
+   "13",
+   "--prompt-text",
+   "placeholder",
+   "--string-rules",
+   "generic",
+   "--ignore-rule",
+   "neutral",
+   "--demos",
+   "own",
+   "--embedding-model",
+   "FremyCompany/BioLORD-2023",
+   "--preset",
+   "omim-ordo-2024",
+   "--no-llm"
+  ],
+  "wall_seconds": 72.2,
+  "max_rss_bytes": 2224275456,
+  "timings_seconds": {
+   "load": 13.5,
+   "phase1": 5.0,
+   "phase2": 52.2,
+   "phase3": 0.0,
+   "tiebreak": 0.0
+  },
+  "sources": 9642,
+  "targets": 8838,
+  "measured": "2026-12-04 22:15:28 +0530",
+  "git": "72f9ba8",
+  "same_routes_as_frozen": true
+ },
+ "pharm-2024": {
+  "kind": "ontology",
+  "args": [
+   "--llm-model",
+   "gemma4:26b",
+   "--llm-workers",
+   "4",
+   "--seed",
+   "13",
+   "--prompt-text",
+   "placeholder",
+   "--string-rules",
+   "generic",
+   "--ignore-rule",
+   "neutral",
+   "--demos",
+   "own",
+   "--embedding-model",
+   "FremyCompany/BioLORD-2023",
+   "--preset",
+   "pharm-2024",
+   "--no-llm"
+  ],
+  "wall_seconds": 151.1,
+  "max_rss_bytes": 3733569536,
+  "timings_seconds": {
+   "load": 29.7,
+   "phase1": 18.9,
+   "phase2": 101.1,
+   "phase3": 0.0,
+   "tiebreak": 0.0
+  },
+  "sources": 16045,
+  "targets": 15250,
+  "measured": "2026-12-04 22:17:59 +0530",
+  "git": "72f9ba8",
+  "same_routes_as_frozen": true
+ },
+ "body-2024": {
+  "kind": "ontology",
+  "args": [
+   "--llm-model",
+   "gemma4:26b",
+   "--llm-workers",
+   "4",
+   "--seed",
+   "13",
+   "--prompt-text",
+   "placeholder",
+   "--string-rules",
+   "generic",
+   "--ignore-rule",
+   "neutral",
+   "--demos",
+   "own",
+   "--embedding-model",
+   "FremyCompany/BioLORD-2023",
+   "--preset",
+   "body-2024",
+   "--no-llm"
+  ],
+  "wall_seconds": 383.7,
+  "max_rss_bytes": 8110161920,
+  "timings_seconds": {
+   "load": 53.7,
+   "phase1": 107.1,
+   "phase2": 218.2,
+   "phase3": 0.0,
+   "tiebreak": 0.0
+  },
+  "sources": 24182,
+  "targets": 64726,
+  "measured": "2026-12-04 22:24:23 +0530",
+  "git": "72f9ba8",
+  "same_routes_as_frozen": true
+ },
+ "kg": {
+  "kind": "kg",
+  "args": [
+   "--stage",
+   "prepare",
+   "--pairs",
+   "marvelcinematicuniverse-marvel",
+   "memoryalpha-memorybeta",
+   "memoryalpha-stexpanded",
+   "starwars-swg",
+   "starwars-swtor",
+   "--embedding-model",
+   "BAAI/bge-large-en-v1.5",
+   "--seed",
+   "13"
+  ],
+  "wall_seconds": 3729.1,
+  "max_rss_bytes": 7875526656,
+  "sources": 90255,
+  "targets": 598213,
+  "per_pair": {
+   "marvelcinematicuniverse-marvel": {
+    "sources": 17187,
+    "targets": 210996,
+    "minutes": 11.1
+   },
+   "memoryalpha-memorybeta": {
+    "sources": 45828,
+    "targets": 51323,
+    "minutes": 19.4
+   },
+   "memoryalpha-stexpanded": {
+    "sources": 13426,
+    "targets": 45828,
+    "minutes": 10.6
+   },
+   "starwars-swg": {
+    "sources": 9634,
+    "targets": 145033,
+    "minutes": 11.9
+   },
+   "starwars-swtor": {
+    "sources": 4180,
+    "targets": 145033,
+    "minutes": 9.1
+   }
+  },
+  "measured": "2026-12-04 23:27:13 +0530",
+  "git": "72f9ba8"
+ }
+}

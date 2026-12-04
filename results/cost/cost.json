@@ -1,0 +1,232 @@
+{
+ "anatomy": {
+  "kind": "ontology",
+  "sources": 2737,
+  "targets": 3298,
+  "close_calls": 1345,
+  "questions": 1360,
+  "new_answers": 1247,
+  "llm_seconds": 1964.8,
+  "seconds_per_answer": 1.576,
+  "minutes_as_run": 32.8,
+  "warm_prepare_seconds": 1.7,
+  "cold": {
+   "wall_seconds": 18.4,
+   "max_rss_bytes": 1035747328,
+   "timings_seconds": {
+    "load": 1.1,
+    "phase1": 0.4,
+    "phase2": 15.4,
+    "phase3": 0.0,
+    "tiebreak": 0.0
+   }
+  },
+  "every_source_hours": 1.2
+ },
+ "ncit-doid-2024": {
+  "kind": "ontology",
+  "sources": 6835,
+  "targets": 8448,
+  "close_calls": 2894,
+  "questions": 2979,
+  "new_answers": 2969,
+  "llm_seconds": 4791.4,
+  "seconds_per_answer": 1.614,
+  "minutes_as_run": 80.2,
+  "warm_prepare_seconds": 19.1,
+  "cold": {
+   "wall_seconds": 64.9,
+   "max_rss_bytes": 2475819008,
+   "timings_seconds": {
+    "load": 13.3,
+    "phase1": 4.7,
+    "phase2": 45.6,
+    "phase3": 0.0,
+    "tiebreak": 0.0
+   }
+  },
+  "every_source_hours": 3.1
+ },
+ "neoplas-2024": {
+  "kind": "ontology",
+  "sources": 11271,
+  "targets": 13956,
+  "close_calls": 5781,
+  "questions": 5781,
+  "new_answers": 5781,
+  "llm_seconds": 9142.2,
+  "seconds_per_answer": 1.581,
+  "minutes_as_run": 153.2,
+  "warm_prepare_seconds": 49.3,
+  "cold": {
+   "wall_seconds": 160.3,
+   "max_rss_bytes": 4209328128,
+   "timings_seconds": {
+    "load": 25.7,
+    "phase1": 24.1,
+    "phase2": 107.8,
+    "phase3": 0.0,
+    "tiebreak": 0.0
+   }
+  },
+  "every_source_hours": 4.9
+ },
+ "omim-ordo-2024": {
+  "kind": "ontology",
+  "sources": 9642,
+  "targets": 8838,
+  "close_calls": 7988,
+  "questions": 8229,
+  "new_answers": 8223,
+  "llm_seconds": 12193.9,
+  "seconds_per_answer": 1.483,
+  "minutes_as_run": 203.6,
+  "warm_prepare_seconds": 19.0,
+  "cold": {
+   "wall_seconds": 72.2,
+   "max_rss_bytes": 2224275456,
+   "timings_seconds": {
+    "load": 13.5,
+    "phase1": 5.0,
+    "phase2": 52.2,
+    "phase3": 0.0,
+    "tiebreak": 0.0
+   }
+  },
+  "every_source_hours": 4.0
+ },
+ "pharm-2024": {
+  "kind": "ontology",
+  "sources": 16045,
+  "targets": 15250,
+  "close_calls": 5107,
+  "questions": 5107,
+  "new_answers": 5107,
+  "llm_seconds": 7345.7,
+  "seconds_per_answer": 1.438,
+  "minutes_as_run": 123.3,
+  "warm_prepare_seconds": 48.6,
+  "cold": {
+   "wall_seconds": 151.1,
+   "max_rss_bytes": 3733569536,
+   "timings_seconds": {
+    "load": 29.7,
+    "phase1": 18.9,
+    "phase2": 101.1,
+    "phase3": 0.0,
+    "tiebreak": 0.0
+   }
+  },
+  "every_source_hours": 6.4
+ },
+ "body-2024": {
+  "kind": "ontology",
+  "sources": 24182,
+  "targets": 64726,
+  "close_calls": 10839,
+  "questions": 10839,
+  "new_answers": 10839,
+  "llm_seconds": 18568.8,
+  "seconds_per_answer": 1.713,
+  "minutes_as_run": 312.2,
+  "warm_prepare_seconds": 158.1,
+  "cold": {
+   "wall_seconds": 383.7,
+   "max_rss_bytes": 8110161920,
+   "timings_seconds": {
+    "load": 53.7,
+    "phase1": 107.1,
+    "phase2": 218.2,
+    "phase3": 0.0,
+    "tiebreak": 0.0
+   }
+  },
+  "every_source_hours": 11.5
+ },
+ "kg-split": {
+  "kind": "kg",
+  "sources": 90255,
+  "targets": 598213,
+  "questions": 12938,
+  "new_answers": 12707,
+  "page_questions": 8635,
+  "llm_seconds": 11144.4,
+  "seconds_per_answer": 0.877,
+  "minutes_as_run": 185.9,
+  "cold": {
+   "wall_seconds": 3729.1,
+   "max_rss_bytes": 7875526656,
+   "per_pair": {
+    "marvelcinematicuniverse-marvel": {
+     "sources": 17187,
+     "targets": 210996,
+     "minutes": 11.1
+    },
+    "memoryalpha-memorybeta": {
+     "sources": 45828,
+     "targets": 51323,
+     "minutes": 19.4
+    },
+    "memoryalpha-stexpanded": {
+     "sources": 13426,
+     "targets": 45828,
+     "minutes": 10.6
+    },
+    "starwars-swg": {
+     "sources": 9634,
+     "targets": 145033,
+     "minutes": 11.9
+    },
+    "starwars-swtor": {
+     "sources": 4180,
+     "targets": 145033,
+     "minutes": 9.1
+    }
+   }
+  },
+  "every_source_hours": 22.0
+ },
+ "kg-held-out": {
+  "kind": "kg",
+  "sources": 90255,
+  "targets": 598213,
+  "questions": 24195,
+  "new_answers": 19569,
+  "page_questions": 19892,
+  "llm_seconds": 21020.4,
+  "seconds_per_answer": 1.074,
+  "minutes_as_run": 385.6,
+  "cold": {
+   "wall_seconds": 3729.1,
+   "max_rss_bytes": 7875526656,
+   "per_pair": {
+    "marvelcinematicuniverse-marvel": {
+     "sources": 17187,
+     "targets": 210996,
+     "minutes": 11.1
+    },
+    "memoryalpha-memorybeta": {
+     "sources": 45828,
+     "targets": 51323,
+     "minutes": 19.4
+    },
+    "memoryalpha-stexpanded": {
+     "sources": 13426,
+     "targets": 45828,
+     "minutes": 10.6
+    },
+    "starwars-swg": {
+     "sources": 9634,
+     "targets": 145033,
+     "minutes": 11.9
+    },
+    "starwars-swtor": {
+     "sources": 4180,
+     "targets": 145033,
+     "minutes": 9.1
+    }
+   }
+  },
+  "every_source_hours": 26.9
+ }
+}
