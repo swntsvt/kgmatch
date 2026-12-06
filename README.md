@@ -299,11 +299,17 @@ reference. kgmatch used the reference for 20% of the source classes, to tune
 its thresholds, gate its anchors and revise its prompt once, and the
 whole-reference row includes those classes.
 
-**Two Bio-ML protocols.** The Bio-ML tables score every predicted pair. The
-MILA paper's runtime table counts "entities in reference" per task, and its
-text speaks of "source labels in the reference dataset". That suggests it
-only matches the source classes that appear in the reference, which removes
-every false positive on unmatched classes. kgmatch is reported both ways.
+**Two Bio-ML protocols.** The Bio-ML tables score every predicted pair. MILA
+matches only the source classes that appear in the reference, which removes
+every false positive on unmatched classes. Its released code
+([mariatab/MILA](https://github.com/mariatab/MILA), commit 3571aac, read
+2026-12-06) takes the entities to match from the reference file:
+`rip_pipeline.py` gets `source_entities` from `extract_reference_data()`
+("Extraction of source entities to be matched"), `config.yaml` sets the test
+`input_file` to `reference`, and `extract_and_save_entities_from_rdf()`
+returns "the list of the first entities in the pairs". The paper's runtime
+tables also count "entities in reference dataset" per task (3,804 for
+neoplasms, the size of the full reference). kgmatch is reported both ways.
 *Ref. sources only* keeps the predictions whose source class is in the test
 reference.
 
