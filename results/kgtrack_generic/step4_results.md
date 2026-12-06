@@ -96,3 +96,15 @@ What the comparison shows:
 3. **In the held-out run, use the label-free thresholds** (accept 97%, 2% expected loss).
 4. **Then recheck step 3's decision 4** (no examples in the held-out setting) under that
    routing, on validation questions.
+
+## Added 2026-12-06 (paper review item 11): the first run against the frozen run
+
+`step4/first_run_diff.py` (no LLM; writes `step4/first_run_diff.json`) lists how the first full
+run (results/kgtrack, curated text, accept 99%, mean F1 0.908) differs from the frozen split run
+(names text, accept 97%, 0.911) besides the text. The prepared states are the same on every pair
+apart from the config's wiki texts and timing. The first run asked 9,269 pages, the frozen run
+8,635, all among the first run's; 932 of those 8,635 (11%) showed a different shortlist, because
+targets of auto-accepted pages are skipped; one of the three solved examples differs on four of
+the five pairs. Re-routed at 97%/2%, the first run's states send exactly the frozen run's pages to
+the LLM, so the "Accept 97%, budget 2%" replay above (0.911, 0.905–0.917) is the like-for-like
+comparison of the two texts: level.

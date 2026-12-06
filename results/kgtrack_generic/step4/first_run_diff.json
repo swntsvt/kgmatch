@@ -1,0 +1,151 @@
+{
+ "pairs": {
+  "marvelcinematicuniverse-marvel": {
+   "cfg_fields_differ": [
+    "examples",
+    "extra_rules",
+    "franchise",
+    "source_desc",
+    "source_pages",
+    "source_short",
+    "target_desc",
+    "target_pages",
+    "target_short"
+   ],
+   "pages_first": 2351,
+   "pages_frozen": 2247,
+   "shortlist_changed": 83,
+   "demos_first": [
+    "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Portland",
+    "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Valkyries",
+    "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/No_Regrets"
+   ],
+   "demos_frozen": [
+    "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Portland",
+    "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Valkyries",
+    "http://dbkwik.webdatacommons.org/marvelcinematicuniverse.wikia.com/resource/Mean_Right_Hook"
+   ],
+   "demos_differ": 1,
+   "demos_same_order": false
+  },
+  "memoryalpha-memorybeta": {
+   "cfg_fields_differ": [
+    "examples",
+    "extra_rules",
+    "franchise",
+    "source_desc",
+    "source_pages",
+    "source_short",
+    "target_desc",
+    "target_pages",
+    "target_short"
+   ],
+   "pages_first": 2019,
+   "pages_frozen": 1652,
+   "shortlist_changed": 447,
+   "demos_first": [
+    "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Mirt",
+    "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Voyager_series",
+    "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Sirens"
+   ],
+   "demos_frozen": [
+    "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Mirt",
+    "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Voyager_series",
+    "http://dbkwik.webdatacommons.org/memory-alpha.wikia.com/resource/Thirteenth_UK_Story_Arc"
+   ],
+   "demos_differ": 1,
+   "demos_same_order": false
+  },
+  "memoryalpha-stexpanded": {
+   "cfg_fields_differ": [
+    "examples",
+    "extra_rules",
+    "franchise",
+    "source_desc",
+    "source_pages",
+    "source_short",
+    "target_desc",
+    "target_pages",
+    "target_short"
+   ],
+   "pages_first": 1445,
+   "pages_frozen": 1385,
+   "shortlist_changed": 270,
+   "demos_first": [
+    "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Fitzpatrick",
+    "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Isolation_bay",
+    "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/IKS_Che%27gra"
+   ],
+   "demos_frozen": [
+    "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Fitzpatrick",
+    "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/Isolation_bay",
+    "http://dbkwik.webdatacommons.org/stexpanded.wikia.com/resource/USS_Bonestell_(NCC-31600)"
+   ],
+   "demos_differ": 1,
+   "demos_same_order": false
+  },
+  "starwars-swg": {
+   "cfg_fields_differ": [
+    "examples",
+    "extra_rules",
+    "franchise",
+    "source_desc",
+    "source_pages",
+    "source_short",
+    "target_desc",
+    "target_pages",
+    "target_short"
+   ],
+   "pages_first": 3189,
+   "pages_frozen": 3140,
+   "shortlist_changed": 118,
+   "demos_first": [
+    "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Imperial_Spec_Ops_armour",
+    "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Commander_Dulios",
+    "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Sith_Speeder"
+   ],
+   "demos_frozen": [
+    "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Imperial_Spec_Ops_armour",
+    "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Military_Travel_Pack",
+    "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Commander_Dulios"
+   ],
+   "demos_differ": 1,
+   "demos_same_order": false
+  },
+  "starwars-swtor": {
+   "cfg_fields_differ": [
+    "examples",
+    "extra_rules",
+    "franchise",
+    "source_desc",
+    "source_pages",
+    "source_short",
+    "target_desc",
+    "target_pages",
+    "target_short"
+   ],
+   "pages_first": 265,
+   "pages_frozen": 211,
+   "shortlist_changed": 14,
+   "demos_first": [
+    "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Jon",
+    "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Jedi_Knight_(rank)",
+    "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Sith_apprentice"
+   ],
+   "demos_frozen": [
+    "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Jon",
+    "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Jedi_Knight_(rank)",
+    "http://dbkwik.webdatacommons.org/swtor.wikia.com/resource/Sith_apprentice"
+   ],
+   "demos_differ": 0,
+   "demos_same_order": true
+  }
+ },
+ "total": {
+  "pages_first": 9269,
+  "pages_frozen": 8635,
+  "shortlist_changed": 932,
+  "pairs_with_a_different_demo": 4,
+  "max_demos_differ": 1
+ }
+}
