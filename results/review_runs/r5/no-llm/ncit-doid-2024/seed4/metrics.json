@@ -1,0 +1,298 @@
+{
+  "test": {
+    "ranking": {
+      "phase1": {
+        "recall_at_20": 0.9855161787365178,
+        "hits_at_1": 0.9226502311248074,
+        "mrr": 0.9452772184378685
+      },
+      "phase2": {
+        "recall_at_5": 0.9830508474576272,
+        "hits_at_1": 0.9466872110939908,
+        "mrr": 0.9636037126715096
+      }
+    },
+    "matching": {
+      "phase1_only": {
+        "precision": 0.9506944444444444,
+        "recall": 0.8302001212856277,
+        "f1": 0.8863709938491421,
+        "tp": 2738,
+        "predicted": 2880,
+        "reference": 3298,
+        "accuracy": 0.8437596302003082
+      },
+      "phase1_2": {
+        "precision": 0.9574171029668412,
+        "recall": 0.8317161916312917,
+        "f1": 0.8901509005354534,
+        "tp": 2743,
+        "predicted": 2865,
+        "reference": 3298,
+        "accuracy": 0.8453004622496147
+      },
+      "phase1_2_3": {
+        "precision": 0.9574171029668412,
+        "recall": 0.8317161916312917,
+        "f1": 0.8901509005354534,
+        "tp": 2743,
+        "predicted": 2865,
+        "reference": 3298,
+        "accuracy": 0.8453004622496147
+      }
+    },
+    "routing": {
+      "anchor": 1824,
+      "accept": 41,
+      "llm": 2184,
+      "reject": 741
+    },
+    "llm_cases": {
+      "routed": 2184,
+      "routed_with_reference": 1352,
+      "phase1_2_right": 1675,
+      "phase1_2_3_right": 1675,
+      "llm_kept_top1": 0,
+      "llm_changed_choice": 0,
+      "llm_said_none": 0
+    },
+    "tiebreak": {
+      "contested_targets": 150,
+      "kept_by_anchor": 76,
+      "judged_by_llm": 0,
+      "llm_kept_most_confident": 0,
+      "llm_picked_another": 0,
+      "llm_said_none": 0,
+      "reference_claimants": 0,
+      "greedy": {
+        "right": 0,
+        "wrong": 0
+      },
+      "tiebreak": {
+        "right": 0,
+        "wrong": 0
+      }
+    }
+  },
+  "all": {
+    "ranking": {
+      "phase1": {
+        "recall_at_20": 0.9848812095032398,
+        "hits_at_1": 0.9226781857451404,
+        "mrr": 0.9449841455794606
+      },
+      "phase2": {
+        "recall_at_5": 0.9822894168466523,
+        "hits_at_1": 0.9464362850971922,
+        "mrr": 0.9629021392574308
+      }
+    },
+    "matching": {
+      "phase1_only": {
+        "precision": 0.9522766009252496,
+        "recall": 0.8346137430644472,
+        "f1": 0.8895712498578414,
+        "tp": 3911,
+        "predicted": 4107,
+        "reference": 4686,
+        "accuracy": 0.8447084233261339
+      },
+      "phase1_2": {
+        "precision": 0.9588940543185711,
+        "recall": 0.8363209560392659,
+        "f1": 0.893423002393708,
+        "tp": 3919,
+        "predicted": 4087,
+        "reference": 4686,
+        "accuracy": 0.8464362850971923
+      },
+      "phase1_2_3": {
+        "precision": 0.9588940543185711,
+        "recall": 0.8363209560392659,
+        "f1": 0.893423002393708,
+        "tp": 3919,
+        "predicted": 4087,
+        "reference": 4686,
+        "accuracy": 0.8464362850971923
+      }
+    },
+    "routing": {
+      "anchor": 2589,
+      "accept": 68,
+      "llm": 3145,
+      "reject": 1033
+    },
+    "llm_cases": {
+      "routed": 3145,
+      "routed_with_reference": 1923,
+      "phase1_2_right": 2418,
+      "phase1_2_3_right": 2418,
+      "llm_kept_top1": 0,
+      "llm_changed_choice": 0,
+      "llm_said_none": 0
+    },
+    "tiebreak": {
+      "contested_targets": 160,
+      "kept_by_anchor": 80,
+      "judged_by_llm": 0,
+      "llm_kept_most_confident": 0,
+      "llm_picked_another": 0,
+      "llm_said_none": 0,
+      "reference_claimants": 0,
+      "greedy": {
+        "right": 0,
+        "wrong": 0
+      },
+      "tiebreak": {
+        "right": 0,
+        "wrong": 0
+      }
+    }
+  },
+  "benchmark": {
+    "protocol": "Bio-ML semi-supervised (training mappings ignored)",
+    "phase1_only": {
+      "all_predictions": {
+        "precision": 0.9330372394943628,
+        "recall": 0.8326219512195122,
+        "f1": 0.8799742226518447,
+        "tp": 2731,
+        "predicted": 2927,
+        "reference": 3280
+      },
+      "reference_sources_only": {
+        "precision": 0.9923691860465116,
+        "recall": 0.8326219512195122,
+        "f1": 0.9055039787798409,
+        "tp": 2731,
+        "predicted": 2752,
+        "reference": 3280
+      }
+    },
+    "phase1_2": {
+      "all_predictions": {
+        "precision": 0.9421686746987952,
+        "recall": 0.8344512195121951,
+        "f1": 0.8850444624090541,
+        "tp": 2737,
+        "predicted": 2905,
+        "reference": 3280
+      },
+      "reference_sources_only": {
+        "precision": 0.9923857868020305,
+        "recall": 0.8344512195121951,
+        "f1": 0.9065915866180855,
+        "tp": 2737,
+        "predicted": 2758,
+        "reference": 3280
+      }
+    },
+    "phase1_2_3": {
+      "all_predictions": {
+        "precision": 0.9421686746987952,
+        "recall": 0.8344512195121951,
+        "f1": 0.8850444624090541,
+        "tp": 2737,
+        "predicted": 2905,
+        "reference": 3280
+      },
+      "reference_sources_only": {
+        "precision": 0.9923857868020305,
+        "recall": 0.8344512195121951,
+        "f1": 0.9065915866180855,
+        "tp": 2737,
+        "predicted": 2758,
+        "reference": 3280
+      }
+    }
+  },
+  "validation": {
+    "sources": 2045,
+    "reference_sources": 1385,
+    "phase1_hits_at_1": 0.9227436823104693,
+    "phase2_hits_at_1": 0.9458483754512635
+  },
+  "demos": [
+    "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C40962",
+    "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C4434",
+    "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C131195"
+  ],
+  "unused_classes": {
+    "source": 8927,
+    "target": 17
+  },
+  "thresholds": {
+    "anchors": {
+      "exact label": {
+        "enabled": true,
+        "val_matches": 765,
+        "val_precision": 0.9921568627450981
+      },
+      "label variant": {
+        "enabled": false,
+        "val_matches": 79,
+        "val_precision": 0.9620253164556962
+      },
+      "exact synonym": {
+        "enabled": false,
+        "val_matches": 380,
+        "val_precision": 0.8973684210526316
+      },
+      "synonym variant": {
+        "enabled": false,
+        "val_matches": 463,
+        "val_precision": 0.896328293736501
+      }
+    },
+    "weight": 0.45,
+    "accept": 0.9940722346305848,
+    "margin": 0.0,
+    "reject": 0.7368392485976221,
+    "phase1_only": 0.9787552356719971,
+    "phase2_only": 0.9053728371858597,
+    "one_to_one": true,
+    "val_f1_one_to_one": 0.9011494252873563,
+    "val_f1_many": 0.8913942127019917
+  },
+  "timings_seconds": {
+    "load": 12.8,
+    "phase1": 4.6,
+    "phase2": 1.4,
+    "phase3": 0.0,
+    "tiebreak": 0.0
+  },
+  "config": {
+    "preset": "ncit-doid-2024",
+    "source": "/Users/kiran/oaei_track_cache/oaei.webdatacommons.org/bio-ml-equiv-supervised/2024/ncit-doid/source.rdf",
+    "target": "/Users/kiran/oaei_track_cache/oaei.webdatacommons.org/bio-ml-equiv-supervised/2024/ncit-doid/target.rdf",
+    "reference": "/Users/kiran/oaei_track_cache/oaei.webdatacommons.org/bio-ml-equiv-supervised/2024/ncit-doid/reference.rdf",
+    "validation_reference": "/Users/kiran/oaei_track_cache/oaei.webdatacommons.org/bio-ml-equiv-supervised/2024/ncit-doid/input.rdf",
+    "prompt_text": "placeholder",
+    "string_rules": "generic",
+    "ignore_rule": "neutral",
+    "demos": "own",
+    "source_name": "the source ontology",
+    "target_name": "the target ontology",
+    "domain": "None",
+    "qualifiers": "location, side, part, number, subtype",
+    "llm_rules": "()",
+    "tiebreak_rules": "()",
+    "out": "/Users/kiran/Documents/workspace_python/kgmatch/results/review_runs/r5/no-llm/ncit-doid-2024/seed4",
+    "cache_dir": "/Users/kiran/Documents/workspace_python/kgmatch/.cache",
+    "k1": "20",
+    "k2": "5",
+    "embedding_model": "FremyCompany/BioLORD-2023",
+    "llm_model": "gemma4:26b",
+    "ollama_host": "http://localhost:11434",
+    "llm_workers": "4",
+    "no_llm": "True",
+    "no_tiebreak": "False",
+    "val_fraction": "0.2",
+    "seed": "4",
+    "target_precision": "0.99",
+    "anchor_precision": "0.97",
+    "reject_quantile": "0.01",
+    "custom": "False",
+    "biomedical": "False"
+  }
+}

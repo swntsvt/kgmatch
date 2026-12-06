@@ -1,0 +1,33 @@
+{
+ "task": "omim-ordo-2024",
+ "mode": "no-llm",
+ "seed": 1,
+ "args": [
+  "--llm-model",
+  "gemma4:26b",
+  "--llm-workers",
+  "4",
+  "--prompt-text",
+  "placeholder",
+  "--string-rules",
+  "generic",
+  "--ignore-rule",
+  "neutral",
+  "--demos",
+  "own",
+  "--embedding-model",
+  "FremyCompany/BioLORD-2023",
+  "--preset",
+  "omim-ordo-2024",
+  "--seed",
+  "1",
+  "--no-llm",
+  "--out",
+  "/Users/kiran/Documents/workspace_python/kgmatch/results/review_runs/r5/no-llm/omim-ordo-2024/seed1"
+ ],
+ "git": "0707e42",
+ "started": "2026-12-05 02:41:10 +0530",
+ "finished": "2026-12-05 02:41:30 +0530",
+ "seconds": 19.9,
+ "exit": 0
+}

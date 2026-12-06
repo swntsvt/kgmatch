@@ -1,0 +1,31 @@
+{
+ "task": "ncit-doid-2024",
+ "weight": 0.45,
+ "rows": 3280,
+ "reference_target_listed": 3280,
+ "sources_not_loaded": 0,
+ "candidates_not_loaded": 0,
+ "seconds": {
+  "lexical": 20.9,
+  "total": 54.2
+ },
+ "limit": 0,
+ "phase1": {
+  "hits_at_1": 0.9265243902439024,
+  "hits_at_5": 0.9765243902439025,
+  "mrr": 0.9495502777484793,
+  "n": 3280
+ },
+ "phase2": {
+  "hits_at_1": 0.9210365853658536,
+  "hits_at_5": 0.989329268292683,
+  "mrr": 0.9510506915008738,
+  "n": 3280
+ },
+ "fused": {
+  "hits_at_1": 0.9515243902439025,
+  "hits_at_5": 0.9911585365853659,
+  "mrr": 0.9693849546048324,
+  "n": 3280
+ }
+}

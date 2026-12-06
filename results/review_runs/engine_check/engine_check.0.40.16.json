@@ -1,0 +1,196 @@
+{
+ "ollama_version": "0.40.16",
+ "anatomy": {
+  "asked": 100,
+  "identical_text": 62,
+  "same_choice": 99,
+  "differing": [
+   {
+    "key": "96bffbc577d3995f238ccfd896569de03aae85bd04adee1fc63bf93cde89b561",
+    "cached": "{\"reason\": \"The source class 'hemolymphoid system' refers to a specific organ system, whereas the candidates refer to tissues, cells, or specific subsystems (Lymphatic System) or related systems (Reticuloendothelial System) without being an exact synonym for the whole hemolymphoid system.\", \"choice\": 0}",
+    "new": "{\"reason\": \"The source class 'hemolymphoid system' refers to a specific organ system, while the candidates refer to tissues, cells, or specific subsystems (Lymphatic/Reticuloendothelial) rather than the exact equivalent system.\", \"choice\": 0}"
+   },
+   {
+    "key": "e215f9df87cc9c7c9e49696abcc51d6688e572912ece66d2088d482301892db4",
+    "cached": "{\"reason\": \"The source class 'visceral organ system' is a specific type of organ system, whereas candidate [1] is the broader superclass 'Organ System'. No candidate represents the exact same entity.\", \"choice\": 0}",
+    "new": "{\"reason\": \"The source class 'visceral organ system' is a specific type of organ system, whereas candidate [1] 'Organ System' is a broader concept. No other candidate is an exact match.\", \"choice\": 0}"
+   },
+   {
+    "key": "62121d2290d7532abcdbc5224b72806b748eaabb8c664d6bb76290650a483deb",
+    "cached": "{\"reason\": \"None of the candidates represent the 'upper back'; 'Back' is a broader concept, and the others are different anatomical structures.\", \"choice\": 0}",
+    "new": "{\"reason\": \"None of the candidates represent the specific anatomical region 'upper back'; 'Back' is a broader concept, and the others are different anatomical structures.\", \"choice\": 0}"
+   },
+   {
+    "key": "831757c5afa37f722f6f9b4fab188e0a6f3705301fe386d9a163c448e7f1385c",
+    "cached": "{\"reason\": \"The source class 'arterial blood vessel' is a specific type of blood vessel, whereas candidate [1] 'Blood Vessel' is a broader concept (super-class). No other candidate is an exact match.\", \"choice\": 0}",
+    "new": "{\"reason\": \"The source class 'arterial blood vessel' is a specific type of blood vessel, whereas candidate [1] 'Blood Vessel' is a broader concept.\", \"choice\": 0}"
+   },
+   {
+    "key": "e6d45f39caad3db5bbaae5decb9dc57b2b799d66bcfab2dde8479c5b32382bb4",
+    "cached": "{\"reason\": \"The source class 'coat hair' refers to hair that covers the body (like fur), whereas the candidates refer to general hair, hair parts, or specific structures like follicles, and none are exact synonyms for the specific concept of 'coat hair'.\", \"choice\": 0}",
+    "new": "{\"reason\": \"The source class 'coat hair' refers to hair that covers the body (like fur), whereas the candidates refer to general hair, hair parts, or specific structures like follicles, making none of them an exact semantic match.\", \"choice\": 0}"
+   },
+   {
+    "key": "83be0f3ad5d293d3fe6a8960bcb1419263ebe737f6889b018d61e49e7eebeb46",
+    "cached": "{\"reason\": \"The source class 'midbrain' (synonym: mesencephalon) is exactly equivalent to the target class 'Mesencephalon', as they share the same synonyms and hierarchical relationships.\", \"choice\": 1}",
+    "new": "{\"reason\": \"The source class 'midbrain' (synonym: mesencephalon) is exactly equivalent to the target class 'Mesencephalon', as they share the same synonyms and structural relationships.\", \"choice\": 1}"
+   },
+   {
+    "key": "36ce394608265e566a8ef5fd957a612a1dc62ca2f77acbc1d3f3031fa7b5537f",
+    "cached": "{\"reason\": \"Tectum Mesencephali is the anatomical synonym for the tectum of the midbrain (mesencephalon), representing the same entity.\", \"choice\": 1}",
+    "new": "{\"reason\": \"Tectum mesencephali is the anatomical synonym for the tectum of the midbrain (mesencephalon).\", \"choice\": 1}"
+   },
+   {
+    "key": "e513b8162fc4c2a99000b1f485029254abd488f45edd2cd530879fe4debb1db8",
+    "cached": "{\"reason\": \"The source class 'peripheral nerve trunk' is a specific type of nerve trunk, whereas 'Peripheral Nerve' is a broader concept (a nerve that is part of the PNS) and does not specifically denote the 'trunk' structure.\", \"choice\": 0}",
+    "new": "{\"reason\": \"The source class 'peripheral nerve trunk' refers to a specific anatomical structure (a trunk), whereas 'Peripheral Nerve' is a broader concept that includes individual nerve fibers and branches, and no other candidate is an exact match.\", \"choice\": 0}"
+   },
+   {
+    "key": "2fae88e2469e4d4c73400082d096265c8c253761e2ff7ec86a2b4eaf07a2e8d2",
+    "cached": "{\"reason\": \"The source class 'coagulating gland' is explicitly defined by its synonym as the 'prostate gland anterior lobe', which is a specific part (a lobe) of the prostate gland, whereas candidate [2] is the whole gland and candidate [1] is the general concept of a prostate lobe without specifying the anterior part.\", \"choice\": 0}",
+    "new": "{\"reason\": \"The source class 'coagulating gland' is explicitly identified by its synonym as the 'prostate gland anterior lobe', which is a specific part (a lobe) of the prostate gland, whereas candidate [2] is the whole gland and candidate [1] is the general concept of a prostate lobe without specifying the anterior part.\", \"choice\": 0}"
+   },
+   {
+    "key": "75afeeebf67dfcc3902cc0e0f0d2f4fbdacbe515c4994e1fd0ee69227ad3faa3",
+    "cached": "{\"reason\": \"The source class 'thoracic cavity nerve' is a general concept for any nerve in the thoracic cavity, whereas the candidates are specific types of nerves or structures (Sympathetic Nerve Trunk, Ganglion, Spinal Nerve Root) or even a different anatomical structure (Vein).\", \"choice\": 0}",
+    "new": "{\"reason\": \"The source class refers to a nerve within the thoracic cavity, whereas the candidates refer to specific structures like the sympathetic trunk, ganglia, spinal nerve roots, or a vein, none of which are exact equivalents to the general 'thoracic cavity nerve'.\", \"choice\": 0}"
+   }
+  ],
+  "stamp": "20261205-081327"
+ },
+ "ncit-doid-2024": {
+  "asked": 100,
+  "identical_text": 50,
+  "same_choice": 98,
+  "differing": [
+   {
+    "key": "f0610ca54caf9fd2f213c72a875cc24b7085269d68226181edda25a6022d2614",
+    "cached": "{\"reason\": \"The source class 'Pharyngeal Squamous Cell Carcinoma' is equivalent to 'pharynx squamous cell carcinoma' as they refer to the same pathology in the same anatomical site.\", \"choice\": 1}",
+    "new": "{\"reason\": \"The source class 'Pharyngeal Squamous Cell Carcinoma' and candidate [1] 'pharynx squamous cell carcinoma' refer to the same medical entity, differing only in word order/spelling.\", \"choice\": 1}"
+   },
+   {
+    "key": "de625a57fac574df9661e5a5a281c71277e88caf876c68924330fc195153dbec",
+    "cached": "{\"reason\": \"None of the candidates are exact matches; [1] is a specific subtype (autosomal dominant), [2] is a broader category, [3] is a different disorder, [4] is a different disorder, and [5] is a different pathology (cancer).\", \"choice\": 0}",
+    "new": "{\"reason\": \"None of the candidates are exact matches; [1] is a specific subtype (autosomal dominant), [2] is a broader category, [3] is a different disorder, [4] is an unrelated disorder, and [5] is a different pathology (cancer).\", \"choice\": 0}"
+   },
+   {
+    "key": "350e85c699c21d169fcb74cb1ebc1f98a26dbbd208763e5bdc550df8ca19d393",
+    "cached": "{\"reason\": \"The source class is the acute form of the disease, whereas the candidates represent the chronic form, the general condition, or related but distinct neuropathies.\", \"choice\": 0}",
+    "new": "{\"reason\": \"The source class is the acute form of the disease, whereas the candidates represent the chronic form, the broader disease categories, or related neuropathies.\", \"choice\": 0}"
+   },
+   {
+    "key": "bb2c887bc0f8ac385bc2bb863a96a15b982d564ba838f6d7b6213a8f699db4c7",
+    "cached": "{\"reason\": \"The source class and candidate [1] refer to the same disease, differing only in the use of the Roman numeral 'VII' versus 'type VII'.\", \"choice\": 1}",
+    "new": "{\"reason\": \"The source class 'Glycogen Storage Disease Type VII' is exactly equivalent to candidate [1] 'glycogen storage disease VII', as they refer to the same specific disease.\", \"choice\": 1}"
+   },
+   {
+    "key": "2d2b20291bb407e7195818c6af828fa4db06e463c0941aa42d2e687d22e92bfb",
+    "cached": "{\"reason\": \"The source class 'Inclusion Body Myopathy with Early-Onset Paget Disease with or without Frontotemporal Dementia 1' (IBMPFD1) refers to a specific genetic type/instance of the syndrome, whereas candidate [1] refers to the general syndrome (IBMPFD) without the 'Early-Onset' or '1' specification.\", \"choice\": 0}",
+    "new": "{\"reason\": \"The source class 'Inclusion Body Myopathy with Early-Onset Paget Disease with or without Frontotemporal Dementia 1' (IBMPFD1) refers to a specific genetic type (type 1), whereas candidate [1] refers to the general syndrome (IBMPFD) which encompasses multiple types.\", \"choice\": 0}"
+   },
+   {
+    "key": "271b209455d0e2a5b1c3bf8f079255edb95251c178bebbfc8b531998c9d43435",
+    "cached": "{\"reason\": \"None of the candidates represent the specific subtype 'Type Ij'; they are either broader (Type I, Type II, or the general category) or different specific types.\", \"choice\": 0}",
+    "new": "{\"reason\": \"The source class is a specific subtype (Type Ij) of Congenital Disorder of Glycosylation, whereas the candidates are either broader (Type I, Type II, or the general category) or different specific types (Type Iv).\", \"choice\": 0}"
+   },
+   {
+    "key": "79a6df2b80898e8490e2fa76e9022554c5590c72272dd148443c8c2e504c03fd",
+    "cached": "{\"reason\": \"The source class 'Type IV Hypersensitivity' and candidate [1] 'hypersensitivity reaction type IV disease' refer to the same clinical concept (Delayed-Type Hypersensitivity).\", \"choice\": 1}",
+    "new": "{\"reason\": \"The source class 'Type IV Hypersensitivity' and candidate [1] 'hypersensitivity reaction type IV disease' refer to the same clinical concept (Delayed-Type Hypersensitivity), with the difference being purely terminological (reaction vs disease).\", \"choice\": 1}"
+   },
+   {
+    "key": "ed2b931e7b0b63e30d5826b5dbcac19f3c29c9cf4e14ae8d4a5e228e39904dc7",
+    "cached": "{\"reason\": \"The source class refers to the mechanism/type of hypersensitivity (Type I), whereas the candidate [1] refers to the disease state (allergic hypersensitivity disease) resulting from it; while they are closely related, they are not identical concepts.\", \"choice\": 0}",
+    "new": "{\"reason\": \"The source class 'Type I Hypersensitivity' refers to a specific type of hypersensitivity reaction, whereas candidate [1] refers to the disease state resulting from it, and candidates [3], [4], and [5] refer to different types (III, II, and IV). No candidate is an exact synonym for the reaction type itself.\", \"choice\": 0}"
+   },
+   {
+    "key": "658e0f46781f873bf6ea3341509a9067b2f351db1f404716ad36b0402ac16843",
+    "cached": "{\"reason\": \"The source class specifically refers to the subtype of Acute Promyelocytic Leukemia characterized by the PML-RARA fusion, whereas candidate [1] is the broader category of acute promyelocytic leukemia (though often used interchangeably in clinical practice, the source class includes a specific genetic qualifier that the candidate lacks). However, looking at the synonyms, 'APL' and 'APML' are listed for both, and in many medical ontologies, APL is defined by this specific translocation. But strictly following the rule that a qualifier makes it a different concept, and checking if any other candidate matches: [1] is the closest, but if we must be strict about the 'with PML-RARA' qualifier, we must check if [1] is considered the same. In many ontology alignment tasks, APL is synonymous with the PML-RARA subtype. Let's re-evaluate: the source class name includes 'with PML-RARA' as a specific feature. Candidate [1] is 'acute promyelocytic leukemia'. In the context of the provided examples, if the source has a specific genetic marker and the target does not, it is a narrower/broader relationship unless they are synonyms. Since 'APL' is a synonym for both, they denote the same entity.\", \"choice\": 1}",
+    "new": "{\"reason\": \"The source class specifically refers to the subtype of Acute Promyelocytic Leukemia characterized by the PML-RARA fusion, whereas candidate [1] is the broader category of acute promyelocytic leukemia (though often used interchangeably in clinical practice, the source class includes a specific genetic qualifier that the candidate lacks). However, looking at the synonyms, 'APL' and 'APML' are listed for both, and in many medical ontologies, APL is defined by this specific translocation. But strictly following the rule that a qualifier makes it a different concept, and checking if any other candidate matches: [1] is the closest, but if we must be strict about the 'PML-RARA' qualifier, we must check if [1] is considered the same. In many ontology alignment tasks, APL is synonymous with the PML-RARA subtype. Let's re-evaluate: the source class name includes 'with PML-RARA'. Candidate [1] does not. However, the synonyms for [1] include 'acute myeloid leukemia M3', which is the FAB classification for this specific disease. Given the instruction to be strict, if [1] is considered a broader category (APL), then 0 is the answer. But in clinical ontology, APL *is* the disease defined by PML-RARA. Let's look at the synonyms of the source: 'APL' is a synonym. Candidate [1] name is 'acute promyelocytic leukemia' and its synonym is 'APL'. Therefore, they denote the same entity.\", \"choice\": 1}"
+   },
+   {
+    "key": "ef55b45e045ea31f2ebe5bde834dec32b81e255370950d40427ab46e2ac7d91c",
+    "cached": "{\"reason\": \"The source class refers to a specific type of tumor (Lymphangioleiomyoma), whereas candidate [1] refers to the multi-focal disease (lymphangioleiomyomatosis), and the other candidates are different types of neoplasms.\", \"choice\": 0}",
+    "new": "{\"reason\": \"The source class refers to a specific type of tumor (Lymphangioleiomyoma), whereas candidate [1] refers to the multi-focal disease process (lymphangioleiomyomatosis), and the other candidates are different types of neoplasms.\", \"choice\": 0}"
+   }
+  ],
+  "stamp": "20261205-081327"
+ },
+ "starwars-swtor (invalid, no think=false)": {
+  "asked": 50,
+  "identical_text": 47,
+  "same_choice": 47,
+  "differing": [
+   {
+    "key": "58ef78cd1175c0cf161b5dff4a729bb4e863f17a1d1629e9e49c30176812a00d",
+    "cached": "{\"choice\": 2}",
+    "new": "{\"choice\": 1}"
+   },
+   {
+    "key": "7a7e947e3d89b71626e4fe24621324ed552412873cf02227b5863b713e699dab",
+    "cached": "{\"choice\": 0}",
+    "new": ""
+   },
+   {
+    "key": "8efd90702af6027eeec4e0fb30cd9f47eab5eedeec0ea496268a828b6033c66c",
+    "cached": "{\"choice\": 2}",
+    "new": "{\"choice\": 0}"
+   }
+  ],
+  "stamp": "20261205-081327",
+  "invalid": "asked without think=false (client.check() not called); superseded by the run below"
+ },
+ "starwars-swg (invalid, no think=false)": {
+  "asked": 50,
+  "identical_text": 44,
+  "same_choice": 44,
+  "differing": [
+   {
+    "key": "0988e55a6d88bb92834d32932f183e194e40710d01fa2697ed43b7a73ff40883",
+    "cached": "{\"choice\": 0}",
+    "new": "{\"choice\": 1}"
+   },
+   {
+    "key": "6f8677c11a1927b1e8dff9cee4c8fcf99df8e74e26aa0774f2e69e90dcf86fca",
+    "cached": "{\"choice\": 0}",
+    "new": ""
+   },
+   {
+    "key": "d017bc5e37548c5e082634d9dbf0cd41056ca373143244504b38cfb401235f38",
+    "cached": "{\"choice\": 1}",
+    "new": ""
+   },
+   {
+    "key": "aab1f566e1869a32ae70f08fe570db44290b5940c8c6f670182e0e1b64444595",
+    "cached": "{\"choice\": 0}",
+    "new": "{\"choice\": 2}"
+   },
+   {
+    "key": "9a93bfbda48504becd86d95ec99c554be3a98ed775d88410debba9f41e960967",
+    "cached": "{\"choice\": 1}",
+    "new": "{\"choice\": 0}"
+   },
+   {
+    "key": "99c4347095458fab3e4a35c10bc0dd1a4825cddc75e4a147fd28278a488916bd",
+    "cached": "{\"choice\": 2}",
+    "new": "{\"choice\": 0}"
+   }
+  ],
+  "stamp": "20261205-081327",
+  "invalid": "asked without think=false (client.check() not called); superseded by the run below"
+ },
+ "starwars-swtor": {
+  "asked": 50,
+  "identical_text": 50,
+  "same_choice": 50,
+  "differing": [],
+  "stamp": "20261205-084703"
+ },
+ "starwars-swg": {
+  "asked": 50,
+  "identical_text": 50,
+  "same_choice": 50,
+  "differing": [],
+  "stamp": "20261205-084703"
+ }
+}

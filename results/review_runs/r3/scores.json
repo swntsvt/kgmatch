@@ -1,0 +1,208 @@
+{
+ "starwars-swtor": {
+  "pair": "starwars-swtor",
+  "frozen": {
+   "test_f1": 0.9303621169916434,
+   "ci": [
+    0.9161232186512432,
+    0.943964850792869
+   ],
+   "test": {
+    "precision": 0.9390815370196813,
+    "recall": 0.921803127874885,
+    "f1": 0.9303621169916434,
+    "tp": 1002,
+    "fp": 65,
+    "reference": 1087
+   },
+   "all_sources": {
+    "precision": 0.9401645474943904,
+    "recall": 0.9256259204712813,
+    "f1": 0.9328385899814472,
+    "tp": 1257,
+    "fp": 80,
+    "reference": 1358
+   },
+   "overall_all_sources_f1": 0.9347442680776014,
+   "page_questions": 211,
+   "anchor_checks": 309,
+   "schema_questions": 329,
+   "new_calls": 0,
+   "seconds": 0.0
+  },
+  "router-off": {
+   "test_f1": 0.931050439611291,
+   "ci": [
+    0.9169484190732369,
+    0.9446501326937955
+   ],
+   "test": {
+    "precision": 0.9366852886405959,
+    "recall": 0.9254829806807727,
+    "f1": 0.931050439611291,
+    "tp": 1006,
+    "fp": 68,
+    "reference": 1087
+   },
+   "all_sources": {
+    "precision": 0.9376854599406528,
+    "recall": 0.930780559646539,
+    "f1": 0.934220251293422,
+    "tp": 1264,
+    "fp": 84,
+    "reference": 1358
+   },
+   "overall_all_sources_f1": 0.9360505973295854,
+   "page_questions": 1808,
+   "anchor_checks": 309,
+   "schema_questions": 329,
+   "new_calls": 1619,
+   "seconds": 1626.8
+  },
+  "router-off minus frozen": {
+   "value": 0.0006883226196475745,
+   "ci": [
+    -0.002794191340804611,
+    0.0041194987112138605
+   ]
+  },
+  "llm_said_by_frozen_route": {
+   "accept": {
+    "asked": 118,
+    "none": 12,
+    "top1": 100,
+    "other": 6,
+    "picks_judged": 42,
+    "picks_right": 39
+   },
+   "llm": {
+    "asked": 211,
+    "none": 67,
+    "top1": 122,
+    "other": 22,
+    "picks_judged": 48,
+    "picks_right": 38
+   },
+   "reject": {
+    "asked": 1479,
+    "none": 1348,
+    "top1": 92,
+    "other": 39,
+    "picks_judged": 15,
+    "picks_right": 9
+   }
+  },
+  "test_output": {
+   "frozen_predictions": 2077,
+   "router_off_predictions": 2171,
+   "new": 105,
+   "new_judged": 9,
+   "new_right": 6,
+   "changed": 5,
+   "dropped": 11
+  }
+ },
+ "starwars-swg": {
+  "pair": "starwars-swg",
+  "frozen": {
+   "test_f1": 0.8984830805134189,
+   "ci": [
+    0.8807315871926397,
+    0.9166769632070291
+   ],
+   "test": {
+    "precision": 0.9199522102747909,
+    "recall": 0.8779931584948689,
+    "f1": 0.8984830805134189,
+    "tp": 770,
+    "fp": 67,
+    "reference": 877
+   },
+   "all_sources": {
+    "precision": 0.9271332694151486,
+    "recall": 0.8822992700729927,
+    "f1": 0.9041608228143992,
+    "tp": 967,
+    "fp": 76,
+    "reference": 1096
+   },
+   "overall_all_sources_f1": 0.9063499314755596,
+   "page_questions": 3140,
+   "anchor_checks": 174,
+   "schema_questions": 158,
+   "new_calls": 0,
+   "seconds": 0.2
+  },
+  "router-off": {
+   "test_f1": 0.8999999999999999,
+   "ci": [
+    0.8828478540207761,
+    0.9185109487513103
+   ],
+   "test": {
+    "precision": 0.9181494661921709,
+    "recall": 0.8825541619156214,
+    "f1": 0.8999999999999999,
+    "tp": 774,
+    "fp": 69,
+    "reference": 877
+   },
+   "all_sources": {
+    "precision": 0.9257849666983825,
+    "recall": 0.8877737226277372,
+    "f1": 0.9063809967396368,
+    "tp": 973,
+    "fp": 78,
+    "reference": 1096
+   },
+   "overall_all_sources_f1": 0.9085116067364588,
+   "page_questions": 8066,
+   "anchor_checks": 174,
+   "schema_questions": 158,
+   "new_calls": 5226,
+   "seconds": 5163.3
+  },
+  "router-off minus frozen": {
+   "value": 0.0015169194865810587,
+   "ci": [
+    -0.002797723418309622,
+    0.00599141167785771
+   ]
+  },
+  "llm_said_by_frozen_route": {
+   "accept": {
+    "asked": 118,
+    "none": 14,
+    "top1": 102,
+    "other": 2,
+    "picks_judged": 58,
+    "picks_right": 57
+   },
+   "llm": {
+    "asked": 3140,
+    "none": 2152,
+    "top1": 745,
+    "other": 243,
+    "picks_judged": 244,
+    "picks_right": 191
+   },
+   "reject": {
+    "asked": 4808,
+    "none": 4616,
+    "top1": 112,
+    "other": 80,
+    "picks_judged": 36,
+    "picks_right": 12
+   }
+  },
+  "test_output": {
+   "frozen_predictions": 1991,
+   "router_off_predictions": 2060,
+   "new": 88,
+   "new_judged": 10,
+   "new_right": 6,
+   "changed": 1,
+   "dropped": 19
+  }
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "task": "anatomy",
+ "mode": "no-llm",
+ "seed": 13,
+ "args": [
+  "--llm-model",
+  "gemma4:26b",
+  "--llm-workers",
+  "4",
+  "--prompt-text",
+  "placeholder",
+  "--string-rules",
+  "generic",
+  "--ignore-rule",
+  "neutral",
+  "--demos",
+  "own",
+  "--embedding-model",
+  "FremyCompany/BioLORD-2023",
+  "--preset",
+  "anatomy",
+  "--seed",
+  "13",
+  "--no-llm",
+  "--out",
+  "/Users/kiran/Documents/workspace_python/kgmatch/results/review_runs/r5/no-llm/anatomy/seed13"
+ ],
+ "git": "0707e42",
+ "started": "2026-12-05 02:33:30 +0530",
+ "finished": "2026-12-05 02:33:32 +0530",
+ "seconds": 2.3,
+ "exit": 0
+}

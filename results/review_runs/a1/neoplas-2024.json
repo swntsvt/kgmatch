@@ -1,0 +1,31 @@
+{
+ "task": "neoplas-2024",
+ "weight": 0.5,
+ "rows": 2663,
+ "reference_target_listed": 2663,
+ "sources_not_loaded": 0,
+ "candidates_not_loaded": 0,
+ "seconds": {
+  "lexical": 42.9,
+  "total": 112.6
+ },
+ "limit": 0,
+ "phase1": {
+  "hits_at_1": 0.9192639879834773,
+  "hits_at_5": 0.9774690199023658,
+  "mrr": 0.9452847424696237,
+  "n": 2663
+ },
+ "phase2": {
+  "hits_at_1": 0.8843409688321442,
+  "hits_at_5": 0.9838527975966954,
+  "mrr": 0.9290894497429807,
+  "n": 2663
+ },
+ "fused": {
+  "hits_at_1": 0.9489297784453624,
+  "hits_at_5": 0.9864814119414195,
+  "mrr": 0.9654974639660476,
+  "n": 2663
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "task": "omim-ordo-2024",
+ "weight": 0.65,
+ "rows": 2605,
+ "reference_target_listed": 2605,
+ "sources_not_loaded": 0,
+ "candidates_not_loaded": 0,
+ "seconds": {
+  "lexical": 21.6,
+  "total": 53.5
+ },
+ "limit": 0,
+ "phase1": {
+  "hits_at_1": 0.8099808061420346,
+  "hits_at_5": 0.9051823416506718,
+  "mrr": 0.8561660311627526,
+  "n": 2605
+ },
+ "phase2": {
+  "hits_at_1": 0.7493282149712092,
+  "hits_at_5": 0.909404990403071,
+  "mrr": 0.8213266300690346,
+  "n": 2605
+ },
+ "fused": {
+  "hits_at_1": 0.8280230326295586,
+  "hits_at_5": 0.9259117082533589,
+  "mrr": 0.8736479869796147,
+  "n": 2605
+ }
+}

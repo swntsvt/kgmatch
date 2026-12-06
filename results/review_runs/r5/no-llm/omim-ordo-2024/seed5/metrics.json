@@ -1,0 +1,298 @@
+{
+  "test": {
+    "ranking": {
+      "phase1": {
+        "recall_at_20": 0.9013487475915222,
+        "hits_at_1": 0.7410404624277457,
+        "mrr": 0.7948070750075074
+      },
+      "phase2": {
+        "recall_at_5": 0.8709055876685935,
+        "hits_at_1": 0.7641618497109827,
+        "mrr": 0.8107658838133157
+      }
+    },
+    "matching": {
+      "phase1_only": {
+        "precision": 0.9382518043303929,
+        "recall": 0.4474187380497132,
+        "f1": 0.6059036768513724,
+        "tp": 1170,
+        "predicted": 1247,
+        "reference": 2615,
+        "accuracy": 0.4508670520231214
+      },
+      "phase1_2": {
+        "precision": 0.8441208198489751,
+        "recall": 0.5984703632887189,
+        "f1": 0.7003803982993958,
+        "tp": 1565,
+        "predicted": 1854,
+        "reference": 2615,
+        "accuracy": 0.603082851637765
+      },
+      "phase1_2_3": {
+        "precision": 0.8441208198489751,
+        "recall": 0.5984703632887189,
+        "f1": 0.7003803982993958,
+        "tp": 1565,
+        "predicted": 1854,
+        "reference": 2615,
+        "accuracy": 0.603082851637765
+      }
+    },
+    "routing": {
+      "anchor": 0,
+      "accept": 78,
+      "llm": 5534,
+      "reject": 1152
+    },
+    "llm_cases": {
+      "routed": 5534,
+      "routed_with_reference": 2429,
+      "phase1_2_right": 4389,
+      "phase1_2_3_right": 4389,
+      "llm_kept_top1": 0,
+      "llm_changed_choice": 0,
+      "llm_said_none": 0
+    },
+    "tiebreak": {
+      "contested_targets": 477,
+      "kept_by_anchor": 0,
+      "judged_by_llm": 0,
+      "llm_kept_most_confident": 0,
+      "llm_picked_another": 0,
+      "llm_said_none": 0,
+      "reference_claimants": 0,
+      "greedy": {
+        "right": 0,
+        "wrong": 0
+      },
+      "tiebreak": {
+        "right": 0,
+        "wrong": 0
+      }
+    }
+  },
+  "all": {
+    "ranking": {
+      "phase1": {
+        "recall_at_20": 0.9010543390105434,
+        "hits_at_1": 0.740470397404704,
+        "mrr": 0.7940509571048369
+      },
+      "phase2": {
+        "recall_at_5": 0.871316572046499,
+        "hits_at_1": 0.7634495809678291,
+        "mrr": 0.8103802315660057
+      }
+    },
+    "matching": {
+      "phase1_only": {
+        "precision": 0.9282891022021457,
+        "recall": 0.4418167159365762,
+        "f1": 0.5986890021849963,
+        "tp": 1644,
+        "predicted": 1771,
+        "reference": 3721,
+        "accuracy": 0.4444444444444444
+      },
+      "phase1_2": {
+        "precision": 0.8418250950570342,
+        "recall": 0.5950013437248052,
+        "f1": 0.697213037316958,
+        "tp": 2214,
+        "predicted": 2630,
+        "reference": 3721,
+        "accuracy": 0.5985401459854015
+      },
+      "phase1_2_3": {
+        "precision": 0.8418250950570342,
+        "recall": 0.5950013437248052,
+        "f1": 0.697213037316958,
+        "tp": 2214,
+        "predicted": 2630,
+        "reference": 3721,
+        "accuracy": 0.5985401459854015
+      }
+    },
+    "routing": {
+      "anchor": 0,
+      "accept": 120,
+      "llm": 7911,
+      "reject": 1611
+    },
+    "llm_cases": {
+      "routed": 7911,
+      "routed_with_reference": 3462,
+      "phase1_2_right": 6251,
+      "phase1_2_3_right": 6251,
+      "llm_kept_top1": 0,
+      "llm_changed_choice": 0,
+      "llm_said_none": 0
+    },
+    "tiebreak": {
+      "contested_targets": 484,
+      "kept_by_anchor": 0,
+      "judged_by_llm": 0,
+      "llm_kept_most_confident": 0,
+      "llm_picked_another": 0,
+      "llm_said_none": 0,
+      "reference_claimants": 0,
+      "greedy": {
+        "right": 0,
+        "wrong": 0
+      },
+      "tiebreak": {
+        "right": 0,
+        "wrong": 0
+      }
+    }
+  },
+  "benchmark": {
+    "protocol": "Bio-ML semi-supervised (training mappings ignored)",
+    "phase1_only": {
+      "all_predictions": {
+        "precision": 0.9020061728395061,
+        "recall": 0.4487523992322457,
+        "f1": 0.5993335042296847,
+        "tp": 1169,
+        "predicted": 1296,
+        "reference": 2605
+      },
+      "reference_sources_only": {
+        "precision": 0.9766081871345029,
+        "recall": 0.4487523992322457,
+        "f1": 0.6149395055234087,
+        "tp": 1169,
+        "predicted": 1197,
+        "reference": 2605
+      }
+    },
+    "phase1_2": {
+      "all_predictions": {
+        "precision": 0.7898989898989899,
+        "recall": 0.6003838771593091,
+        "f1": 0.6822246455834242,
+        "tp": 1564,
+        "predicted": 1980,
+        "reference": 2605
+      },
+      "reference_sources_only": {
+        "precision": 0.9524969549330086,
+        "recall": 0.6003838771593091,
+        "f1": 0.7365198963974571,
+        "tp": 1564,
+        "predicted": 1642,
+        "reference": 2605
+      }
+    },
+    "phase1_2_3": {
+      "all_predictions": {
+        "precision": 0.7898989898989899,
+        "recall": 0.6003838771593091,
+        "f1": 0.6822246455834242,
+        "tp": 1564,
+        "predicted": 1980,
+        "reference": 2605
+      },
+      "reference_sources_only": {
+        "precision": 0.9524969549330086,
+        "recall": 0.6003838771593091,
+        "f1": 0.7365198963974571,
+        "tp": 1564,
+        "predicted": 1642,
+        "reference": 2605
+      }
+    }
+  },
+  "validation": {
+    "sources": 2878,
+    "reference_sources": 1104,
+    "phase1_hits_at_1": 0.7391304347826086,
+    "phase2_hits_at_1": 0.7617753623188406
+  },
+  "demos": [
+    "http://omim.org/entry/615179",
+    "http://omim.org/entry/243440",
+    "http://omim.org/entry/615774"
+  ],
+  "unused_classes": {
+    "source": 6,
+    "target": 437
+  },
+  "thresholds": {
+    "anchors": {
+      "exact label": {
+        "enabled": false,
+        "val_matches": 213,
+        "val_precision": 0.9389671361502347
+      },
+      "label variant": {
+        "enabled": false,
+        "val_matches": 280,
+        "val_precision": 0.9321428571428572
+      },
+      "exact synonym": {
+        "enabled": false,
+        "val_matches": 458,
+        "val_precision": 0.9039301310043668
+      },
+      "synonym variant": {
+        "enabled": false,
+        "val_matches": 519,
+        "val_precision": 0.9132947976878613
+      }
+    },
+    "weight": 0.65,
+    "accept": 0.9900367796421051,
+    "margin": 0.0,
+    "reject": 0.5674354711174965,
+    "phase1_only": 0.9999995827674866,
+    "phase2_only": 0.836057186126709,
+    "one_to_one": true,
+    "val_f1_one_to_one": 0.689691817215728,
+    "val_f1_many": 0.5618257261410787
+  },
+  "timings_seconds": {
+    "load": 12.8,
+    "phase1": 4.8,
+    "phase2": 1.4,
+    "phase3": 0.0,
+    "tiebreak": 0.0
+  },
+  "config": {
+    "preset": "omim-ordo-2024",
+    "source": "/Users/kiran/oaei_track_cache/oaei.webdatacommons.org/bio-ml-equiv-supervised/2024/omim-ordo/source.rdf",
+    "target": "/Users/kiran/oaei_track_cache/oaei.webdatacommons.org/bio-ml-equiv-supervised/2024/omim-ordo/target.rdf",
+    "reference": "/Users/kiran/oaei_track_cache/oaei.webdatacommons.org/bio-ml-equiv-supervised/2024/omim-ordo/reference.rdf",
+    "validation_reference": "/Users/kiran/oaei_track_cache/oaei.webdatacommons.org/bio-ml-equiv-supervised/2024/omim-ordo/input.rdf",
+    "prompt_text": "placeholder",
+    "string_rules": "generic",
+    "ignore_rule": "neutral",
+    "demos": "own",
+    "source_name": "the source ontology",
+    "target_name": "the target ontology",
+    "domain": "None",
+    "qualifiers": "location, side, part, number, subtype",
+    "llm_rules": "()",
+    "tiebreak_rules": "()",
+    "out": "/Users/kiran/Documents/workspace_python/kgmatch/results/review_runs/r5/no-llm/omim-ordo-2024/seed5",
+    "cache_dir": "/Users/kiran/Documents/workspace_python/kgmatch/.cache",
+    "k1": "20",
+    "k2": "5",
+    "embedding_model": "FremyCompany/BioLORD-2023",
+    "llm_model": "gemma4:26b",
+    "ollama_host": "http://localhost:11434",
+    "llm_workers": "4",
+    "no_llm": "True",
+    "no_tiebreak": "False",
+    "val_fraction": "0.2",
+    "seed": "5",
+    "target_precision": "0.99",
+    "anchor_precision": "0.97",
+    "reject_quantile": "0.01",
+    "custom": "False",
+    "biomedical": "False"
+  }
+}

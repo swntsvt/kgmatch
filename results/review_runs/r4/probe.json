@@ -1,0 +1,24 @@
+{
+ "model": "gemma4:31b",
+ "digest": "6316f0629137b426c9d9b853ffc4c8209589f30ee39aebede6285096c0ff47e7",
+ "seconds_per_answer": 14.985242837499827,
+ "questions": {
+  "ncit-doid-2024": {
+   "close_calls": 2894,
+   "test_close_calls": 2022,
+   "frozen_tiebreaks": 85
+  },
+  "anatomy": {
+   "close_calls": 1345,
+   "test_close_calls": 1071,
+   "frozen_tiebreaks": 15
+  }
+ },
+ "full_questions": 4339,
+ "full_hours": 18.061380186642154,
+ "test_only_questions": 3193,
+ "test_only_hours": 13.291077883371376,
+ "limit_hours": 8.0,
+ "decision": "test-only",
+ "time": "2026-12-05 13:30:41 +0530"
+}

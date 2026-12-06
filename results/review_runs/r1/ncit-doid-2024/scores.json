@@ -1,0 +1,290 @@
+{
+ "run": "ncit-doid-2024",
+ "sources": 6835,
+ "one_to_one": true,
+ "checked_against": "phase1_2_3_greedy",
+ "metrics": {
+  "test_f1": {
+   "as reported": {
+    "value": 0.9250906797035168,
+    "ci": [
+     0.9183601925366538,
+     0.9319492411705339
+    ],
+    "tp": 2933,
+    "predicted": 3043,
+    "reference": 3298
+   },
+   "frozen": {
+    "value": 0.9238050165641268,
+    "ci": [
+     0.9169043662499716,
+     0.9304438191796347
+    ],
+    "tp": 2928,
+    "predicted": 3041,
+    "reference": 3298
+   },
+   "router-off": {
+    "value": 0.9243829586542996,
+    "ci": [
+     0.9172455197393274,
+     0.9310900650352235
+    ],
+    "tp": 2940,
+    "predicted": 3063,
+    "reference": 3298
+   },
+   "everything": {
+    "value": 0.9112313076678334,
+    "ci": [
+     0.9035862800055282,
+     0.918291846767413
+    ],
+    "tp": 2864,
+    "predicted": 2988,
+    "reference": 3298
+   },
+   "router-off minus frozen": {
+    "value": 0.0005779420901728116,
+    "ci": [
+     -0.0008765790761457254,
+     0.0021986943742977215
+    ]
+   },
+   "everything minus frozen": {
+    "value": -0.01257370889629339,
+    "ci": [
+     -0.016629986077768787,
+     -0.008956199030885301
+    ]
+   }
+  },
+  "accuracy": {
+   "as reported": {
+    "value": 0.9038520801232666,
+    "ci": [
+     0.8931702821957122,
+     0.9133742253011499
+    ],
+    "tp": 2933,
+    "predicted": 3245,
+    "reference": 3245
+   },
+   "frozen": {
+    "value": 0.9023112480739599,
+    "ci": [
+     0.8911556209245219,
+     0.9116333870966692
+    ],
+    "tp": 2928,
+    "predicted": 3245,
+    "reference": 3245
+   },
+   "router-off": {
+    "value": 0.9060092449922958,
+    "ci": [
+     0.8952511409920636,
+     0.9154027237783791
+    ],
+    "tp": 2940,
+    "predicted": 3245,
+    "reference": 3245
+   },
+   "everything": {
+    "value": 0.8825885978428352,
+    "ci": [
+     0.8707979548100365,
+     0.8936249363874939
+    ],
+    "tp": 2864,
+    "predicted": 3245,
+    "reference": 3245
+   },
+   "router-off minus frozen": {
+    "value": 0.003697996918335944,
+    "ci": [
+     0.0018398982091589328,
+     0.005993063078255464
+    ]
+   },
+   "everything minus frozen": {
+    "value": -0.01972265023112474,
+    "ci": [
+     -0.025776554796792618,
+     -0.014027872834195898
+    ]
+   }
+  },
+  "bench_all": {
+   "as reported": {
+    "value": 0.9206798866855525,
+    "ci": [
+     0.91381639581615,
+     0.9274396640531325
+    ],
+    "tp": 2925,
+    "predicted": 3074,
+    "reference": 3280
+   },
+   "frozen": {
+    "value": 0.9185278389430638,
+    "ci": [
+     0.9111404159064349,
+     0.9251620110045494
+    ],
+    "tp": 2920,
+    "predicted": 3078,
+    "reference": 3280
+   },
+   "router-off": {
+    "value": 0.9188342212472579,
+    "ci": [
+     0.9116901449196293,
+     0.9256526442847879
+    ],
+    "tp": 2932,
+    "predicted": 3102,
+    "reference": 3280
+   },
+   "everything": {
+    "value": 0.9040835707502375,
+    "ci": [
+     0.8959540262923538,
+     0.9114515536609099
+    ],
+    "tp": 2856,
+    "predicted": 3038,
+    "reference": 3280
+   },
+   "router-off minus frozen": {
+    "value": 0.0003063823041941083,
+    "ci": [
+     -0.0012177598540444117,
+     0.001920722565378421
+    ]
+   },
+   "everything minus frozen": {
+    "value": -0.014444268192826293,
+    "ci": [
+     -0.018500394175081224,
+     -0.0106885056755866
+    ]
+   }
+  },
+  "bench_ref": {
+   "as reported": {
+    "value": 0.940816982952718,
+    "ci": [
+     0.9344100033738191,
+     0.9467031160766255
+    ],
+    "tp": 2925,
+    "predicted": 2938,
+    "reference": 3280
+   },
+   "frozen": {
+    "value": 0.9399645903750201,
+    "ci": [
+     0.9333973070872724,
+     0.9460450133507028
+    ],
+    "tp": 2920,
+    "predicted": 2933,
+    "reference": 3280
+   },
+   "router-off": {
+    "value": 0.9415542710340398,
+    "ci": [
+     0.9348384728379753,
+     0.9476693255210228
+    ],
+    "tp": 2932,
+    "predicted": 2948,
+    "reference": 3280
+   },
+   "everything": {
+    "value": 0.9280259951259139,
+    "ci": [
+     0.9206838663663206,
+     0.9348188463770564
+    ],
+    "tp": 2856,
+    "predicted": 2875,
+    "reference": 3280
+   },
+   "router-off minus frozen": {
+    "value": 0.0015896806590196544,
+    "ci": [
+     0.00040635708345427294,
+     0.002969860306167162
+    ]
+   },
+   "everything minus frozen": {
+    "value": -0.011938595249106232,
+    "ci": [
+     -0.01574672324260227,
+     -0.00862747393070406
+    ]
+   }
+  }
+ },
+ "questions": {
+  "frozen": 2894,
+  "router-off": 4001,
+  "everything": 6835
+ },
+ "seconds_per_new_answer": 1.4794722151738138,
+ "r1_run": {
+  "asked": 6835,
+  "cached": 2894,
+  "new": 3941,
+  "llm_seconds": 5830.6,
+  "started": "2026-12-05 00:45:45 +0530",
+  "finished": "2026-12-05 02:22:56 +0530"
+ },
+ "llm_said_by_frozen_route": {
+  "anchor": {
+   "asked": 2834,
+   "none": 96,
+   "top1": 2713,
+   "other": 25,
+   "anchor_target": 2723,
+   "anchor_not_shortlisted": 0
+  },
+  "accept": {
+   "asked": 74,
+   "none": 0,
+   "top1": 74,
+   "other": 0
+  },
+  "llm": {
+   "asked": 2894,
+   "none": 1284,
+   "top1": 1534,
+   "other": 76
+  },
+  "reject": {
+   "asked": 1033,
+   "none": 994,
+   "top1": 24,
+   "other": 15
+  }
+ },
+ "extra_output": {
+  "router-off": {
+   "new_sources": 26,
+   "judgeable": 15,
+   "judgeable_right": 12,
+   "changed": 0,
+   "dropped": 0
+  },
+  "everything": {
+   "new_sources": 44,
+   "judgeable": 19,
+   "judgeable_right": 16,
+   "changed": 12,
+   "dropped": 113
+  }
+ }
+}

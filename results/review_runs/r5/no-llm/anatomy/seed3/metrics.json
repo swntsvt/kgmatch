@@ -1,0 +1,294 @@
+{
+  "test": {
+    "ranking": {
+      "phase1": {
+        "recall_at_20": 0.9785478547854786,
+        "hits_at_1": 0.8572607260726073,
+        "mrr": 0.8966618054335121
+      },
+      "phase2": {
+        "recall_at_5": 0.9785478547854786,
+        "hits_at_1": 0.9463696369636964,
+        "mrr": 0.9599697469746975
+      }
+    },
+    "matching": {
+      "phase1_only": {
+        "precision": 0.9718162839248434,
+        "recall": 0.75814332247557,
+        "f1": 0.8517840805123513,
+        "tp": 931,
+        "predicted": 958,
+        "reference": 1228,
+        "accuracy": 0.7681518151815182
+      },
+      "phase1_2": {
+        "precision": 0.9810246679316889,
+        "recall": 0.8420195439739414,
+        "f1": 0.9062226117440841,
+        "tp": 1034,
+        "predicted": 1054,
+        "reference": 1228,
+        "accuracy": 0.8531353135313532
+      },
+      "phase1_2_3": {
+        "precision": 0.9810246679316889,
+        "recall": 0.8420195439739414,
+        "f1": 0.9062226117440841,
+        "tp": 1034,
+        "predicted": 1054,
+        "reference": 1228,
+        "accuracy": 0.8531353135313532
+      }
+    },
+    "routing": {
+      "anchor": 756,
+      "accept": 0,
+      "llm": 907,
+      "reject": 527
+    },
+    "llm_cases": {
+      "routed": 907,
+      "routed_with_reference": 436,
+      "phase1_2_right": 736,
+      "phase1_2_3_right": 736,
+      "llm_kept_top1": 0,
+      "llm_changed_choice": 0,
+      "llm_said_none": 0
+    },
+    "tiebreak": {
+      "contested_targets": 62,
+      "kept_by_anchor": 52,
+      "judged_by_llm": 0,
+      "llm_kept_most_confident": 0,
+      "llm_picked_another": 0,
+      "llm_said_none": 0,
+      "reference_claimants": 0,
+      "greedy": {
+        "right": 0,
+        "wrong": 0
+      },
+      "tiebreak": {
+        "right": 0,
+        "wrong": 0
+      }
+    }
+  },
+  "all": {
+    "ranking": {
+      "phase1": {
+        "recall_at_20": 0.978623914495658,
+        "hits_at_1": 0.8610554442217769,
+        "mrr": 0.8990803125948804
+      },
+      "phase2": {
+        "recall_at_5": 0.978623914495658,
+        "hits_at_1": 0.9478957915831663,
+        "mrr": 0.9611333778668446
+      }
+    },
+    "matching": {
+      "phase1_only": {
+        "precision": 0.9714765100671141,
+        "recall": 0.7638522427440633,
+        "f1": 0.8552437223042836,
+        "tp": 1158,
+        "predicted": 1192,
+        "reference": 1516,
+        "accuracy": 0.7735470941883767
+      },
+      "phase1_2": {
+        "precision": 0.9815809669992326,
+        "recall": 0.8436675461741425,
+        "f1": 0.9074139765874424,
+        "tp": 1279,
+        "predicted": 1303,
+        "reference": 1516,
+        "accuracy": 0.85437541750167
+      },
+      "phase1_2_3": {
+        "precision": 0.9815809669992326,
+        "recall": 0.8436675461741425,
+        "f1": 0.9074139765874424,
+        "tp": 1279,
+        "predicted": 1303,
+        "reference": 1516,
+        "accuracy": 0.85437541750167
+      }
+    },
+    "routing": {
+      "anchor": 939,
+      "accept": 0,
+      "llm": 1141,
+      "reject": 657
+    },
+    "llm_cases": {
+      "routed": 1141,
+      "routed_with_reference": 533,
+      "phase1_2_right": 933,
+      "phase1_2_3_right": 933,
+      "llm_kept_top1": 0,
+      "llm_changed_choice": 0,
+      "llm_said_none": 0
+    },
+    "tiebreak": {
+      "contested_targets": 67,
+      "kept_by_anchor": 55,
+      "judged_by_llm": 0,
+      "llm_kept_most_confident": 0,
+      "llm_picked_another": 0,
+      "llm_said_none": 0,
+      "reference_claimants": 0,
+      "greedy": {
+        "right": 0,
+        "wrong": 0
+      },
+      "tiebreak": {
+        "right": 0,
+        "wrong": 0
+      }
+    }
+  },
+  "benchmark": {
+    "protocol": "OAEI (whole reference)",
+    "phase1_only": {
+      "all_predictions": {
+        "precision": 0.9714765100671141,
+        "recall": 0.7638522427440633,
+        "f1": 0.8552437223042836,
+        "tp": 1158,
+        "predicted": 1192,
+        "reference": 1516
+      },
+      "reference_sources_only": {
+        "precision": 0.9939914163090129,
+        "recall": 0.7638522427440633,
+        "f1": 0.8638567698619918,
+        "tp": 1158,
+        "predicted": 1165,
+        "reference": 1516
+      }
+    },
+    "phase1_2": {
+      "all_predictions": {
+        "precision": 0.9815809669992326,
+        "recall": 0.8436675461741425,
+        "f1": 0.9074139765874424,
+        "tp": 1279,
+        "predicted": 1303,
+        "reference": 1516
+      },
+      "reference_sources_only": {
+        "precision": 0.9961059190031153,
+        "recall": 0.8436675461741425,
+        "f1": 0.9135714285714286,
+        "tp": 1279,
+        "predicted": 1284,
+        "reference": 1516
+      }
+    },
+    "phase1_2_3": {
+      "all_predictions": {
+        "precision": 0.9815809669992326,
+        "recall": 0.8436675461741425,
+        "f1": 0.9074139765874424,
+        "tp": 1279,
+        "predicted": 1303,
+        "reference": 1516
+      },
+      "reference_sources_only": {
+        "precision": 0.9961059190031153,
+        "recall": 0.8436675461741425,
+        "f1": 0.9135714285714286,
+        "tp": 1279,
+        "predicted": 1284,
+        "reference": 1516
+      }
+    }
+  },
+  "validation": {
+    "sources": 547,
+    "reference_sources": 285,
+    "phase1_hits_at_1": 0.8771929824561403,
+    "phase2_hits_at_1": 0.9543859649122807
+  },
+  "demos": [
+    "http://mouse.owl#MA_0000803",
+    "http://mouse.owl#MA_0001559",
+    "http://mouse.owl#MA_0001125"
+  ],
+  "thresholds": {
+    "anchors": {
+      "exact label": {
+        "enabled": true,
+        "val_matches": 183,
+        "val_precision": 0.994535519125683
+      },
+      "label variant": {
+        "enabled": false,
+        "val_matches": 7,
+        "val_precision": 1.0
+      },
+      "exact synonym": {
+        "enabled": false,
+        "val_matches": 0,
+        "val_precision": 0.0
+      },
+      "synonym variant": {
+        "enabled": false,
+        "val_matches": 7,
+        "val_precision": 1.0
+      }
+    },
+    "weight": 0.15,
+    "accept": 1.01,
+    "margin": 1.0,
+    "reject": 0.7559191741347312,
+    "phase1_only": 0.8973523378372192,
+    "phase2_only": 0.8865363657474518,
+    "one_to_one": true,
+    "val_f1_one_to_one": 0.9124767225325884,
+    "val_f1_many": 0.8860759493670887
+  },
+  "timings_seconds": {
+    "load": 1.0,
+    "phase1": 0.3,
+    "phase2": 0.2,
+    "phase3": 0.0,
+    "tiebreak": 0.0
+  },
+  "config": {
+    "preset": "anatomy",
+    "source": "/Users/kiran/Documents/workspace_python/kgsemembed/data/d2_anatomy/source.rdf",
+    "target": "/Users/kiran/Documents/workspace_python/kgsemembed/data/d2_anatomy/target.rdf",
+    "reference": "/Users/kiran/Documents/workspace_python/kgsemembed/data/d2_anatomy/reference.rdf",
+    "validation_reference": "None",
+    "prompt_text": "placeholder",
+    "string_rules": "generic",
+    "ignore_rule": "neutral",
+    "demos": "own",
+    "source_name": "the source ontology",
+    "target_name": "the target ontology",
+    "domain": "None",
+    "qualifiers": "location, side, part, number, subtype",
+    "llm_rules": "()",
+    "tiebreak_rules": "()",
+    "out": "/Users/kiran/Documents/workspace_python/kgmatch/results/review_runs/r5/no-llm/anatomy/seed3",
+    "cache_dir": "/Users/kiran/Documents/workspace_python/kgmatch/.cache",
+    "k1": "20",
+    "k2": "5",
+    "embedding_model": "FremyCompany/BioLORD-2023",
+    "llm_model": "gemma4:26b",
+    "ollama_host": "http://localhost:11434",
+    "llm_workers": "4",
+    "no_llm": "True",
+    "no_tiebreak": "False",
+    "val_fraction": "0.2",
+    "seed": "3",
+    "target_precision": "0.99",
+    "anchor_precision": "0.97",
+    "reject_quantile": "0.01",
+    "custom": "False",
+    "biomedical": "False"
+  }
+}

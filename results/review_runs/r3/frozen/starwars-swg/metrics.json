@@ -1,0 +1,175 @@
+{
+ "pair": "starwars-swg",
+ "query_wiki": "swg",
+ "target_wiki": "starwars",
+ "llm_model": "gemma4:26b",
+ "limit_llm": 0,
+ "prompt_text": "names",
+ "train_on": "split",
+ "train_pairs": "own validation splits",
+ "demos_from": "own",
+ "wiki_text": {
+  "franchise": null,
+  "source_desc": "the Swg wiki",
+  "target_desc": "the Starwars wiki",
+  "examples": "a work and its adaptation, a person and their family, a vehicle and its model, a place and an event",
+  "qual_example": "\"Mercury (planet)\"",
+  "extra_rules": ""
+ },
+ "routing": {
+  "queries": 9634,
+  "anchors": 1568,
+  "flagged_anchors": 174,
+  "accepted": 118,
+  "llm": 3140,
+  "rejected": 4808,
+  "accept_threshold": 0.9981619266778269,
+  "reject_threshold": 0.008564329796539745,
+  "budget": 0.02,
+  "accept_precision_target": 0.97,
+  "accepted_test_precision": 0.94,
+  "accepted_test_judged": 50,
+  "dense": true,
+  "fusion_weight": 0.2
+ },
+ "instances": {
+  "anchors_only": {
+   "test": {
+    "precision": 0.9273021001615509,
+    "recall": 0.6545039908779932,
+    "f1": 0.767379679144385,
+    "tp": 574,
+    "fp": 45,
+    "reference": 877
+   },
+   "all": {
+    "precision": 0.9327296248382924,
+    "recall": 0.6578467153284672,
+    "f1": 0.7715355805243446,
+    "tp": 721,
+    "fp": 52,
+    "reference": 1096
+   }
+  },
+  "phase1_2": {
+   "test": {
+    "precision": 0.9281437125748503,
+    "recall": 0.7069555302166477,
+    "f1": 0.8025889967637542,
+    "tp": 620,
+    "fp": 48,
+    "reference": 877
+   },
+   "all": {
+    "precision": 0.934052757793765,
+    "recall": 0.7107664233576643,
+    "f1": 0.8072538860103626,
+    "tp": 779,
+    "fp": 55,
+    "reference": 1096
+   }
+  },
+  "phase1_2_3": {
+   "test": {
+    "precision": 0.9199522102747909,
+    "recall": 0.8779931584948689,
+    "f1": 0.8984830805134189,
+    "tp": 770,
+    "fp": 67,
+    "reference": 877
+   },
+   "all": {
+    "precision": 0.9271332694151486,
+    "recall": 0.8822992700729927,
+    "f1": 0.9041608228143992,
+    "tp": 967,
+    "fp": 76,
+    "reference": 1096
+   }
+  }
+ },
+ "schema": {
+  "class": {
+   "sources": 67,
+   "targets": 269,
+   "questions": 55,
+   "reference": 5,
+   "exact_label": {
+    "precision": 1.0,
+    "recall": 0.6,
+    "f1": 0.7499999999999999,
+    "tp": 3,
+    "fp": 0,
+    "reference": 5
+   },
+   "llm": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 5,
+    "fp": 0,
+    "reference": 5
+   }
+  },
+  "property": {
+   "sources": 148,
+   "targets": 700,
+   "questions": 103,
+   "reference": 20,
+   "exact_label": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 20,
+    "fp": 0,
+    "reference": 20
+   },
+   "llm": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 20,
+    "fp": 0,
+    "reference": 20
+   }
+  }
+ },
+ "overall_all_sources": {
+  "precision": 0.9288389513108615,
+  "recall": 0.8849241748438894,
+  "f1": 0.9063499314755596,
+  "tp": 992,
+  "fp": 76,
+  "reference": 1121
+ },
+ "llm": {
+  "page_questions": 3140,
+  "anchor_checks": 174,
+  "schema_questions": 158,
+  "calls": 3472,
+  "new_calls": 0,
+  "unparsed": 0,
+  "said_none": 1815,
+  "picked_top1": 573,
+  "picked_other": 187,
+  "test_reference_questions": 188,
+  "test_reference_right": 152,
+  "test_reference_answer_in_list": 175,
+  "anchor_check_used": false,
+  "anchor_check_val_fixes": 0,
+  "anchor_check_val_breaks": 0,
+  "anchor_check_decided_by": "own validation split",
+  "anchors_proposed": 26,
+  "anchors_repointed": 0,
+  "anchor_fixes_test": 5,
+  "anchor_breaks_test": 0,
+  "seconds": 0.13928062515333295
+ },
+ "demos": [
+  "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Imperial_Spec_Ops_armour",
+  "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Military_Travel_Pack",
+  "http://dbkwik.webdatacommons.org/swg.wikia.com/resource/Commander_Dulios"
+ ],
+ "seconds_prepare": 59.27311633294448,
+ "seconds_match": 0.14838733314536512
+}

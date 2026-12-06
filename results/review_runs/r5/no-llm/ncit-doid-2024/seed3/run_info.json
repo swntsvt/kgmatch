@@ -1,0 +1,33 @@
+{
+ "task": "ncit-doid-2024",
+ "mode": "no-llm",
+ "seed": 3,
+ "args": [
+  "--llm-model",
+  "gemma4:26b",
+  "--llm-workers",
+  "4",
+  "--prompt-text",
+  "placeholder",
+  "--string-rules",
+  "generic",
+  "--ignore-rule",
+  "neutral",
+  "--demos",
+  "own",
+  "--embedding-model",
+  "FremyCompany/BioLORD-2023",
+  "--preset",
+  "ncit-doid-2024",
+  "--seed",
+  "3",
+  "--no-llm",
+  "--out",
+  "/Users/kiran/Documents/workspace_python/kgmatch/results/review_runs/r5/no-llm/ncit-doid-2024/seed3"
+ ],
+ "git": "0707e42",
+ "started": "2026-12-05 02:34:42 +0530",
+ "finished": "2026-12-05 02:35:02 +0530",
+ "seconds": 19.6,
+ "exit": 0
+}

@@ -169,3 +169,70 @@ which is two overnight sessions. The optional Marvel run adds 3.7 h.
 - **A contamination probe of Gemma.**
 - **Seeds on the KG track.**
 - **The cost of a hosted API.**
+
+## Execution notes (added 2026-12-05, before any new answer was read)
+
+- **Scripts:** `r1_all_llm.py` and `score_r1.py` (R1), `r2_curve.py` (R2), `r3_kg_all_llm.py` (R3),
+  `r4_second_llm.py` (R4), `r5_seeds.py` (R5), `a1_local_ranking.py` (A1). None changes
+  `kgmatch/`; each calls the package's own functions.
+- **Queue:** tmux `kgontopaper`, each step under `caffeinate` and started when the previous one
+  logs its exit: R1 → R3 → R5(a) → R5(b) → R4 → A1. R2 and the R1 scores take minutes without
+  the LLM and run after R1.
+- **Checks passed before the runs:**
+  - R1: routes and solved examples equal the frozen runs'; every frozen close call is a cache hit.
+  - R3: the frozen variant, replayed through `kgtrack.match_pair`, reproduces both pairs'
+    `metrics.json`, `predictions.csv` and `alignment.rdf` exactly, with every answer from the
+    cache.
+  - R4: routes and solved examples equal the frozen runs'.
+  - R5: seed 13 without the LLM reproduces Anatomy's frozen routes (0 of 2,737 differ).
+- **R3, variant (c) not run:** the KG pair scorer ranks candidates only for pages without an
+  anchor (`kg_pairs.prepare_pair` builds pair features for open pages only). Anchored pages have
+  no top-5 list to ask about, and making one would change the package. R3 runs (a) and (b)
+  only; (b) asks about 1,808 (SWTOR) and 8,066 (SWG) pages, 6,845 of the questions new.
+  Decided 2026-12-05: (c) is dropped, not approximated (a one-candidate check of each anchor
+  would be a different question from the planned one). The ontology R1 (c) answers "what if
+  anchors are asked too"; on Anatomy it lost 0.029 test F1.
+- **R1, variant (c):** on the ontology tasks an anchored class is asked with its Phase 2
+  shortlist, which may not contain the anchor's target; the scores report how often.
+- **R2:** close calls take R1's answers, which were asked with the frozen solved examples; a
+  real run with other settings could draw other examples. The fusion weight does not depend on
+  either setting, so the shortlists stay the frozen ones (checked).
+- **R4:** the full run if the probe puts both tasks under 8 h (4,339 questions, close calls plus
+  the frozen runs' tiebreak counts); otherwise test-split close calls only (3,193), the rest
+  keeping gemma4:26b's answers. Tiebreaks are asked of gemma4:31b, and greedy 1:1 is also
+  reported.
+- **R5:** on Bio-ML the validation sources are the training reference's, so the seed only moves
+  unmatched classes between validation and test and redraws the solved examples; the benchmark
+  scores therefore vary only through tuning and the LLM. On Anatomy the seed redraws the whole
+  split.
+- **A1:** the lexical score is Phase 1's (TF-IDF fitted on every target class); every reference
+  target is among Bio-ML's listed candidates in a 20-row check.
+- **Ollama failure (2026-12-05, 02:23):** R3, R5(b) and R4 stopped on HTTP 500 at their first
+  question. Homebrew had upgraded Ollama from 0.40.16 to 0.40.19 on 30 Nov while the server
+  started on 29 Nov kept running; R1 worked because gemma4:26b was already loaded, and the first
+  reload (the KG client asks with a different context size) failed. A fresh 0.40.19 server cannot
+  load gemma4:26b or gemma4:31b either: its loader rejects the vision weights stored in the model
+  file. Every frozen run and R1 used 0.40.16 (run_info, server log). No answer was written to any
+  cache by the failed runs. R1, R2, R5(a) and A1 are complete; R3, R5(b) and R4 wait for 0.40.16.
+- **Ollama 0.40.16 restored (2026-12-05, 08:12, with the user's OK):** Homebrew's own 0.40.16
+  bottle (ghcr.io/homebrew/core, arm64_golden_gate, 22,310,861 bytes, sha256 1d34b7e0…8619,
+  checked) unpacked in `~/ollama-0.40.16`, outside Homebrew, which stays at 0.40.19. Its binaries
+  link only system libraries. The server runs from there (tmux `kgontopaper:ollama`, same
+  settings: 4 parallel, keep-alive forever; log `ollama_serve_0.40.16.log`).
+  `engine_check.py` re-asked a seeded sample of frozen questions with the cache off: Anatomy
+  99/100 and NCIt->DOID 98/100 close calls got the same choice (62 and 50 identical texts; the
+  reasons are reworded); the KG pages (50 SWTOR, 50 SWG, choice only) were 100/100 identical. A
+  first KG attempt left out `client.check()`, so the requests lacked think=false (3 empty
+  answers, 91/100 same); it is kept in the JSON, marked invalid. Answers at temperature 0 are not word-for-word repeatable with 4
+  parallel requests, so every result keeps using the cached answers and only new questions are
+  asked. `requeue_0.40.16.sh` reruns R3 -> R5(b) -> R4 (from 08:46), checking the server
+  version before each step; the failed logs are kept as `*.failed-ollama-0.40.19.log`.
+- **Queue finished (2026-12-05, 23:18).** R3, R5(b) and R4 all exited 0 on 0.40.16. R4's probe
+  timed gemma4:31b at 15.0 s per answer, so the full run (4,339 questions) would take 18 h; under
+  the 8 h rule it asked only the test-split close calls (NCIt->DOID 2,022, Anatomy 1,071), the
+  rest keeping gemma4:26b's answers, and settled 1:1 conflicts with gemma4:31b (82 and 20
+  tiebreaks). The real rate was 9.5 and 9.2 s per answer (gemma4:26b: 1.5 s). Before Anatomy's
+  questions the process sat idle for 95 min (18:57-20:31, almost no CPU, no system sleep logged;
+  it resumed 14 s after the display came on; cause unknown). `llm_seconds` starts after setup,
+  so the timing excludes it. `score_r5.py` now uses the frozen run as seed 13 when a mode has no
+  seed-13 rerun (R5(b)); the R5(a) scores are unchanged.
