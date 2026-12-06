@@ -1,0 +1,256 @@
+{
+  "rule": "LLM on iff validation F1 of the full pipeline >= max(Phase 1 alone, Phase 1+2); no margin",
+  "tasks": {
+    "anatomy": {
+      "validation_f1": {
+        "phase1_only": 0.8149532710280374,
+        "phase1_2": 0.8996539792387543,
+        "phase1_2_3": 0.9075342465753424
+      },
+      "validation_counts": {
+        "phase1_only": {
+          "tp": 218,
+          "predicted": 223,
+          "reference": 312,
+          "f1": 0.8149532710280374
+        },
+        "phase1_2": {
+          "tp": 260,
+          "predicted": 266,
+          "reference": 312,
+          "f1": 0.8996539792387543
+        },
+        "phase1_2_3": {
+          "tp": 265,
+          "predicted": 272,
+          "reference": 312,
+          "f1": 0.9075342465753424
+        }
+      },
+      "validation_reference_sources": 303,
+      "no_llm_matcher": "phase1_2",
+      "llm_on": true,
+      "chosen": "phase1_2_3",
+      "test_f1": {
+        "frozen": 0.9369290996085254,
+        "checked": 0.9369290996085254
+      },
+      "benchmark_protocol": "OAEI (whole reference)"
+    },
+    "ncit-doid-2024": {
+      "validation_f1": {
+        "phase1_only": 0.900459418070444,
+        "phase1_2": 0.9164785553047404,
+        "phase1_2_3": 0.9394277220364177
+      },
+      "validation_counts": {
+        "phase1_only": {
+          "tp": 1176,
+          "predicted": 1224,
+          "reference": 1388,
+          "f1": 0.900459418070444
+        },
+        "phase1_2": {
+          "tp": 1218,
+          "predicted": 1270,
+          "reference": 1388,
+          "f1": 0.9164785553047404
+        },
+        "phase1_2_3": {
+          "tp": 1264,
+          "predicted": 1303,
+          "reference": 1388,
+          "f1": 0.9394277220364177
+        }
+      },
+      "validation_reference_sources": 1385,
+      "no_llm_matcher": "phase1_2",
+      "llm_on": true,
+      "chosen": "phase1_2_3",
+      "test_f1": {
+        "frozen": 0.9250906797035168,
+        "checked": 0.9250906797035168
+      },
+      "benchmark_protocol": "Bio-ML semi-supervised (training mappings ignored)",
+      "benchmark_f1": {
+        "frozen": 0.9206798866855525,
+        "checked": 0.9206798866855525,
+        "phase1_only": 0.8825989064007719,
+        "phase1_2": 0.8965626485030889,
+        "phase1_2_3": 0.9206798866855525
+      }
+    },
+    "neoplas-2024": {
+      "validation_f1": {
+        "phase1_only": 0.8549060542797495,
+        "phase1_2": 0.8391462779802187,
+        "phase1_2_3": 0.8088033012379643
+      },
+      "validation_counts": {
+        "phase1_only": {
+          "tp": 819,
+          "predicted": 931,
+          "reference": 985,
+          "f1": 0.8549060542797495
+        },
+        "phase1_2": {
+          "tp": 806,
+          "predicted": 936,
+          "reference": 985,
+          "f1": 0.8391462779802187
+        },
+        "phase1_2_3": {
+          "tp": 882,
+          "predicted": 1196,
+          "reference": 985,
+          "f1": 0.8088033012379643
+        }
+      },
+      "validation_reference_sources": 962,
+      "no_llm_matcher": "phase1_only",
+      "llm_on": false,
+      "chosen": "phase1_only",
+      "test_f1": {
+        "frozen": 0.7693891557995881,
+        "checked": 0.8026038675090944
+      },
+      "benchmark_protocol": "Bio-ML semi-supervised (training mappings ignored)",
+      "benchmark_f1": {
+        "frozen": 0.7381193124368048,
+        "checked": 0.7954678648173472,
+        "phase1_only": 0.7954678648173472,
+        "phase1_2": 0.7690513219284605,
+        "phase1_2_3": 0.7381193124368048
+      }
+    },
+    "omim-ordo-2024": {
+      "validation_f1": {
+        "phase1_only": 0.583743842364532,
+        "phase1_2": 0.6922666666666667,
+        "phase1_2_3": 0.7815384615384615
+      },
+      "validation_counts": {
+        "phase1_only": {
+          "tp": 474,
+          "predicted": 518,
+          "reference": 1106,
+          "f1": 0.583743842364532
+        },
+        "phase1_2": {
+          "tp": 649,
+          "predicted": 769,
+          "reference": 1106,
+          "f1": 0.6922666666666667
+        },
+        "phase1_2_3": {
+          "tp": 762,
+          "predicted": 844,
+          "reference": 1106,
+          "f1": 0.7815384615384615
+        }
+      },
+      "validation_reference_sources": 1104,
+      "no_llm_matcher": "phase1_2",
+      "llm_on": true,
+      "chosen": "phase1_2_3",
+      "test_f1": {
+        "frozen": 0.7798024149286499,
+        "checked": 0.7798024149286499
+      },
+      "benchmark_protocol": "Bio-ML semi-supervised (training mappings ignored)",
+      "benchmark_f1": {
+        "frozen": 0.7674016428880243,
+        "checked": 0.7674016428880243,
+        "phase1_only": 0.5993335042296847,
+        "phase1_2": 0.6822246455834242,
+        "phase1_2_3": 0.7674016428880243
+      }
+    },
+    "pharm-2024": {
+      "validation_f1": {
+        "phase1_only": 0.7782546494992847,
+        "phase1_2": 0.8303148509334076,
+        "phase1_2_3": 0.7629768605378362
+      },
+      "validation_counts": {
+        "phase1_only": {
+          "tp": 1088,
+          "predicted": 1118,
+          "reference": 1678,
+          "f1": 0.7782546494992847
+        },
+        "phase1_2": {
+          "tp": 1490,
+          "predicted": 1911,
+          "reference": 1678,
+          "f1": 0.8303148509334076
+        },
+        "phase1_2_3": {
+          "tp": 1220,
+          "predicted": 1520,
+          "reference": 1678,
+          "f1": 0.7629768605378362
+        }
+      },
+      "validation_reference_sources": 1663,
+      "no_llm_matcher": "phase1_2",
+      "llm_on": false,
+      "chosen": "phase1_2",
+      "test_f1": {
+        "frozen": 0.7372936435720785,
+        "checked": 0.8046955921279779
+      },
+      "benchmark_protocol": "Bio-ML semi-supervised (training mappings ignored)",
+      "benchmark_f1": {
+        "frozen": 0.7105429692443994,
+        "checked": 0.7690431311675352,
+        "phase1_only": 0.7479166666666668,
+        "phase1_2": 0.7690431311675352,
+        "phase1_2_3": 0.7105429692443994
+      }
+    },
+    "body-2024": {
+      "validation_f1": {
+        "phase1_only": 0.8834921610820781,
+        "phase1_2": 0.8815749000307598,
+        "phase1_2_3": 0.6249755716239984
+      },
+      "validation_counts": {
+        "phase1_only": {
+          "tp": 1437,
+          "predicted": 1464,
+          "reference": 1789,
+          "f1": 0.8834921610820781
+        },
+        "phase1_2": {
+          "tp": 1433,
+          "predicted": 1462,
+          "reference": 1789,
+          "f1": 0.8815749000307598
+        },
+        "phase1_2_3": {
+          "tp": 1599,
+          "predicted": 3328,
+          "reference": 1789,
+          "f1": 0.6249755716239984
+        }
+      },
+      "validation_reference_sources": 1708,
+      "no_llm_matcher": "phase1_only",
+      "llm_on": false,
+      "chosen": "phase1_only",
+      "test_f1": {
+        "frozen": 0.599461065432184,
+        "checked": 0.8318081413695172
+      },
+      "benchmark_protocol": "Bio-ML semi-supervised (training mappings ignored)",
+      "benchmark_f1": {
+        "frozen": 0.5331373426215889,
+        "checked": 0.845709204090707,
+        "phase1_only": 0.845709204090707,
+        "phase1_2": 0.8434056761268781,
+        "phase1_2_3": 0.5331373426215889
+      }
+    }
+  }
+}

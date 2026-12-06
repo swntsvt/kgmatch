@@ -236,3 +236,21 @@ which is two overnight sessions. The optional Marvel run adds 3.7 h.
   it resumed 14 s after the display came on; cause unknown). `llm_seconds` starts after setup,
   so the timing excludes it. `score_r5.py` now uses the frozen run as seed 13 when a mode has no
   seed-13 rerun (R5(b)); the R5(a) scores are unchanged.
+- **A2 added (2026-12-06, written before any number below was computed; no new LLM answers).**
+  Question (critical review, item 5): would a per-task check on validation, of the kind that
+  already decides 1:1, have switched the LLM off on the Bio-ML tasks where it lowers the
+  benchmark score? Data: the frozen Bio-ML 2024 runs (NCIt->DOID, neoplasms, OMIM->ORDO, pharm,
+  body) and Anatomy. Validation counts are each run's `all` counts minus its `test` counts in
+  metrics.json (tp, predicted and reference add up, as val and test partition the sources;
+  checked against `validation.reference_sources`). Rule, fixed now: the no-LLM matcher is
+  whichever of Phase 1 alone and Phase 1+2 has the higher validation F1; the LLM stays on if the
+  full pipeline's validation F1 is at least that, else it is switched off and the task reports
+  that no-LLM matcher. No margin, as the 1:1 rule has none. Report for every task, whatever it
+  shows: the three validation F1, the decision, and the test-split F1 and benchmark F1 the
+  decision gives against the frozen run's. Caveats to report with it: (1) the Bio-ML validation
+  split's unmatched classes are those with no mapping in either reference
+  (`split_by_reference`), so validation F1, which counts their predictions as errors, uses the
+  reference's coverage and inherits the benchmark's treatment of unmapped classes; (2) the
+  no-LLM matchers' thresholds and the router were tuned on the same validation split, which
+  favours them there; (3) the three solved examples are validation close calls. The KG track is
+  not included. Script: `a2_llm_check.py`, output `a2/scores.json`.
