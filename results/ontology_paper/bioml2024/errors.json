@@ -1,0 +1,352 @@
+{
+ "ncit-doid": {
+  "test": {
+   "tp": 2933,
+   "predicted": 3043,
+   "reference": 3298,
+   "f1": 0.9250906797035168
+  },
+  "causes": {
+   "anchor_wrong": {
+    "fn": 3,
+    "fp": 3,
+    "gain": 0.0009462229932187816
+   },
+   "accept_wrong": {
+    "fn": 0,
+    "fp": 0,
+    "gain": 0.0
+   },
+   "no_candidate": {
+    "fn": 23,
+    "fp": 0,
+    "gain": 0.003884807411505209
+   },
+   "rejected": {
+    "fn": 37,
+    "fp": 0,
+    "gain": 0.006235754915486003
+   },
+   "llm_shortlist": {
+    "fn": 27,
+    "fp": 1,
+    "gain": 0.004703571906346515
+   },
+   "llm_none": {
+    "fn": 171,
+    "fp": 0,
+    "gain": 0.02822627361343666
+   },
+   "llm_other": {
+    "fn": 15,
+    "fp": 9,
+    "gain": 0.003852127922133186
+   },
+   "one_to_one": {
+    "fn": 36,
+    "fp": 0,
+    "gain": 0.006068172421306861
+   },
+   "several_targets": {
+    "fn": 53,
+    "fp": 0,
+    "gain": 0.00890994588297056
+   },
+   "outside_anchor": {
+    "fn": 0,
+    "fp": 34,
+    "gain": 0.004987011750423265
+   },
+   "outside_accept": {
+    "fn": 0,
+    "fp": 2,
+    "gain": 0.00029187274955144726
+   },
+   "outside_llm": {
+    "fn": 0,
+    "fp": 61,
+    "gain": 0.008985753417502296
+   }
+  }
+ },
+ "neoplas": {
+  "test": {
+   "tp": 2242,
+   "predicted": 3009,
+   "reference": 2819,
+   "f1": 0.7693891557995881
+  },
+  "causes": {
+   "anchor_wrong": {
+    "fn": 0,
+    "fp": 0,
+    "gain": 0.0
+   },
+   "accept_wrong": {
+    "fn": 1,
+    "fp": 1,
+    "gain": 0.0003431708991078475
+   },
+   "no_candidate": {
+    "fn": 13,
+    "fp": 0,
+    "gain": 0.002738904464065328
+   },
+   "rejected": {
+    "fn": 28,
+    "fp": 0,
+    "gain": 0.005884068244127683
+   },
+   "llm_shortlist": {
+    "fn": 29,
+    "fp": 14,
+    "gain": 0.007951251525416203
+   },
+   "llm_none": {
+    "fn": 133,
+    "fp": 0,
+    "gain": 0.027457010950957095
+   },
+   "llm_other": {
+    "fn": 42,
+    "fp": 42,
+    "gain": 0.01441317776252582
+   },
+   "one_to_one": {
+    "fn": 0,
+    "fp": 0,
+    "gain": 0.0
+   },
+   "several_targets": {
+    "fn": 331,
+    "fp": 0,
+    "gain": 0.0661360918055427
+   },
+   "outside_anchor": {
+    "fn": 0,
+    "fp": 0,
+    "gain": 0.0
+   },
+   "outside_accept": {
+    "fn": 0,
+    "fp": 2,
+    "gain": 0.00026412260755237504
+   },
+   "outside_llm": {
+    "fn": 0,
+    "fp": 708,
+    "gain": 0.10639209420041196
+   }
+  }
+ },
+ "omim-ordo": {
+  "test": {
+   "tp": 1776,
+   "predicted": 1940,
+   "reference": 2615,
+   "f1": 0.7798024149286499
+  },
+  "causes": {
+   "anchor_wrong": {
+    "fn": 0,
+    "fp": 0,
+    "gain": 0.0
+   },
+   "accept_wrong": {
+    "fn": 0,
+    "fp": 0,
+    "gain": 0.0
+   },
+   "no_candidate": {
+    "fn": 57,
+    "fp": 0,
+    "gain": 0.015080499208383946
+   },
+   "rejected": {
+    "fn": 35,
+    "fp": 0,
+    "gain": 0.009304338883986185
+   },
+   "llm_shortlist": {
+    "fn": 274,
+    "fp": 15,
+    "gain": 0.07188017751007048
+   },
+   "llm_none": {
+    "fn": 385,
+    "fp": 0,
+    "gain": 0.09509637049645148
+   },
+   "llm_other": {
+    "fn": 43,
+    "fp": 31,
+    "gain": 0.01678177600631825
+   },
+   "one_to_one": {
+    "fn": 25,
+    "fp": 0,
+    "gain": 0.006660467167420081
+   },
+   "several_targets": {
+    "fn": 20,
+    "fp": 0,
+    "gain": 0.005334197093207926
+   },
+   "outside_anchor": {
+    "fn": 0,
+    "fp": 0,
+    "gain": 0.0
+   },
+   "outside_accept": {
+    "fn": 0,
+    "fp": 1,
+    "gain": 0.00017123461021706365
+   },
+   "outside_llm": {
+    "fn": 0,
+    "fp": 117,
+    "gain": 0.02055810782934908
+   }
+  }
+ },
+ "pharm": {
+  "test": {
+   "tp": 2836,
+   "predicted": 3568,
+   "reference": 4125,
+   "f1": 0.7372936435720785
+  },
+  "causes": {
+   "anchor_wrong": {
+    "fn": 2,
+    "fp": 2,
+    "gain": 0.0005199532042116095
+   },
+   "accept_wrong": {
+    "fn": 0,
+    "fp": 0,
+    "gain": 0.0
+   },
+   "no_candidate": {
+    "fn": 13,
+    "fp": 0,
+    "gain": 0.0021301820183706743
+   },
+   "rejected": {
+    "fn": 44,
+    "fp": 0,
+    "gain": 0.0071809589870530655
+   },
+   "llm_shortlist": {
+    "fn": 17,
+    "fp": 0,
+    "gain": 0.0027841774395946928
+   },
+   "llm_none": {
+    "fn": 1072,
+    "fp": 0,
+    "gain": 0.15443482191565683
+   },
+   "llm_other": {
+    "fn": 5,
+    "fp": 5,
+    "gain": 0.0012998830105291903
+   },
+   "one_to_one": {
+    "fn": 0,
+    "fp": 0,
+    "gain": 0.0
+   },
+   "several_targets": {
+    "fn": 136,
+    "fp": 0,
+    "gain": 0.021934865816093718
+   },
+   "outside_anchor": {
+    "fn": 0,
+    "fp": 21,
+    "gain": 0.0020181395353250364
+   },
+   "outside_accept": {
+    "fn": 0,
+    "fp": 0,
+    "gain": 0.0
+   },
+   "outside_llm": {
+    "fn": 0,
+    "fp": 704,
+    "gain": 0.07426738089494112
+   }
+  }
+ },
+ "body": {
+  "test": {
+   "tp": 4338,
+   "predicted": 9006,
+   "reference": 5467,
+   "f1": 0.599461065432184
+  },
+  "causes": {
+   "anchor_wrong": {
+    "fn": 15,
+    "fp": 15,
+    "gain": 0.002072825260830524
+   },
+   "accept_wrong": {
+    "fn": 0,
+    "fp": 0,
+    "gain": 0.0
+   },
+   "no_candidate": {
+    "fn": 24,
+    "fp": 0,
+    "gain": 0.0023186131219996575
+   },
+   "rejected": {
+    "fn": 45,
+    "fp": 0,
+    "gain": 0.004341111176164314
+   },
+   "llm_shortlist": {
+    "fn": 74,
+    "fp": 9,
+    "gain": 0.007500002114933846
+   },
+   "llm_none": {
+    "fn": 86,
+    "fp": 0,
+    "gain": 0.008272982235925097
+   },
+   "llm_other": {
+    "fn": 22,
+    "fp": 22,
+    "gain": 0.00304014371588468
+   },
+   "one_to_one": {
+    "fn": 0,
+    "fp": 0,
+    "gain": 0.0
+   },
+   "several_targets": {
+    "fn": 863,
+    "fp": 0,
+    "gain": 0.07881227833411752
+   },
+   "outside_anchor": {
+    "fn": 0,
+    "fp": 56,
+    "gain": 0.0023284885665674215
+   },
+   "outside_accept": {
+    "fn": 0,
+    "fp": 0,
+    "gain": 0.0
+   },
+   "outside_llm": {
+    "fn": 0,
+    "fp": 4566,
+    "gain": 0.27628335770297296
+   }
+  }
+ }
+}
