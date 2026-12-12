@@ -8,6 +8,14 @@ authors:
     orcid: "https://orcid.org/0009-0002-2873-229X"
 version: jiis-paper-v1
 date-released: "2026-12-12"
+doi: 10.5281/zenodo.25123127
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25123127
+    description: "This release (jiis-paper-v1): code and data archives"
+  - type: doi
+    value: 10.5281/zenodo.25123126
+    description: "All versions (Zenodo concept DOI)"
 license: MIT
 repository-code: "https://github.com/swntsvt/kgmatch"
 abstract: >-

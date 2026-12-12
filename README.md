@@ -1,5 +1,7 @@
 # kgmatch: a three-phase knowledge graph matcher
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25123127.svg)](https://doi.org/10.5281/zenodo.25123127)
+
 An end-to-end ontology/KG matcher that chains the two earlier phases of this
 study and adds an LLM as the final judge:
 
@@ -1018,7 +1020,8 @@ under `results/ontology_paper/` and `results/kgtrack_generic/`. The release tag 
 marks the code and results it cites; the earlier tags `kgtrack-paper-v1`, `ontology-paper-v1`,
 `ontology-paper-v1-bioml2024-r2` and `ontology-paper-v1-bioml-more` are the code the runs used
 (Online Resource 3). Git tracks every metric, report and analysis output; the larger run outputs
-and the caches are in two data archives (`paper/release/archive_README.md`).
+and the caches are in two data archives (`paper/release/archive_README.md`), archived with the
+code on Zenodo as `10.5281/zenodo.25123127` (https://doi.org/10.5281/zenodo.25123127).
 
 1. Check out `jiis-paper-v1` and install as under "Install and run".
 2. Download the datasets into `$KGMATCH_DATA_ROOT` (default `~/oaei_track_cache`), as listed in
@@ -1051,8 +1054,20 @@ git diff --exit-code paper/generated
 
 ## Licence and data
 
-The code is under the MIT licence (`LICENSE`); cite it with `CITATION.cff`. The datasets keep
+The code is under the MIT licence (`LICENSE`); cite it with `CITATION.cff` or the entry below. The datasets keep
 their own terms: Bio-ML is distributed under CC BY 4.0, and the KG track's pages come from Fandom
 wikis through DBkWik. Tracked files and the data archives quote dataset text (class labels and
 synonyms in predictions, LLM reasons, error samples and the hand-check workbook; wiki titles and
 abstracts in the KG material), which stays under its source's terms.
+
+```bibtex
+@software{sawant_kgmatch_2026,
+  author    = {Sawant, Savita Kiran},
+  title     = {kgmatch: Spending the LLM Only Where It Matters in Ontology and Knowledge Graph Matching},
+  year      = {2026},
+  version   = {jiis-paper-v1},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25123127},
+  url       = {https://doi.org/10.5281/zenodo.25123127}
+}
+```
