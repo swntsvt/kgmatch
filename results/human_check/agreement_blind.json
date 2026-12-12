@@ -1,0 +1,180 @@
+{
+ "workbook": "human_check_filled.xlsx",
+ "missing": [],
+ "overall": {
+  "judged": 240,
+  "of": 240,
+  "agree": 153,
+  "share": 0.637,
+  "pooled_kappa": 0.62
+ },
+ "per_sheet": {
+  "B1 Neoplasms unmapped": {
+   "sample": "outside_neoplas",
+   "judged": 30,
+   "agree": 27,
+   "share": 0.9,
+   "kappa": 0.81,
+   "pairs (assistant, reader)": {
+    "equivalent | equivalent": 18,
+    "target broader | equivalent": 1,
+    "target broader | target broader": 6,
+    "target narrower | equivalent": 1,
+    "target narrower | target narrower": 2,
+    "unclear | equivalent": 1,
+    "wrong | wrong": 1
+   }
+  },
+  "B2 NCIt unmapped": {
+   "sample": "outside_ncit",
+   "judged": 30,
+   "agree": 23,
+   "share": 0.767,
+   "kappa": 0.418,
+   "pairs (assistant, reader)": {
+    "equivalent | equivalent": 20,
+    "equivalent | target broader": 1,
+    "equivalent | unclear": 3,
+    "target broader | equivalent": 1,
+    "target broader | target broader": 1,
+    "target narrower | target narrower": 1,
+    "target narrower | unclear": 1,
+    "unclear | equivalent": 1,
+    "wrong | wrong": 1
+   }
+  },
+  "B3 Bio-ML LLM none": {
+   "sample": "none",
+   "judged": 30,
+   "agree": 13,
+   "share": 0.433,
+   "kappa": 0.149,
+   "pairs (assistant, reader)": {
+    "LLM too strict | LLM too strict": 8,
+    "LLM too strict | both defensible": 11,
+    "LLM too strict | reference doubtful": 2,
+    "both defensible | LLM too strict": 1,
+    "both defensible | both defensible": 3,
+    "both defensible | reference doubtful": 3,
+    "reference doubtful | reference doubtful": 2
+   }
+  },
+  "B4 Bio-ML wrong target": {
+   "sample": "wrong",
+   "judged": 30,
+   "agree": 9,
+   "share": 0.3,
+   "kappa": -0.045,
+   "pairs (assistant, reader)": {
+    "both defensible | both defensible": 3,
+    "both defensible | kgmatch wrong": 2,
+    "both defensible | reference doubtful": 5,
+    "kgmatch wrong | both defensible": 6,
+    "kgmatch wrong | kgmatch wrong": 3,
+    "reference doubtful | both defensible": 2,
+    "reference doubtful | kgmatch wrong": 6,
+    "reference doubtful | reference doubtful": 3
+   }
+  },
+  "K1 KG unjudged": {
+   "sample": "unjudged",
+   "judged": 30,
+   "agree": 26,
+   "share": 0.867,
+   "kappa": 0.774,
+   "pairs (assistant, reader)": {
+    "correct | correct": 15,
+    "correct | plausible": 2,
+    "plausible | correct": 1,
+    "plausible | plausible": 3,
+    "plausible | wrong": 1,
+    "wrong | wrong": 8
+   }
+  },
+  "K2 KG anchors": {
+   "sample": "anchor",
+   "judged": 30,
+   "agree": 26,
+   "share": 0.867,
+   "kappa": 0.805,
+   "pairs (assistant, reader)": {
+    "both defensible | both defensible": 1,
+    "both defensible | duplicate page": 1,
+    "both disambiguation | both disambiguation": 4,
+    "kgmatch wrong | kgmatch wrong": 15,
+    "kgmatch wrong | reference convention": 1,
+    "reference convention | reference convention": 2,
+    "reference doubtful | both defensible": 1,
+    "reference doubtful | reference convention": 1,
+    "reference doubtful | reference doubtful": 3,
+    "unclear | unclear": 1
+   }
+  },
+  "K3 KG LLM": {
+   "sample": "llm",
+   "judged": 30,
+   "agree": 9,
+   "share": 0.3,
+   "kappa": 0.146,
+   "pairs (assistant, reader)": {
+    "both defensible | both defensible": 2,
+    "both defensible | reference doubtful": 1,
+    "kgmatch wrong | reference convention": 11,
+    "kgmatch wrong | reference doubtful": 3,
+    "kgmatch wrong | unclear": 1,
+    "reference convention | reference convention": 1,
+    "reference convention | reference doubtful": 4,
+    "reference convention | unclear": 1,
+    "reference doubtful | reference doubtful": 6
+   }
+  },
+  "K4 KG outside": {
+   "sample": "outside",
+   "judged": 30,
+   "agree": 20,
+   "share": 0.667,
+   "kappa": 0.47,
+   "pairs (assistant, reader)": {
+    "both defensible | reference doubtful": 1,
+    "duplicate page | both defensible": 1,
+    "duplicate page | duplicate page": 4,
+    "duplicate page | reference doubtful": 2,
+    "kgmatch wrong | both defensible": 2,
+    "kgmatch wrong | duplicate page": 1,
+    "kgmatch wrong | kgmatch wrong": 14,
+    "kgmatch wrong | reference doubtful": 3,
+    "reference doubtful | reference doubtful": 2
+   }
+  }
+ },
+ "settled": 0,
+ "figures": {
+  "assistant": {
+   "NeoSampleEquivalent (of 30)": 18,
+   "NcitOutsideEquivalent (of 30)": 24,
+   "OntoNoneTooStrict (of 30)": 21,
+   "OntoWrongKgmatch (of 30)": 9,
+   "OntoWrongRefDoubtful (of 30)": 11,
+   "KgUnjudgedStrict": 0.57,
+   "KgUnjudgedLenient": 0.73
+  },
+  "reader": {
+   "NeoSampleEquivalent (of 30)": 21,
+   "NcitOutsideEquivalent (of 30)": 22,
+   "OntoNoneTooStrict (of 30)": 9,
+   "OntoWrongKgmatch (of 30)": 11,
+   "OntoWrongRefDoubtful (of 30)": 8,
+   "KgUnjudgedStrict": 0.53,
+   "KgUnjudgedLenient": 0.7
+  },
+  "final": {
+   "NeoSampleEquivalent (of 30)": 21,
+   "NcitOutsideEquivalent (of 30)": 22,
+   "OntoNoneTooStrict (of 30)": 9,
+   "OntoWrongKgmatch (of 30)": 11,
+   "OntoWrongRefDoubtful (of 30)": 8,
+   "KgUnjudgedStrict": 0.53,
+   "KgUnjudgedLenient": 0.7
+  }
+ }
+}
