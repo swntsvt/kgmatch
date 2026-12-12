@@ -1,0 +1,28 @@
+\begin{table}[htbp]
+\centering
+\caption{Bio-ML 2022, semi-supervised global matching: the frozen 2022 runs against the official 2022 entries~\cite{bioml2022results}. The article reports the 2024 runs; Table~\ref{tab:bioml2024} compares the two editions.}
+\label{tab:bioml-published2022}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+System & P & R & F1 \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{NCIt$\rightarrow$DOID}} \\
+\textbf{kgmatch, frozen} & 0.951 & 0.891 & \textbf{0.920} \\
+kgmatch, frozen, ref.\ sources only & 0.996 & 0.891 & 0.941 \\
+Matcha-DL~\cite{matchadl2022} (best 2022) & 0.955 & 0.801 & 0.871 \\
+BERTMap~\cite{bertmap} & 0.823 & 0.887 & 0.854 \\
+AMD~\cite{amd2022} & 0.858 & 0.770 & 0.811 \\
+LogMap~\cite{logmap} & 0.896 & 0.661 & 0.761 \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{SNOMED$\rightarrow$NCIt neoplasms}} \\
+\textbf{kgmatch, frozen} & 0.696 & 0.824 & \textbf{0.754} \\
+kgmatch, frozen, ref.\ sources only & 0.976 & 0.824 & 0.893 \\
+Matcha-DL~\cite{matchadl2022} (best 2022) & 0.956 & 0.615 & 0.748 \\
+BERTMap-Lite & 0.775 & 0.713 & 0.743 \\
+BERTMap~\cite{bertmap} & 0.575 & 0.784 & 0.664 \\
+LogMap~\cite{logmap} & 0.783 & 0.547 & 0.644 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,38 @@
+Illustrative entities; one solved example shown (the runs use three).
+
+[system]
+You are an expert in ontology alignment. You decide whether classes from two ontologies denote the same entity. Be strict: a broader, narrower, neighbouring or merely related concept is not a match.
+
+[user]
+Solved examples:
+
+Source class from the source ontology:
+   name: Fibroadenoma of breast
+   is a: Fibroadenoma
+
+Candidate classes from the target ontology:
+[1] name: Breast Fibroadenoma
+   synonyms: Fibroadenoma of the Breast
+   is a: Fibroadenoma
+[2] name: Adenoma
+Answer: {"choice": 1}
+
+Question:
+Source class from the source ontology:
+   name: Fibrous hamartoma
+   is a: Hamartoma
+
+Candidate classes from the target ontology:
+[1] name: Fibrous Hamartoma of Infancy
+   synonyms: Fibrous Hamartoma
+   is a: Hamartoma
+[2] name: Hamartoma
+   is a: Benign Neoplasm
+[3] name: Fibroma
+   is a: Benign Fibrous Neoplasm
+
+Which candidate denotes exactly the same entity as the source class?
+- Ignore differences of spelling, word order and abbreviation.
+- A candidate is NOT a match when it is broader or narrower than the source, e.g. when one side carries a qualifier (location, side, part, number, subtype) that the other lacks.
+- Answer 0 if no candidate is an exact equivalent.
+Reply in JSON: {"reason": "<one short sentence>", "choice": <candidate number or 0>}

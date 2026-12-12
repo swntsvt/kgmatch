@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\caption{Bio-ML 2024 local ranking, without the LLM (post-hoc): each test source's 100 official candidates ranked by the Phase~1 lexical score, the Phase~2 dense score and the frozen run's fused score, with Hits@$k$ and MRR of the reference target as Bio-ML computes them. BERTMap: the best official semi-supervised entry on both measures for every task, from the official results pages.}
+\label{tab:posthoc-ranking}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Lexical} & \multicolumn{2}{c}{Dense} & \multicolumn{3}{c}{Fused} & \multicolumn{2}{c}{BERTMap} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-9}\cmidrule(lr){10-11}
+Task (2024) & Sources & H@1 & MRR & H@1 & MRR & H@1 & H@5 & MRR & H@1 & MRR \\
+\midrule
+NCIt$\rightarrow$DOID & 3,280 & 0.927 & 0.950 & 0.921 & 0.951 & 0.952 & 0.991 & 0.969 & 0.938 & 0.960 \\
+SNOMED$\rightarrow$NCIt neoplasms & 2,663 & 0.919 & 0.945 & 0.884 & 0.929 & 0.949 & 0.986 & 0.965 & 0.938 & 0.962 \\
+OMIM$\rightarrow$ORDO & 2,605 & 0.810 & 0.856 & 0.749 & 0.821 & 0.828 & 0.926 & 0.874 & 0.841 & 0.891 \\
+SNOMED$\rightarrow$NCIt pharm. & 4,062 & 0.957 & 0.974 & 0.900 & 0.944 & 0.977 & 0.996 & 0.986 & 0.953 & 0.971 \\
+SNOMED$\rightarrow$FMA body & 5,079 & 0.890 & 0.919 & 0.878 & 0.922 & 0.913 & 0.977 & 0.941 & 0.947 & 0.965 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,24 @@
+\begin{table}[htbp]
+\centering
+\caption{Cost of each frozen run on one laptop (Apple M4 Pro, 64\,GB). Sources and targets: entities on each side (KG track: wiki pages, summed over the five pairs). Questions: LLM questions asked; new: those answered by the model, not the answer cache. s/answer: LLM time per new answer, four requests in parallel. As run: wall time of the frozen run, which reused embeddings computed while tuning. Cold: everything before the LLM, rerun after the runs on an empty cache, and its peak memory; the LLM's quantised weights, served by Ollama, take another 17\,GB. Every source: estimated hours to ask the LLM once per source entity at the same rate.}
+\label{tab:cost}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+ & & & \multicolumn{3}{c}{LLM} & As run & \multicolumn{2}{c}{Cold} & Every \\
+\cmidrule(lr){4-6}\cmidrule(lr){8-9}
+Run & Sources & Targets & Questions & New & s/answer & (min) & (min) & (GB) & source (h) \\
+\midrule
+KG track, split & 90,255 & 598,213 & 12,938 & 12,707 & 0.88 & 186 & 62.2 & 7.9 & 22 \\
+KG track, held-out & 90,255 & 598,213 & 24,195 & 19,569 & 1.07 & 386 & 62.2 & 7.9 & 27 \\
+Anatomy & 2,737 & 3,298 & 1,360 & 1,247 & 1.58 & 33 & 0.3 & 1.0 & 1 \\
+\multicolumn{10}{@{}l}{\textit{Bio-ML 2024}} \\
+\quad NCIt$\rightarrow$DOID & 6,835 & 8,448 & 2,979 & 2,969 & 1.61 & 80 & 1.1 & 2.5 & 3 \\
+\quad neoplasms & 11,271 & 13,956 & 5,781 & 5,781 & 1.58 & 153 & 2.7 & 4.2 & 5 \\
+\quad OMIM$\rightarrow$ORDO & 9,642 & 8,838 & 8,229 & 8,223 & 1.48 & 204 & 1.2 & 2.2 & 4 \\
+\quad pharm. & 16,045 & 15,250 & 5,107 & 5,107 & 1.44 & 123 & 2.5 & 3.7 & 6 \\
+\quad body & 24,182 & 64,726 & 10,839 & 10,839 & 1.71 & 312 & 6.4 & 8.1 & 12 \\
+\bottomrule
+\end{tabular}
+\end{table}

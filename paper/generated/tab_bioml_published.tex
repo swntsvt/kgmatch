@@ -1,0 +1,28 @@
+\begin{table}[t]
+\centering
+\caption{Bio-ML 2024, semi-supervised global matching against published results. Online Resource~1 gives the frozen 2022 runs against that year's entries; the editions score the same classes and mappings (Section~\ref{sec:protocol-data}).}
+\label{tab:bioml-published}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+System & P & R & F1 \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{NCIt$\rightarrow$DOID}} \\
+\textbf{kgmatch, frozen} & 0.952 & 0.892 & \textbf{0.921} \\
+kgmatch, frozen, ref.\ sources only & 0.996 & 0.892 & 0.941 \\
+BioGITOM~\cite{biogitom2024} (best 2024) & 0.944 & 0.884 & 0.913 \\
+HybridOM~\cite{hybridom2024} & 0.895 & 0.913 & 0.904 \\
+LogMapBio~\cite{logmap2024} & 0.811 & 0.959 & 0.879 \\
+MILA~\cite{mila2025}, Llama-3.1-70B (paper) & 0.967 & 0.928 & 0.947 \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{SNOMED$\rightarrow$NCIt neoplasms}} \\
+\textbf{kgmatch, frozen} & 0.670 & 0.822 & \textbf{0.738} \\
+kgmatch, frozen, ref.\ sources only & 0.975 & 0.822 & 0.892 \\
+HybridOM~\cite{hybridom2024} (best 2024) & 0.747 & 0.718 & 0.732 \\
+LogMapBio~\cite{logmap2024} & 0.675 & 0.793 & 0.729 \\
+Matcha-DL~\cite{matchadl2022} (2023--24, MILA paper) & 0.806 & 0.714 & 0.757 \\
+MILA~\cite{mila2025}, Llama-3.1-70B (paper) & 0.926 & 0.863 & 0.893 \\
+\bottomrule
+\end{tabular}
+\footnotetext{Published scores are from the official results pages~\cite{bioml2024results}, except the rows marked (paper) and Matcha-DL 2023--24, which are from the semi-supervised tables of the MILA paper~\cite{mila2025}. For NCIt$\rightarrow$DOID that paper prints an F1 of 0.970; its precision and recall give 0.947, shown here. GenOM~\cite{genom2025} reports only the unsupervised setting, which scores the whole reference and so does not apply to a matcher trained on 30\% of it. There it scores 0.901 on NCIt$\rightarrow$DOID and 0.774 on neoplasms (2024 data, 32B model), and MILA 0.948 and 0.903.}
+\end{table}

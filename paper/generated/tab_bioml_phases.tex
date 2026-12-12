@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering
+\caption{Bio-ML 2024, equivalence matching, semi-supervised setting: the frozen runs, by phase. Our protocol scores the test split's sources; the benchmark scores every predicted pair with the training mappings ignored (checked against DeepOnto). Bootstrap 95\% intervals. Online Resource~1 gives the 2022 runs.}
+\label{tab:bioml-phases}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Test split (ours)} & \multicolumn{4}{c}{Bio-ML benchmark (official)} \\
+Matcher & F1 & Acc. & P & R & F1 & F1 ref.$^\dagger$ \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{NCIt$\rightarrow$DOID}} \\
+Phase 1 & 0.888 & 0.848 & 0.934 & 0.837 & 0.883 & 0.908 \\
+Phase 1+2 & 0.902 & 0.874 & 0.933 & 0.863 & 0.897 & 0.923 \\
+\textbf{Phase 1+2+3} & 0.925 & 0.904 & 0.952 & 0.892 & 0.921 & 0.941 \\
+\quad 95\% CI & {\footnotesize (0.918--0.932)} & {\footnotesize (0.893--0.913)} &  &  & {\footnotesize (0.914--0.927)} & {\footnotesize (0.934--0.947)} \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{SNOMED$\rightarrow$NCIt neoplasms}} \\
+Phase 1 & 0.803 & 0.842 & 0.829 & 0.765 & 0.795 & 0.844 \\
+Phase 1+2 & 0.779 & 0.819 & 0.797 & 0.743 & 0.769 & 0.840 \\
+\textbf{Phase 1+2+3} & 0.769 & 0.901 & 0.670 & 0.822 & 0.738 & 0.892 \\
+\quad 95\% CI & {\footnotesize (0.757--0.781)} & {\footnotesize (0.888--0.912)} &  &  & {\footnotesize (0.726--0.750)} & {\footnotesize (0.881--0.902)} \\
+\bottomrule
+\end{tabular}
+\footnotetext{$^\dagger$Benchmark F1 with predictions restricted to sources in the test reference.}
+\end{table}

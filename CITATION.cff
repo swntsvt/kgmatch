@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software or its data archives, please cite it as below."
+title: "kgmatch: Spending the LLM Only Where It Matters in Ontology and Knowledge Graph Matching"
+type: software
+authors:
+  - family-names: Sawant
+    given-names: Savita Kiran
+    orcid: "https://orcid.org/0009-0002-2873-229X"
+version: jiis-paper-v1
+date-released: "2026-12-12"
+license: MIT
+repository-code: "https://github.com/swntsvt/kgmatch"
+abstract: >-
+  A three-phase matcher for ontologies and knowledge graphs: string anchors
+  and character n-gram candidates, dense re-ranking with a router, and a
+  local LLM (Gemma 4) asked only about the close calls the router cannot
+  settle. Evaluated on the OAEI Knowledge Graph track, OAEI Anatomy and
+  Bio-ML. The release's data archives hold every LLM answer of the paper's
+  runs, the run outputs and, optionally, the saved states and embeddings
+  needed to replay the runs without new LLM calls.
+keywords:
+  - ontology matching
+  - knowledge graph matching
+  - large language models
+  - entity alignment

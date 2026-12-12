@@ -1010,3 +1010,49 @@ a minute. Tests: `venv/bin/python -m pytest tests -q`.
 | `kgmatch/kg_curated.py` | KG track: the first run's hand-written per-dataset prompt text, for comparison only |
 | `kgmatch/kgtrack.py` | KG track: pair discovery, prepare / route / match stages, prompt text, 1:1 assembly, scoring, reports, CLI |
 | `scripts/run_kgtrack.sh` | KG track: full run in tmux under caffeinate, starting Ollama if needed |
+
+## Reproducing the paper
+
+The paper ("Spending the LLM Only Where It Matters", submitted to JIIS) uses the frozen runs
+under `results/ontology_paper/` and `results/kgtrack_generic/`. The release tag `jiis-paper-v1`
+marks the code and results it cites; the earlier tags `kgtrack-paper-v1`, `ontology-paper-v1`,
+`ontology-paper-v1-bioml2024-r2` and `ontology-paper-v1-bioml-more` are the code the runs used
+(Online Resource 3). Git tracks every metric, report and analysis output; the larger run outputs
+and the caches are in two data archives (`paper/release/archive_README.md`).
+
+1. Check out `jiis-paper-v1` and install as under "Install and run".
+2. Download the datasets into `$KGMATCH_DATA_ROOT` (default `~/oaei_track_cache`), as listed in
+   the paper's Online Resource 3. They are not redistributed here.
+3. Extract the runs archive at the repository root and check it:
+
+```bash
+tar -xzf kgmatch-jiis-paper-v1-runs.tar.gz
+```
+
+```bash
+shasum -a 256 -c release/MANIFEST.runs.sha256
+```
+
+4. Regenerate every number, table, chart and prompt listing of the paper, and compare them with
+   the submitted ones (`paper/README.md`):
+
+```bash
+venv/bin/python paper/make_numbers.py && venv/bin/python paper/make_prompts.py
+```
+
+```bash
+git diff --exit-code paper/generated
+```
+
+5. To replay a run from its saved answers, extract the replay archive the same way and rerun it
+   with the frozen settings (`scripts/run_ontology_paper.sh`, `scripts/run_kgtrack_paper.sh`).
+   Every prompt then finds its answer in `.cache/`, so no question goes to the LLM. Asking
+   again is not exactly repeatable, and new answers need Ollama 0.40.16 (Online Resource 3).
+
+## Licence and data
+
+The code is under the MIT licence (`LICENSE`); cite it with `CITATION.cff`. The datasets keep
+their own terms: Bio-ML is distributed under CC BY 4.0, and the KG track's pages come from Fandom
+wikis through DBkWik. Tracked files and the data archives quote dataset text (class labels and
+synonyms in predictions, LLM reasons, error samples and the hand-check workbook; wiki titles and
+abstracts in the KG material), which stays under its source's terms.

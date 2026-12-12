@@ -19,3 +19,6 @@ results/kgtrack_ablation/
 # MELT scorer build output (compiled classes)
 results/kgtrack_generic/step6/melt/build/
 
+
+# Release data archives (built by paper/release/build_archives.sh)
+release/

@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+\centering
+\caption{Agreement between the AI assistant's first judgements of the sampled errors and the blind human check (Section~4.6 of the article): cases given the same verdict, and Cohen's $\kappa$. \emph{As returned}: the checker's workbook as first scored. \emph{After corrections}: after the checker corrected 8 wrong-target verdicts that their own notes contradicted; the article uses these verdicts.}
+\label{tab:human-check}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{As returned} & \multicolumn{2}{c}{After corrections} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Sample & $n$ & Agree & $\kappa$ & Agree & $\kappa$ \\
+\midrule
+Neoplasms: predictions for unmapped classes & 30 & 27 & 0.81 & 27 & 0.81 \\
+NCIt$\rightarrow$DOID: predictions for unmapped classes & 30 & 23 & 0.42 & 23 & 0.42 \\
+Bio-ML: the LLM answered ``none'' & 30 & 13 & 0.15 & 13 & 0.15 \\
+Bio-ML: a target other than the reference's & 30 & 9 & $-$0.04 & 15 & 0.23 \\
+KG track: predictions the reference cannot judge & 30 & 26 & 0.77 & 26 & 0.77 \\
+KG track: anchor errors & 30 & 26 & 0.81 & 26 & 0.81 \\
+KG track: LLM-step errors & 30 & 9 & 0.15 & 9 & 0.15 \\
+KG track: pages outside the reference & 30 & 20 & 0.47 & 20 & 0.47 \\
+\midrule
+All (pooled $\kappa$) & 240 & 153 & 0.62 & 159 & 0.65 \\
+\bottomrule
+\end{tabular}
+\end{table}

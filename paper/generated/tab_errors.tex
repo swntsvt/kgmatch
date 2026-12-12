@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Where the errors come from, on the test splits of the frozen runs (KG track: the split run; Bio-ML: the 2024 runs): the share of misses (FN) and of false positives (FP) by the stage that caused them. Neoplasms is SNOMED$\rightarrow$NCIt.}
+\label{tab:errors}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l>{\raggedleft\arraybackslash}p{7.5mm}>{\raggedleft\arraybackslash}p{7.5mm}>{\raggedleft\arraybackslash}p{7.5mm}>{\raggedleft\arraybackslash}p{7.5mm}>{\raggedleft\arraybackslash}p{7.5mm}>{\raggedleft\arraybackslash}p{7.5mm}@{}}
+\toprule
+ & \multicolumn{2}{c}{KG track} & \multicolumn{2}{c}{NCIt$\rightarrow$DOID} & \multicolumn{2}{c}{Neoplasms} \\\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Stage & FN & FP & FN & FP & FN & FP \\
+\midrule
+Anchors and auto-accept & 30\% & 51\% & 1\% & 3\% & 0\% & 0\% \\
+Candidates and routing & 46\% & 0\% & 16\% & 0\% & 7\% & 0\% \\
+LLM & 22\% & 10\% & 58\% & 9\% & 35\% & 7\% \\
+1:1 step & 2\% & 0\% & 10\% & 0\% & 0\% & 0\% \\
+Several reference targets & 0\% & 0\% & 15\% & 0\% & 57\% & 0\% \\
+Prediction outside the reference & 0\% & 39\% & 0\% & 88\% & 0\% & 93\% \\
+\midrule
+Total (count) & 1,052 & 612 & 365 & 110 & 577 & 767 \\
+\bottomrule
+\end{tabular}
+\end{table}

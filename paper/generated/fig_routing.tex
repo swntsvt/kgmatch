@@ -1,0 +1,41 @@
+\begin{tikzpicture}[font=\footnotesize]
+\begin{axis}[xbar stacked, bar width=3.2mm, width=90mm, height=60mm, scale only axis,
+  xmin=0, xmax=100, xtick={0,20,...,100}, xticklabel={\pgfmathprintnumber{\tick}\%},
+  symbolic y coords={r0,r1,r2,r3,r4,gap,r5,r6,r7,r8,r9}, ytick=\empty, y dir=reverse, enlarge y limits=0.07,
+  tick label style={font=\footnotesize},
+  xmajorgrids, major grid style={line width=0.2pt, draw=black!12}, axis line style={draw=black!35},
+  tick style={draw=none}, axis x line*=bottom, axis y line=none, clip=false,
+  legend style={at={(0.5,1.08)}, anchor=south, legend columns=4, draw=none, font=\footnotesize,
+    /tikz/every even column/.append style={column sep=3mm}},
+  area legend]
+\addplot[fill=vizblue, draw=white, line width=0.6pt] coordinates {(13.07,r0) (3.60,r1) (10.32,r2) (32.59,r3) (5.05,r4) (42.34,r5) (51.29,r6) (82.85,r7) (31.83,r8) (44.82,r9)};
+\addlegendentry{Sent to the LLM}
+\addplot[fill=vizgrayA, draw=white, line width=0.6pt] coordinates {(11.31,r0) (23.73,r1) (19.32,r2) (16.28,r3) (56.75,r4) (41.46,r5) (0.00,r6) (0.00,r7) (21.95,r8) (22.02,r9)};
+\addlegendentry{Anchored}
+\addplot[fill=vizgrayB, draw=white, line width=0.6pt] coordinates {(1.68,r0) (3.02,r1) (1.39,r2) (1.22,r3) (2.82,r4) (1.08,r5) (4.56,r6) (0.45,r7) (0.00,r8) (0.00,r9)};
+\addlegendentry{Auto-accepted}
+\addplot[fill=vizgrayC, draw=white, line width=0.6pt] coordinates {(73.94,r0) (69.62,r1) (68.97,r2) (49.91,r3) (35.38,r4) (15.11,r5) (44.15,r6) (16.71,r7) (46.22,r8) (33.16,r9)};
+\addlegendentry{Rejected}
+\node[anchor=east, font=\footnotesize] at (axis cs:0,r0) {Marvel\ };
+\node[anchor=east, font=\footnotesize] at (axis cs:100,r0) [xshift=9mm] {13\%};
+\node[anchor=east, font=\footnotesize] at (axis cs:0,r1) {MA--MB\ };
+\node[anchor=east, font=\footnotesize] at (axis cs:100,r1) [xshift=9mm] {4\%};
+\node[anchor=east, font=\footnotesize] at (axis cs:0,r2) {STX--MA\ };
+\node[anchor=east, font=\footnotesize] at (axis cs:100,r2) [xshift=9mm] {10\%};
+\node[anchor=east, font=\footnotesize] at (axis cs:0,r3) {SWG--SW\ };
+\node[anchor=east, font=\footnotesize] at (axis cs:100,r3) [xshift=9mm] {33\%};
+\node[anchor=east, font=\footnotesize] at (axis cs:0,r4) {SWTOR--SW\ };
+\node[anchor=east, font=\footnotesize] at (axis cs:100,r4) [xshift=9mm] {5\%};
+\node[anchor=east, font=\footnotesize] at (axis cs:0,r5) {NCIt$\rightarrow$DOID\ };
+\node[anchor=east, font=\footnotesize] at (axis cs:100,r5) [xshift=9mm] {42\%};
+\node[anchor=east, font=\footnotesize] at (axis cs:0,r6) {Neoplasms\ };
+\node[anchor=east, font=\footnotesize] at (axis cs:100,r6) [xshift=9mm] {51\%};
+\node[anchor=east, font=\footnotesize] at (axis cs:0,r7) {OMIM$\rightarrow$ORDO\ };
+\node[anchor=east, font=\footnotesize] at (axis cs:100,r7) [xshift=9mm] {83\%};
+\node[anchor=east, font=\footnotesize] at (axis cs:0,r8) {Pharmacology\ };
+\node[anchor=east, font=\footnotesize] at (axis cs:100,r8) [xshift=9mm] {32\%};
+\node[anchor=east, font=\footnotesize] at (axis cs:0,r9) {Body\ };
+\node[anchor=east, font=\footnotesize] at (axis cs:100,r9) [xshift=9mm] {45\%};
+\node[anchor=south east, font=\footnotesize] at (axis cs:100,r0) [xshift=9mm, yshift=2.4mm] {LLM};
+\end{axis}
+\end{tikzpicture}

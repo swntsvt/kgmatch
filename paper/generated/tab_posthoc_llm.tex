@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{A second LLM in the same place (post-hoc): Gemma~4 31B, dense, against the frozen 26B mixture of experts, with the frozen prompts, solved examples and decoding. A timing probe put the full run at 18\,h, over the planned 8\,h, so the 31B model answered only the test-split close calls (1,071 on Anatomy and 2,022 on NCIt$\rightarrow$DOID) and settled the 1:1 conflicts; the other close calls keep the 26B answers. \emph{Judged}: test close calls whose reference target is in the shortlist, on which accuracy is measured. Test F1 of the reported 26B run and with the 31B answers; Bench. F1: the difference in benchmark F1 (Anatomy: whole OAEI reference; NCIt$\rightarrow$DOID 2024: Bio-ML benchmark). s/answer: LLM time per new answer, four requests in parallel, on the same laptop. Brackets: bootstrap 95\% intervals.}
+\label{tab:posthoc-llm}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Accuracy} & \multicolumn{3}{c}{Test F1} & Bench. F1 & \multicolumn{2}{c}{s/answer} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}\cmidrule(lr){8-8}\cmidrule(lr){9-10}
+Task & Judged & 26B & 31B & 26B & 31B & Diff. & Diff. & 26B & 31B \\
+\midrule
+Anatomy & 434 & 0.765 & 0.882 & 0.937 & 0.954 & +0.017 & +0.014 & 1.6 & 9.2 \\
+ &  &  &  &  &  & {\footnotesize [+0.010, +0.025]} & {\footnotesize [+0.008, +0.020]} &  &  \\
+NCIt$\rightarrow$DOID & 1,180 & 0.819 & 0.890 & 0.925 & 0.939 & +0.014 & +0.014 & 1.6 & 9.5 \\
+ &  &  &  &  &  & {\footnotesize [+0.011, +0.019]} & {\footnotesize [+0.011, +0.019]} &  &  \\
+\bottomrule
+\end{tabular}
+\end{table}

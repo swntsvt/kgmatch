@@ -1,0 +1,32 @@
+\begin{table}[htbp]
+\centering
+\caption{Bio-ML 2024 against 2022, frozen settings, on the same source classes and split (the 2024 context classes marked \texttt{use\_in\_alignment = false} are left out, as the official evaluation ignores them). Bootstrap 95\% intervals; the difference is paired.}
+\label{tab:bioml2024}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Metric & 2022 & 2024 & 2024 $-$ 2022 \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{NCIt$\rightarrow$DOID}} \\
+test F1 & 0.925 & 0.925 & 0.000 \\
+ & {\footnotesize (0.918--0.932)} & {\footnotesize (0.918--0.932)} & {\footnotesize [$-$0.003, +0.003]} \\
+accuracy & 0.903 & 0.904 & +0.001 \\
+ & {\footnotesize (0.893--0.914)} & {\footnotesize (0.893--0.913)} & {\footnotesize [$-$0.005, +0.006]} \\
+benchmark F1 & 0.920 & 0.921 & +0.001 \\
+ & {\footnotesize (0.913--0.927)} & {\footnotesize (0.914--0.927)} & {\footnotesize [$-$0.003, +0.004]} \\
+benchmark F1, ref.\ src. & 0.941 & 0.941 & 0.000 \\
+ & {\footnotesize (0.934--0.947)} & {\footnotesize (0.934--0.947)} & {\footnotesize [$-$0.003, +0.003]} \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{SNOMED$\rightarrow$NCIt neoplasms}} \\
+test F1 & 0.779 & 0.769 & $-$0.010 \\
+ & {\footnotesize (0.767--0.791)} & {\footnotesize (0.757--0.781)} & {\footnotesize [$-$0.016, $-$0.005]} \\
+accuracy & 0.902 & 0.901 & $-$0.001 \\
+ & {\footnotesize (0.890--0.914)} & {\footnotesize (0.888--0.912)} & {\footnotesize [$-$0.009, +0.005]} \\
+benchmark F1 & 0.754 & 0.738 & $-$0.016 \\
+ & {\footnotesize (0.741--0.767)} & {\footnotesize (0.726--0.750)} & {\footnotesize [$-$0.023, $-$0.010]} \\
+benchmark F1, ref.\ src. & 0.893 & 0.892 & $-$0.001 \\
+ & {\footnotesize (0.883--0.904)} & {\footnotesize (0.881--0.902)} & {\footnotesize [$-$0.006, +0.003]} \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,31 @@
+\begin{tikzpicture}[font=\footnotesize]
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=14mm},
+  width=62mm, height=48mm, scale only axis, xmin=-3, xmax=103, xtick={0,20,...,100},
+  xticklabel={\pgfmathprintnumber{\tick}\%}, xlabel={Source classes sent to the LLM},
+  yticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=2},
+  tick label style={font=\footnotesize}, title style={font=\footnotesize, text height=1.6ex, text depth=0.3ex},
+  ymajorgrids, xmajorgrids, major grid style={line width=0.2pt, draw=black!12},
+  axis line style={draw=black!35}, tick style={draw=none}, axis x line*=bottom, axis y line*=left]
+\nextgroupplot[title={Anatomy}, ymin=0.905, ymax=0.949, ylabel={Test F1}, legend to name=curvelegend, legend columns=6, legend style={draw=none, font=\footnotesize, /tikz/every even column/.append style={column sep=3mm}}]
+\addplot[only marks, mark=*, mark size=1.3pt, vizgrayB] coordinates {(45.16,0.9451) (42.02,0.9451) (40.08,0.9451) (28.28,0.9415) (15.24,0.9296) (11.14,0.9253) (50.60,0.9383) (47.46,0.9383) (45.52,0.9383) (33.72,0.9346) (20.68,0.9230) (16.59,0.9186) (54.22,0.9379) (51.08,0.9379) (49.14,0.9379) (37.34,0.9341) (24.30,0.9225) (20.20,0.9181) (54.22,0.9379) (51.08,0.9379) (49.14,0.9379) (37.34,0.9341) (24.30,0.9225) (20.20,0.9181) (54.22,0.9379) (51.08,0.9379) (49.14,0.9379) (37.34,0.9341) (24.30,0.9225) (20.20,0.9181) (54.22,0.9379) (51.08,0.9379) (49.14,0.9379) (37.34,0.9341) (24.30,0.9225) (20.20,0.9181)};
+\addlegendentry{setting}
+\addplot[vizblue, line width=1pt, mark=*, mark size=1.5pt] coordinates {(11.14,0.9253) (15.24,0.9296) (28.28,0.9415) (40.08,0.9451)};
+\addlegendentry{front}
+\addplot[only marks, mark=square*, mark size=2.6pt, vizorange, mark options={draw=white, line width=0.4pt}] coordinates {(0.00,0.9200)};
+\addlegendentry{no LLM}
+\addplot[only marks, mark=diamond*, mark size=4pt, vizorange, mark options={draw=white, line width=0.4pt}] coordinates {(49.14,0.9379)};
+\addlegendentry{frozen}
+\addplot[only marks, mark=triangle*, mark size=3.4pt, vizorange, mark options={draw=white, line width=0.4pt}] coordinates {(65.69,0.9380)};
+\addlegendentry{router off}
+\addplot[only marks, mark=pentagon*, mark size=3.4pt, vizorange, mark options={draw=white, line width=0.4pt}] coordinates {(100.00,0.9089)};
+\addlegendentry{all}
+\nextgroupplot[title={NCIt$\rightarrow$DOID 2024}, ymin=0.898, ymax=0.929]
+\addplot[only marks, mark=*, mark size=1.3pt, vizgrayB] coordinates {(44.73,0.9253) (32.77,0.9248) (30.58,0.9246) (25.94,0.9223) (19.56,0.9174) (13.58,0.9073) (50.75,0.9246) (38.80,0.9241) (36.61,0.9240) (31.97,0.9218) (25.59,0.9168) (19.60,0.9067) (54.44,0.9244) (42.49,0.9239) (40.29,0.9238) (35.65,0.9216) (29.28,0.9166) (23.29,0.9065) (56.49,0.9244) (44.54,0.9239) (42.34,0.9238) (37.70,0.9216) (31.32,0.9166) (25.34,0.9065) (56.49,0.9244) (44.54,0.9239) (42.34,0.9238) (37.70,0.9216) (31.32,0.9166) (25.34,0.9065) (57.57,0.9244) (45.62,0.9239) (43.42,0.9238) (38.79,0.9216) (32.41,0.9166) (26.42,0.9065)};
+\addplot[vizblue, line width=1pt, mark=*, mark size=1.5pt] coordinates {(13.58,0.9073) (19.56,0.9174) (25.94,0.9223) (30.58,0.9246) (32.77,0.9248) (44.73,0.9253)};
+\addplot[only marks, mark=square*, mark size=2.6pt, vizorange, mark options={draw=white, line width=0.4pt}] coordinates {(0.00,0.9025)};
+\addplot[only marks, mark=diamond*, mark size=4pt, vizorange, mark options={draw=white, line width=0.4pt}] coordinates {(42.34,0.9238)};
+\addplot[only marks, mark=triangle*, mark size=3.4pt, vizorange, mark options={draw=white, line width=0.4pt}] coordinates {(58.54,0.9244)};
+\addplot[only marks, mark=pentagon*, mark size=3.4pt, vizorange, mark options={draw=white, line width=0.4pt}] coordinates {(100.00,0.9112)};
+\end{groupplot}
+\node[anchor=south] at ($(group c1r1.north west)!0.5!(group c2r1.north east)+(0,7mm)$) {\pgfplotslegendfromname{curvelegend}};
+\end{tikzpicture}

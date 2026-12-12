@@ -1,0 +1,42 @@
+\begin{table}[htbp]
+\centering
+\caption{Fixed settings of the frozen runs and where each value comes from. \emph{Default}: set when the method was written and never tuned. \emph{Earlier study}: carried over from our studies on Anatomy. \emph{Validation rule}: chosen on validation by a rule committed before any answer was seen (Section~4.3 of the article). \emph{Validation, per task}: set by the pipeline from each task's validation data. \emph{Development}: set before the freeze, with results that included test mappings in view.}
+\label{tab:settings}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{38mm}>{\raggedright\arraybackslash}p{45mm}>{\raggedright\arraybackslash}p{70mm}@{}}
+\toprule
+Setting & Value & Origin \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Ontologies (Bio-ML, Anatomy)}} \\
+Candidates per source & 20, character 3--5-grams & Earlier study~\cite{sawant2026lexical} (best lexical retriever on Anatomy) \\
+Anchor tiers & four; no edit-distance tier & \emph{Development}: tier precision against whole references, test mappings included, of eight tasks, among them OMIM$\rightarrow$ORDO, pharmacology and body \\
+Anchor gate & precision $\ge$ 0.97 on $\ge$ 10 matches & \emph{Development}, same analysis: precise and imprecise tiers fell either side of 0.97 \\
+Entity text & label, synonyms, superclasses, part-of & Earlier study~\cite{sawant2026kgsemembed} (short form of the best template) \\
+Encoder & BioLORD-2023 & Validation rule (Hits@1) \\
+Shortlist & 5 candidates & Default \\
+Accept target & precision $\ge$ 0.99 on $\ge$ 20 sources & Default; post hoc, 0.90 does better (Online Resource~4) \\
+Reject cut & loses $\le$ 1\% of recoverable sources & Default \\
+Tiers on, fusion weight, thresholds, 1:1 & per task & Validation, per task \\
+1:1 conflicts & anchors keep their targets & Validation pilot (81 conflicts) \\
+Prompt text, ``ignore'' line, examples & placeholder names, neutral, three own & Validation rule \\
+Kinds of examples & first, lower and no candidate & Default \\
+Qualifier examples & location, side, part, number, subtype & Default, one list for every task \\
+LLM and decoding & Gemma~4 26B, 4-bit; temperature 0, seed 0; context 4,096 & Default (open weights, one laptop) \\
+\addlinespace
+\multicolumn{3}{@{}l}{\textit{Knowledge Graph track}} \\
+Validation split & 20\% of each pair's pages & Default \\
+Page text & first 200 characters of the abstract & Default \\
+Encoder & bge-large-en-v1.5 & Earlier study~\cite{sawant2026kgsemembed} \\
+Hub cut & 1,000 in-links & Default; development replays on the test split changed little (Table~3 of the article) \\
+Pair scorer and router & gradient boosting, 300 iterations, rate 0.08, 5 folds & Default \\
+Accept target & 97\% precision & \emph{Development}: 99\% in the first full run; 97\% after replays that reported validation and test F1, better on both \\
+Reject budget & 2\% of recoverable pages & \emph{Development}: the fixed value of routing simulations scored on the test split; kept after replays compared 1, 2 and 5\% \\
+Held-out thresholds & label-free, 97\% and 2\%, groups $\ge$ 20 & \emph{Development}, same replays \\
+Fusion weight, scorer, router, anchor check & learned & Validation (scorer and router pooled over pairs) \\
+Wiki text, examples, questions per call & names; three own (none held-out); one & Validation rule \\
+Prompt content & top 5, 300 abstract characters, fixed examples & Default \\
+LLM decoding & temperature 0, seed 0; context 8,192 & Default \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\caption{Post hoc: the frozen router against asking the LLM about every entity, scored from the same answers. \emph{Router off}: anchors are kept and every other entity with candidates is asked; \emph{All}: anchors are asked too (ontology tasks only). Brackets: paired bootstrap 95\% intervals.}
+\label{tab:posthoc-routing}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{LLM questions} & & \multicolumn{2}{c}{Difference in test F1} \\ \cmidrule(lr){2-4}\cmidrule(lr){6-7}
+Task or pair & Frozen & Router off & All & Frozen F1 & Router off & All \\
+\midrule
+Anatomy & 1,345 & 1,798 & 2,737 & 0.938 & 0.000 & $-$0.029 \\
+ &  &  &  & {\footnotesize (0.927--0.948)} & {\footnotesize [$-$0.002, +0.002]} & {\footnotesize [$-$0.037, $-$0.022]} \\
+NCIt$\rightarrow$DOID 2024 & 2,894 & 4,001 & 6,835 & 0.924 & +0.001 & $-$0.013 \\
+ &  &  &  & {\footnotesize (0.917--0.930)} & {\footnotesize [$-$0.001, +0.002]} & {\footnotesize [$-$0.017, $-$0.009]} \\
+\midrule
+SWTOR--SW & 211 & 1,808 & -- & 0.930 & +0.001 & -- \\
+ &  &  &  & {\footnotesize (0.916--0.944)} & {\footnotesize [$-$0.003, +0.004]} &  \\
+SWG--SW & 3,140 & 8,066 & -- & 0.898 & +0.002 & -- \\
+ &  &  &  & {\footnotesize (0.881--0.917)} & {\footnotesize [$-$0.003, +0.006]} &  \\
+\bottomrule
+\end{tabular}
+\footnotetext{Test-split F1 with greedy 1:1 for every variant, so the ontology frozen F1 differs from the reported run, which settles 1:1 conflicts with the LLM, by at most 0.001; the KG figures equal Table~\ref{tab:kg}. KG questions are page questions; anchor checks and schema questions are the same in both variants.}
+\end{table}

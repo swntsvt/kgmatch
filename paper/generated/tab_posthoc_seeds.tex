@@ -1,0 +1,24 @@
+\begin{table}[htbp]
+\centering
+\caption{The split seed (post-hoc): each task rerun with other seeds, everything else frozen; seed 13 is the frozen run. A seed draws a new validation/test split on Anatomy, and on Bio-ML moves the source classes without a mapping between validation and test and redraws the solved examples, so the tuned thresholds can move. \emph{CI width}: width of the 95\% bootstrap interval of the seed-13 run. \emph{Accept thresholds}: how many different auto-accept thresholds the seeds tuned. Bio-ML tasks use the 2024 edition.}
+\label{tab:posthoc-seeds}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{4}{c}{Test F1} & \multicolumn{2}{c}{Benchmark F1} & Accept \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-8}
+Task & Seeds & Mean & SD & Range & CI width & Range & CI width & thresholds \\
+\midrule
+\multicolumn{9}{@{}l}{\textit{Without the LLM (Phases 1--2), seeds 1--5 and 13}} \\
+\quad Anatomy & 6 & 0.909 & 0.008 & 0.898--0.920 & 0.024 & 0.897--0.916 & 0.021 & 3 \\
+\quad NCIt$\rightarrow$DOID & 6 & 0.895 & 0.005 & 0.890--0.902 & 0.016 & 0.885--0.897 & 0.016 & 6 \\
+\quad neoplasms & 6 & 0.777 & 0.002 & 0.775--0.780 & 0.027 & 0.764--0.770 & 0.026 & 5 \\
+\quad OMIM$\rightarrow$ORDO & 6 & 0.700 & 0.001 & 0.698--0.702 & 0.030 & 0.681--0.682 & 0.030 & 4 \\
+\quad pharm. & 6 & 0.805 & 0.002 & 0.802--0.808 & 0.018 & 0.768--0.770 & 0.019 & 1 \\
+\quad body & 6 & 0.825 & 0.007 & 0.816--0.830 & 0.016 & 0.829--0.844 & 0.016 & 2 \\
+\multicolumn{9}{@{}l}{\textit{Full pipeline, seeds 1, 2 and 13}} \\
+\quad NCIt$\rightarrow$DOID & 3 & 0.925 & 0.000 & 0.925--0.926 & 0.014 & 0.920--0.921 & 0.014 & 3 \\
+\bottomrule
+\end{tabular}
+\end{table}

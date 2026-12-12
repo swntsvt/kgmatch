@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{The frozen settings on the other three Bio-ML 2024 equivalence tasks: benchmark precision, recall and F1 (bootstrap 95\% interval), against the best official 2024 entry and MILA (F1).}
+\label{tab:bioml-more}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrlr@{}}
+\toprule
+Task & P & R & F1 & Ref.$^\dagger$ & Phase 1 & Best 2024 entry & MILA \\
+\midrule
+OMIM$\rightarrow$ORDO & 0.878 & 0.681 & \textbf{0.767} & 0.802 & 0.599 & BioGITOM 0.853 & 0.827 \\
+ &  &  & {\footnotesize (0.753--0.781)} &  &  &  &  \\
+SNOMED$\rightarrow$NCIt pharm. & 0.731 & 0.691 & \textbf{0.711} & 0.816 & 0.748 & HybridOM 0.885 & 0.858 \\
+ &  &  & {\footnotesize (0.699--0.722)} &  &  &  &  \\
+SNOMED$\rightarrow$FMA body & 0.395 & 0.821 & \textbf{0.533} & 0.897 & 0.846 & BioGITOM 0.923 & 0.884 \\
+ &  &  & {\footnotesize (0.524--0.542)} &  &  &  &  \\
+\bottomrule
+\end{tabular}
+\footnotetext{$^\dagger$F1 on test-reference sources. Phase 1: F1 of Phase~1 alone. BioGITOM~\cite{biogitom2024} and HybridOM~\cite{hybridom2024}: official pages~\cite{bioml2024results}; MILA~\cite{mila2025} also gives Matcha-DL 2023--24 (0.738, 0.888, 0.887); GenOM~\cite{genom2025}, unsupervised only: 0.726, 0.754, 0.771.}
+\end{table}
